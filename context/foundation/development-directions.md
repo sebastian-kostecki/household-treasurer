@@ -2,7 +2,7 @@
 project: 'Household Treasurer'
 status: draft
 created: 2026-11-17
-updated: 2026-11-18
+updated: 2026-11-28
 after_milestone: M-4
 after_version: 1.5.1
 ---
@@ -52,6 +52,10 @@ Wcześniejsze wypowiedzi użytkownika, które zawężają wybór:
 - Poprosił o „pomniejsze poprawki” na teraz i większe etapy na potem.
 - 2026-11-18: wybrał kamień jakości bez nowej funkcji (M-5 „Pierwszy pełny cykl na produkcji”); funkcja w styczniu z listy tarć.
 
+## User decision (2026-11-22): the next version is UX fixes
+
+After the app-wide UX review of 2026-11-21 the user decided that the next version is about UX fixes („poprawki ux - to będziemy robic na następną wersję”) and that the look of the sidebar is settled later. The seed for the shape session is `context/audits/ux/2026-11-21_app-wide-review/README.md`: eleven themes, a recommended scope, the decisions they touch and the questions for the session. That document also lists which rows of „Na już” the themes prepare (7, 9–14); none of those candidates enters the version as a feature. The scope itself is not chosen yet: it is set in `/10x-shape`.
+
 ## Rekomendacja agenta
 
 Nie otwierać teraz kamienia z nową funkcją. Następny kamień powinien być kamieniem jakości („pierwszy pełny cykl na produkcji”): próba i prawdziwy przełom roku, odświeżona siatka testów, śledzenie błędów, lista tarć z grudnia i stycznia. Zamknięty, gdy plan stycznia 2027 jest zatwierdzony na produkcji bez ręcznych poprawek po przełomie roku. Funkcję wybrać w styczniu z listy tarć.
@@ -97,6 +101,93 @@ Komendy startowe: wiersz 1 `/10x-new-research year-turn-rehearsal`, wiersz 2 `/1
 | 4. Analityka            | podsumowanie roku (odczyt; Year Close odpada, ADR-0104), zmiany cen skorygowane o inflację, wykres przepływu, wykrywanie podwyżek        | korzysta z danych 2019–2026, nic nie blokuje                                              | mały do średniego na element | otwarte |
 | 5. Do rozważenia        | dostęp dla drugiej osoby, liczniki mediów, serwer MCP do odczytu, aplikacja na telefon (PWA), majątek w czasie jako raport | każde wymaga potwierdzenia potrzeby                                                       | różny             | otwarte |
 
+## Candidate list for GitHub issues (2026-11-25)
+
+An agent's review of further directions, written down at the user's request before anything goes to GitHub. Every row is now an issue (row 38, added 2026-11-28, became #347); the Status column gives its number. Rows that repeat an earlier candidate point to it (K# = row of „Na już”, E# = stage of „Potem”, P = `roadmap.md` → `## Parked`) instead of restating it; their details stay where they are. „New” marks a candidate first proposed here.
+
+**User decision (2026-11-25):** the user accepted the agent recommendation below as it stands: rows 1, 2, 6, 7, 19, 20 and 34, and rows 11, 12 and 14 on condition that the MS-10 friction list names nothing stronger in January. The same day the accepted rows became issues #298–#307 (label `enhancement`; row 34 `ready-for-human`); the conditional ones say so in their body. GitHub milestones group them by date, not by roadmap milestone (M-N stays with `/10x-roadmap`). Later the same day the user accepted a layout of all 37 rows into GitHub milestones, and the remaining rows became issues: „Before the 2026→2027 year turn” (due 2026-12-31: #298, #299, #300); „January 2027: year in numbers” (due 2027-01-31: #301, #321); „M-6: Views read at a glance” (row 37: F-10, F-11, S-49…S-59 as #308–#320); „Faster weekly entry” (#302, #322–#326) and „Majątek z walutą” (#305, #306, #307, #327), the two alternatives chosen in January against MS-10; „Month under control” (#328–#332); „Projects, taxes and export” (due 2027-04-30, the PIT deadline: #303, #304, #333); „Analytics” (#334–#338); „Engineering” (#339–#341); „To shape” (#342–#346, labelled `needs-triage`, each through `/10x-shape` first). The stale GitHub milestone „M-3: One category list, rhythms and reports” was closed.
+
+### Facts checked on 2026-11-25
+
+- GitHub: no open feature issues. Open issues are four bugs labelled `needs-triage`: #271 (Import loses rows after a cell format change), #272 (BNP amount in a currency other than PLN enters as PLN), #273 (To Spend warning for a Category joining in January), #277 (dialogs ignore `prefers-reduced-motion`). Eleven Dependabot PRs are open (#284–#294).
+- The last slice issues are S-18…S-33 (M-3). The slices of M-4, M-5 and M-6 (S-49…S-59) exist only in `roadmap.md`.
+- `context/changes/counterparty-icons/` is in preparation (counterparty icons in the Operations list), so it is not a candidate below.
+- A Financial Operation has no note, tag or attachment field (`2026_09_07_180003_create_financial_operations_table.php`). The app has no export of operations or reports apart from the user snapshot. `routes/console.php` schedules nothing.
+- Off-site backup exists in code (`config/backup.php`, `BACKUP_OFFSITE_ENABLED`, `false` in `.env.example`). Whether it is enabled on production is not checked.
+- The MCP connector exists (stage 5's „serwer MCP do odczytu” is built) with seven tools in `app/Mcp/Tools`, none of them for reports, searching operations or Term Deposits.
+
+### A. Small wins
+
+| #   | Candidate                                                                                              | Why                                                        | Source            | Status   |
+| --- | ------------------------------------------------------------------------------------------------------ | ---------------------------------------------------------- | ----------------- | -------- |
+| 1   | Guard against approving January before 1 January                                                       | due before the year turn                                   | K16               | issue #298 |
+| 2   | „Zapłacone / czeka” for Fixed Charges                                                                  | see the bills of the month still to pay                    | K8                | issue #299 |
+| 3   | „Pokryj przekroczenie z kategorii X” as one action                                                     | instead of editing two plan amounts                        | K9                | issue #328 |
+| 4   | Bulk Category change in Operations                                                                     | fix several rows after an Import                           | K10               | issue #322 |
+| 5   | „Zapas w dniach” under Spendable Liquidity                                                             | YNAB's „Age of Money” in this app's terms                  | K12               | issue #329 |
+| 6   | A free-text note on an operation                                                                       | context the bank description does not carry                | new               | issue #302 |
+| 7   | Export of operations and of a report to CSV/XLSX                                                       | taxes, spreadsheets, archive                               | new               | issue #303 |
+| 8   | Data freshness: „last Import / reconciliation X days ago” on an Account, and a notice when it is stale | a reading that rests on old data says so                   | new (close to T8) | issue #330 |
+| 9   | Search Operations by amount, also from the ⌘K palette                                                  | „what was the 149,99?”                                     | P (FR-017)        | issue #323 |
+| 10  | MCP connector: period report, operation search, Term Deposits                                          | the connector cannot answer report questions today         | new               | issue #338 |
+
+### B. Medium features
+
+| #   | Candidate                                                                                                   | Why                                                        | Source  | Status   |
+| --- | ----------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------- | ------- | -------- |
+| 11  | „Majątek z walutą”, step 1: month-by-month history of Account and Term Deposit balances from existing data  | the only direction grounded in a fact                      | E1      | issue #305 (if MS-10 names nothing stronger) |
+| 12  | „Majątek z walutą”, step 2: currency on an Account, valuation at the NBP rate, exchange as an Own Transfer with two amounts | foreign currency at home the app does not see | E1      | issue #306 (if MS-10 names nothing stronger) |
+| 13  | „Majątek z walutą”, step 3: manual assets and liabilities valued on a date (IKE, bonds, loan)               | the full picture                                           | E1      | issue #327 |
+| 14  | Term Deposit interest rate, interest forecast, maturity calendar                                            | a Term Deposit has only an end date                        | K13     | issue #307 (if MS-10 names nothing stronger) |
+| 15  | End-of-month wizard                                                                                         | the steps exist, the path does not                         | K14     | issue #331 |
+| 16  | Explicit counterparty rules in Import („contains X → Category Y”)                                           | more reliable than the statistical suggestion              | E2      | issue #324 |
+| 17  | Measure suggestion accuracy, then auto-accept confident Import rows                                         | a shorter weekly Import                                    | E2      | issue #325 |
+| 18  | Keyboard in the Import preview and Operations, `?` cheat sheet                                              | the most repetitive work                                   | K11, E2 | issue #326 |
+| 19  | Tags / projects on operations („Wakacje 2026”, „Remont łazienki”) with a project cost report                | a cut across Categories; needs a glossary entry and an ADR | new     | issue #304 |
+| 20  | Year summary „2026 w liczbach” (a reading, ADR-0104)                                                        | the natural moment is January                              | E4      | issue #301 |
+| 21  | Year plan from history with average, trend and „co jeśli”                                                   | when drafting 2028                                         | K7      | issue #337 |
+| 22  | Weekly e-mail: To Spend, pace, waiting bills                                                                | needs a scheduler and mail, neither exists                 | K15     | issue #332 |
+
+### C. Analytics on 2019–2026 data
+
+| #   | Candidate                                                                                               | Source | Status   |
+| --- | ------------------------------------------------------------------------------------------------------- | ------ | -------- |
+| 23  | Unusual spending: a Category in a month well above its own median                                       | new    | issue #334 |
+| 24  | Subscription review and price rises of Fixed Charges, detected by counterparty                          | E4     | issue #321 |
+| 25  | Personal inflation: the cost of the user's Category basket year on year against the GUS inflation rate  | E4     | issue #335 |
+| 26  | Flow chart income → groups → Categories (Sankey exists in Unovis; a new chart type needs an ADR)        | E4     | issue #336 |
+
+### D. Larger directions, each through `/10x-shape` first
+
+| #   | Candidate                                                                                                                                                 | Source | Status   |
+| --- | --------------------------------------------------------------------------------------------------------------------------------------------------------- | ------ | -------- |
+| 27  | „Płynność w czasie”: the lowest balance before the next income                                                                                            | E3     | issue #342 |
+| 28  | Tax reliefs (PIT): mark expenses for the return (donations, internet, thermal renovation, IKZE) and a yearly list; simplest on top of the tags of row 19  | new    | issue #333 |
+| 29  | Receivables („someone will pay me back”): an expense paid for someone, the expected return, settled when the income arrives                              | new    | issue #343 |
+| 30  | Quick entry from a phone (PWA, home-screen shortcut)                                                                                                      | E5, T5 | issue #344 |
+| 31  | Read access for a second person                                                                                                                           | E5     | issue #345 |
+| 32  | Attachments: receipt, invoice, warranty with its end date                                                                                                 | new    | issue #346 |
+| 38  | Planned purchases: what to buy, from which Category and by when; worth building only when the date acts on the Month Plan Proposal of that month or on an „is there room for it” reading (details: „Planowane zakupy” below) | new    | issue #347 |
+
+### E. Engineering and quality
+
+| #   | Candidate                                                                          | Source | Status   |
+| --- | ---------------------------------------------------------------------------------- | ------ | -------- |
+| 33  | Dependabot: group patch updates into one weekly PR instead of eleven separate ones | new    | issue #339 |
+| 34  | Check that off-site backup is enabled on production                                | new    | issue #300 |
+| 35  | Automatic deployment instead of `scripts/deploy.sh` by hand                        | P      | issue #340 |
+| 36  | Remaining test plan phases: amount invariants, backup and restore, `arch()`        | P      | issue #341 |
+| 37  | GitHub issues for the M-6 slices, so the tracker matches the roadmap               | new    | issues #308–#320 |
+
+### Agent recommendation (accepted by the user on 2026-11-25)
+
+- Before 31 December: 1, then 2 and 34.
+- January: 20, and the feature chosen from the MS-10 friction list; when that list names nothing stronger, 11 → 12 → 14.
+- The new candidates with the best value for their cost: 6, 7 and 19 (19 also prepares 28).
+- Rows of group D become issues labelled for shaping, not `ready-for-agent`.
+
+When a row is accepted, set its status to `accepted`; when it becomes an issue, to `issue #N`; when it is rejected, move it to „Odradzane i odrzucone” with the reason.
+
 ## Odradzane i odrzucone
 
 | Co                                               | Powód                                                                                  |
@@ -141,6 +232,15 @@ Notatki z rozmowy, żeby nie wyprowadzać ich drugi raz. Każda wymaga kształto
 - YNAB: „pokryj przekroczenie” (przesunięcie między kategoriami), „Age of Money” jako „zapas w dniach”. Odpowiedniki, które aplikacja już ma: „zebrane” (fundusze celowe), „Uzgodnij saldo” (reconciliation), „do wydania” („Ready to Assign”).
 - Actual, Firefly III: jawne reguły kontrahenta.
 - Monarch: wykres przepływu przychody → grupy → kategorie; nowy typ wykresu wymaga decyzji w planie i ADR (`.ai/rules/reports.md`).
+
+### Planowane zakupy (2026-11-28)
+
+The user asked whether a list of planned purchases (item, Category, date) fits the app. Agent recommendation, not a decision:
+
+- As a plain list it is a notes app. It earns a place only if it computes: the Proposal of the Month Plan adds the purchase to its Category in the month of the date, or a reading says whether the current plan leaves room for it. That puts it beside „Płynność w czasie” (row 27) and the year plan (row 21).
+- Today's tools cover most of it: an Irregular Category whose Collected grows towards a bigger purchase, the Category description (ADR-0088) for what to buy, and the amount in the Month Plan of the month of the purchase.
+- It touches two rejected rows: „Jawne rekordy z datą (dawna Agenda)” (shape anew, not by restoring Agenda) and „Nazwane cele oszczędnościowe” (the user does not use named goals). The glossary lists „a Category with a due month” as _Avoid_, so a new term starts with a glossary entry and an ADR (ADR-0104).
+- Recommended next step: one month with the existing tools; if it chafes (e.g. several purchases in one Category in different months), the user writes it on the MS-10 friction list, and the candidate goes through `/10x-shape`.
 
 ### Rok 2027
 
