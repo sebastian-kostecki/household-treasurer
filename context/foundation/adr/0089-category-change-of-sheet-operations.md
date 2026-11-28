@@ -12,6 +12,8 @@ UI and HTTP. `PATCH operations/{financial_operation}/category` (`operations.cate
 
 Amended: ADR-0085 (the sentence „their Category cannot be changed in the UI”).
 
+Amended by ADR-0113: „the year still sums to its sheet … and the Sheet Account keeps its balance” holds for a Category change; a deletion of a sheet operation, which stays allowed, takes the year off its sheet.
+
 We rejected:
 
 - unlocking the full edit (a changed amount, date or Account would move the Sheet Account balance off 0 and the year off its sheet, or carry an operation out of the loaded year);

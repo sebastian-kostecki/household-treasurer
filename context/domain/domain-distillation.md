@@ -24,6 +24,8 @@ Rozbieżności według strony naprawy: **kod 3 / dokumentacja 0 / decyzja 6**. O
 
 Brak poprzedniego raportu: to pierwszy przebieg.
 
+**Rozstrzygnięte po przebiegu (2026-11-28):** Q-01 ma odpowiedź: usuwanie pojedynczej operacji arkusza zostaje. ADR-0113 i słownik (Sheet Account, Sheet Load) mówią teraz, że rok sumuje się do arkusza tylko do pierwszego usunięcia. D-01 dostaje stronę naprawy **docs** i jest zamknięty. R-01 zmienia status z contradicted na enforced, bo kod robi to, co mówią dokumenty. Pozycja #1 rankingu jest rozstrzygnięta; następna w kolejce jest pozycja #2. Reszta raportu opisuje stan sprzed tej decyzji.
+
 ## Wszechobecny język
 
 Rodzaje: entity, value, state, operation, measure, policy. Definicje to cytaty z `context/foundation/glossary.md`, chyba że wskazano inne źródło. „Implicit” znaczy, że pojęcie działa w kodzie, ale nie ma własnego typu ani identyfikatora.
