@@ -2,6 +2,15 @@
 
 All notable changes to Household Treasurer (Domowy Skarbnik). The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and versions follow [Semantic Versioning](https://semver.org/spec/v2.0.0.html). Each version is a tag on `main` and a release on GitHub.
 
+The app has no public API for other programs, so SemVer is read against what an upgrade of production asks of its owner:
+
+- **Major** (`2.0.0`): the deployment needs a manual step before or after `scripts/deploy.sh` (a new required key in `.env.prod`, a network or service from `kostecki-dev-infra`); rolling back needs more than `scripts/artisan.sh migrate:rollback --force` and `scripts/rollback.sh <tag>` (a `down()` that loses data, `budget:unload-sheet` first); new code no longer restores an older `user:backup` snapshot; or an MCP tool, argument or answer field is removed or renamed.
+- **Minor** (`1.7.0`): anything new for the user or for operations: a screen, a feature, a report, a command, an MCP tool or field, a migration whose `down()` loses nothing, a new snapshot version, a new optional `.env.prod` key with a safe default.
+- **Patch** (`1.6.1`): fixes only, plus dependency updates and documentation. A patch never has an "Added" section.
+- **Pre-release** (`1.7.0-rc.1`): a version deployed to production while its milestone still waits to be confirmed in use; the GitHub release is marked as a pre-release, and the final version follows without code changes or with fixes only.
+
+Versions stay at 1.x and above: the app has run in production on real data since 1.0.0, so there is no return to 0.x. Earlier versions keep their numbers even where they break this rule (1.4.4 and 1.5.1 added features in a patch; 1.6.0 needed new `.env.prod` keys in a minor).
+
 Domain terms (_Current Plan_, _Own Transfer_, _Capital Movement_…) come from the glossary in [`context/foundation/glossary.md`](context/foundation/glossary.md). The UI is in Polish, so screen labels are quoted in Polish where it helps to find them. Details of each 10x change live in `context/archive/<date>-<change-id>/`.
 
 ## [Unreleased]
