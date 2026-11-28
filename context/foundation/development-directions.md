@@ -54,7 +54,7 @@ Wcześniejsze wypowiedzi użytkownika, które zawężają wybór:
 
 ## User decision (2026-11-22): the next version is UX fixes
 
-After the app-wide UX review of 2026-11-21 the user decided that the next version is about UX fixes („poprawki ux - to będziemy robic na następną wersję”) and that the look of the sidebar is settled later. The seed for the shape session is `context/audits/ux/2026-11-21_app-wide-review/README.md`: eleven themes, a recommended scope, the decisions they touch and the questions for the session. That document also lists which rows of „Na już” the themes prepare (7, 9–14); none of those candidates enters the version as a feature. The scope itself is not chosen yet: it is set in `/10x-shape`.
+After the app-wide UX review of 2026-11-21 the user decided that the next version is about UX fixes („poprawki ux - to będziemy robic na następną wersję”) and that the look of the sidebar is settled later. The review itself (eleven themes, a recommended scope, the decisions they touch and the questions for the shape session) was never committed and was removed on 2026-11-28, when `development` was aligned with `main`, together with the draft PRD v4 built on it. The shape session for the version starts again from the app, not from that review. The scope is not chosen yet: it is set in `/10x-shape`.
 
 ## Rekomendacja agenta
 
@@ -110,8 +110,8 @@ An agent's review of further directions, written down at the user's request befo
 ### Facts checked on 2026-11-25
 
 - GitHub: no open feature issues. Open issues are four bugs labelled `needs-triage`: #271 (Import loses rows after a cell format change), #272 (BNP amount in a currency other than PLN enters as PLN), #273 (To Spend warning for a Category joining in January), #277 (dialogs ignore `prefers-reduced-motion`). Eleven Dependabot PRs are open (#284–#294).
-- The last slice issues are S-18…S-33 (M-3). The slices of M-4, M-5 and M-6 (S-49…S-59) exist only in `roadmap.md`.
-- `context/changes/counterparty-icons/` is in preparation (counterparty icons in the Operations list), so it is not a candidate below.
+- The last slice issues are S-18…S-33 (M-3). The slices of M-4 and M-5 exist only in `roadmap.md`. The M-6 slices (S-49…S-59) were an uncommitted draft of `roadmap.md`, removed on 2026-11-28 with the alignment of `development` to `main`.
+- `context/changes/counterparty-icons/` (counterparty icons in the Operations list) was in preparation on 2026-11-25 and was removed, uncommitted, on 2026-11-28; it is not a candidate below.
 - A Financial Operation has no note, tag or attachment field (`2026_09_07_180003_create_financial_operations_table.php`). The app has no export of operations or reports apart from the user snapshot. `routes/console.php` schedules nothing.
 - Off-site backup exists in code (`config/backup.php`, `BACKUP_OFFSITE_ENABLED`, `false` in `.env.example`). Whether it is enabled on production is not checked.
 - The MCP connector exists (stage 5's „serwer MCP do odczytu” is built) with seven tools in `app/Mcp/Tools`, none of them for reports, searching operations or Term Deposits.
