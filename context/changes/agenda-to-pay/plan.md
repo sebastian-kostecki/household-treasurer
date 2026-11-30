@@ -539,66 +539,66 @@ None: no schema change and no stored data. Snapshots restore unchanged (FR-020).
 
 #### Automated
 
-- [x] 1.1 To Pay arithmetic tests pass — 6a04b5d2
-- [x] 1.2 Month reading and Month Plan tests pass on PostgreSQL — 6a04b5d2
-- [x] 1.3 To Spend and MCP are unchanged — 6a04b5d2
-- [x] 1.4 Pint is clean — 6a04b5d2
+- [x] 1.1 To Pay arithmetic tests pass — d61ce5ac
+- [x] 1.2 Month reading and Month Plan tests pass on PostgreSQL — d61ce5ac
+- [x] 1.3 To Spend and MCP are unchanged — d61ce5ac
+- [x] 1.4 Pint is clean — d61ce5ac
 
 #### Manual
 
-- [x] 1.5 A partly paid Fixed Charge reads „do zapłaty” on the local Month Plan with To Spend and Deviation unchanged — 6a04b5d2
+- [x] 1.5 A partly paid Fixed Charge reads „do zapłaty” on the local Month Plan with To Spend and Deviation unchanged — d61ce5ac
 
 ### Phase 2: No paid badge on an edited Fixed Charge row
 
 #### Automated
 
-- [x] 2.1 Badge mapping tests pass — 25e7112c
-- [x] 2.2 Types and UI literals pass — 25e7112c
-- [x] 2.3 The Month Plan UI guard passes — 25e7112c
+- [x] 2.1 Badge mapping tests pass — 15ed27c6
+- [x] 2.2 Types and UI literals pass — 15ed27c6
+- [x] 2.3 The Month Plan UI guard passes — 15ed27c6
 
 #### Manual
 
-- [x] 2.4 The Month Plan sink shows the partly paid and the edited Fixed Charge states — 25e7112c
-- [x] 2.5 Change mode keeps „Zapłacone” on a raised row, a typed plan removes it and „Anuluj” brings it back — 25e7112c
+- [x] 2.4 The Month Plan sink shows the partly paid and the edited Fixed Charge states — 15ed27c6
+- [x] 2.5 Change mode keeps „Zapłacone” on a raised row, a typed plan removes it and „Anuluj” brings it back — 15ed27c6
 
 ### Phase 3: The Agenda page
 
 #### Automated
 
-- [x] 3.1 Build regenerates Wayfinder routes — ca196d1e
-- [x] 3.2 Agenda page and sink tests pass on PostgreSQL — ca196d1e
-- [x] 3.3 UI guards and translation keys pass — ca196d1e
-- [x] 3.4 Types, literals and the view-list tests pass — ca196d1e
-- [x] 3.5 Shortcut E2E passes — ca196d1e
+- [x] 3.1 Build regenerates Wayfinder routes — 8eafcf32
+- [x] 3.2 Agenda page and sink tests pass on PostgreSQL — 8eafcf32
+- [x] 3.3 UI guards and translation keys pass — 8eafcf32
+- [x] 3.4 Types, literals and the view-list tests pass — 8eafcf32
+- [x] 3.5 Shortcut E2E passes — 8eafcf32
 
 #### Manual
 
-- [x] 3.6 `/dev/ui/agenda` shows every scenario at phone and desktop width, light and dark — ca196d1e
-- [x] 3.7 Agenda opens from the sidebar, ⌘K and key 5; a name opens filtered Operations — ca196d1e
+- [x] 3.6 `/dev/ui/agenda` shows every scenario at phone and desktop width, light and dark — 8eafcf32
+- [x] 3.7 Agenda opens from the sidebar, ⌘K and key 5; a name opens filtered Operations — 8eafcf32
 
 ### Phase 4: „Do zapłaty” on the Dashboard
 
 #### Automated
 
-- [x] 4.1 Dashboard and Agenda tests pass on PostgreSQL — c2eb8f2f
-- [x] 4.2 Dashboard UI guard and fixtures pass — c2eb8f2f
-- [x] 4.3 Types and literals pass — c2eb8f2f
+- [x] 4.1 Dashboard and Agenda tests pass on PostgreSQL — 16176496
+- [x] 4.2 Dashboard UI guard and fixtures pass — 16176496
+- [x] 4.3 Types and literals pass — 16176496
 
 #### Manual
 
-- [x] 4.4 The Dashboard sink shows „Do zapłaty” with „Niezatwierdzony” and „Agenda →” — c2eb8f2f
-- [x] 4.5 The Dashboard total equals the Agenda total on the local app — c2eb8f2f
+- [x] 4.4 The Dashboard sink shows „Do zapłaty” with „Niezatwierdzony” and „Agenda →” — 16176496
+- [x] 4.5 The Dashboard total equals the Agenda total on the local app — 16176496
 
 ### Phase 5: Documents, path rules and the gate
 
 #### Automated
 
-- [x] 5.1 No marker left — bc8f11ef
-- [x] 5.2 Rules index lists the new rule — bc8f11ef
-- [x] 5.3 Full gate passes in Sail — bc8f11ef
-- [x] 5.4 Sloppy passes on the host — bc8f11ef
-- [x] 5.5 Feature suite passes on PostgreSQL — bc8f11ef
+- [x] 5.1 No marker left — 9776ad58
+- [x] 5.2 Rules index lists the new rule — 9776ad58
+- [x] 5.3 Full gate passes in Sail — 9776ad58
+- [x] 5.4 Sloppy passes on the host — 9776ad58
+- [x] 5.5 Feature suite passes on PostgreSQL — 9776ad58
 
 #### Manual
 
-- [x] 5.6 The user walks US-01 on the local app: Agenda, Dashboard and Month Plan agree on 1 337,87 — bc8f11ef
+- [x] 5.6 The user walks US-01 on the local app: Agenda, Dashboard and Month Plan agree on 1 337,87 — 9776ad58

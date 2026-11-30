@@ -2,7 +2,7 @@
 # Implementation Review: Agenda and To Pay (S-61)
 
 - **Plan**: context/changes/agenda-to-pay/plan.md
-- **Scope**: Full plan (commits `1c60a8cd..f70a53e8`, rebased onto `development` as `c760bdf4..32ff2efb`; every Automated row checked, every Manual row still pending)
+- **Scope**: Full plan (commits `1c60a8cd..f70a53e8`, rebased onto `development` as `a5d31aa2..ffebf9ac`; every Automated row checked, every Manual row still pending)
 - **Reviewed phases**: 1, 2, 3, 4, 5
 - **Date**: 2026-11-30
 - **Verdict**: NEEDS ATTENTION
