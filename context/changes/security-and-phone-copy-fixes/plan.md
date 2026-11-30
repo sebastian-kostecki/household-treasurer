@@ -372,6 +372,15 @@ The danger zone names the login account and the data that goes with it. The glos
 - Entry screens: `.ai/rules/js-auth.md`
 - Ambiguity of „konto”: `context/domain/domain-distillation.md:135` (B-01)
 
+## Addendum: fixes from the implementation review (2026-11-30)
+
+Made after all phases, from `reviews/impl-review.md`. They go beyond the phases above and are not Progress rows.
+
+- Turning 2FA off clears the recovery codes and setup data held by `useTwoFactorAuth` (`ManageTwoFactor.vue`; E2E `two-factor-recovery-codes.spec.ts`). The bug predates this change.
+- Carbon's Polish "… temu" takes the accusative („1 godzinę temu”), set in `AppServiceProvider`.
+- Tests: a real wrong 2FA code, all eight passkey server messages translated, and deleting a User with demo data leaves no rows.
+- Smaller: negative sample passkey ids in the kitchen sink, `maxlength="255"` on the passkey name, and the unused `Heading.vue` removed together with its mention in `.ai/rules/js.md`.
+
 ## Progress
 
 > Convention: `- [ ]` pending, `- [x]` done. Append ` — <commit sha>` when a step lands. Do not rename step titles. See `references/progress-format.md`.
@@ -388,10 +397,10 @@ The danger zone names the login account and the data that goes with it. The glos
 
 #### Manual
 
-- [ ] 1.6 Security page in the running app: three Polish panels through the whole 2FA flow
-- [ ] 1.7 Passkey add, cancel and remove read in Polish; removal through the confirmation dialog
-- [ ] 1.8 Cancelled passkey login shows the Polish message
-- [ ] 1.9 /dev/ui/settings shows the new scenarios in light and dark mode; unsupported line in Polish
+- [x] 1.6 Security page in the running app: three Polish panels through the whole 2FA flow — 0df9f6de
+- [x] 1.7 Passkey add, cancel and remove read in Polish; removal through the confirmation dialog — 0df9f6de
+- [x] 1.8 Cancelled passkey login shows the Polish message — 0df9f6de
+- [x] 1.9 /dev/ui/settings shows the new scenarios in light and dark mode; unsupported line in Polish — 0df9f6de
 
 ### Phase 2: Phone menu and Budget headers
 
@@ -403,9 +412,9 @@ The danger zone names the login account and the data that goes with it. The glos
 
 #### Manual
 
-- [ ] 2.4 Budget kitchen sink headers do not touch at 1280 px and wrap with ⓘ after the last word
-- [ ] 2.5 Month Plan headers look unchanged
-- [ ] 2.6 Phone menu at 390 px shows no hints; desktop at 1280 px shows them
+- [x] 2.4 Budget kitchen sink headers do not touch at 1280 px and wrap with ⓘ after the last word — 646eded6
+- [x] 2.5 Month Plan headers look unchanged — 646eded6
+- [x] 2.6 Phone menu at 390 px shows no hints; desktop at 1280 px shows them — 646eded6
 
 ### Phase 3: „Usuń konto logowania” and close-out
 
@@ -418,5 +427,5 @@ The danger zone names the login account and the data that goes with it. The glos
 
 #### Manual
 
-- [ ] 3.5 Profile danger zone shows „Usuń konto logowania” with the data list in the dialog
-- [ ] 3.6 CHANGELOG Fixed entries read correctly for a 1.6.1 patch
+- [x] 3.5 Profile danger zone shows „Usuń konto logowania” with the data list in the dialog — c6436852
+- [x] 3.6 CHANGELOG Fixed entries read correctly for a 1.6.1 patch — c6436852
