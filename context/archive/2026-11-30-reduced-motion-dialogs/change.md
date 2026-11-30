@@ -1,10 +1,10 @@
 ---
 change_id: reduced-motion-dialogs
 title: Dialogs respect reduced motion
-status: impl_reviewed
+status: archived
 created: 2026-11-30
 updated: 2026-11-30
-archived_at: null
+archived_at: 2026-11-30T21:19:38Z
 ---
 
 ## Notes
