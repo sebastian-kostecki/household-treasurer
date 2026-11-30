@@ -1,0 +1,23 @@
+---
+paths:
+    - 'app/Http/Controllers/AgendaController.php'
+    - 'app/Http/Controllers/Dev/AgendaKitchenSinkController.php'
+    - 'resources/js/pages/Agenda.vue'
+    - 'resources/js/components/Agenda*.vue'
+    - 'resources/js/components/DashboardStatPanel.vue'
+    - 'resources/js/types/agenda.ts'
+    - 'resources/js/lib/agenda-fixtures.ts'
+    - 'resources/js/pages/dev/AgendaKitchenSink.vue'
+    - 'tests/Feature/AgendaPageTest.php'
+    - 'tests/Feature/AgendaKitchenSinkTest.php'
+    - 'tests/Unit/AgendaHardcodedUiTest.php'
+---
+
+# Agenda
+
+## To Pay is read on the server (ADR-0114)
+
+- To Pay comes only from `MonthToPay`; the client groups and formats what the server sent and never computes it.
+- Agenda and the „Do zapłaty” measure of the Dashboard read `CurrentMonthReading` of the App Day, never the session Budget year.
+- The Dashboard total and the Agenda total are one reading: `AgendaPageTest` and `DashboardTest` assert the same hand-counted literal.
+- Every Agenda state is a scenario in `/dev/ui/agenda` (`resources/js/lib/agenda-fixtures.ts`).

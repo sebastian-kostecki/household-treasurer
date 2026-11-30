@@ -580,9 +580,9 @@ None: no schema change and no stored data. Snapshots restore unchanged (FR-020).
 
 #### Automated
 
-- [x] 4.1 Dashboard and Agenda tests pass on PostgreSQL
-- [x] 4.2 Dashboard UI guard and fixtures pass
-- [x] 4.3 Types and literals pass
+- [x] 4.1 Dashboard and Agenda tests pass on PostgreSQL — b20b33bf
+- [x] 4.2 Dashboard UI guard and fixtures pass — b20b33bf
+- [x] 4.3 Types and literals pass — b20b33bf
 
 #### Manual
 
@@ -593,11 +593,11 @@ None: no schema change and no stored data. Snapshots restore unchanged (FR-020).
 
 #### Automated
 
-- [ ] 5.1 No marker left
-- [ ] 5.2 Rules index lists the new rule
-- [ ] 5.3 Full gate passes in Sail
-- [ ] 5.4 Sloppy passes on the host
-- [ ] 5.5 Feature suite passes on PostgreSQL
+- [x] 5.1 No marker left
+- [x] 5.2 Rules index lists the new rule
+- [x] 5.3 Full gate passes in Sail
+- [x] 5.4 Sloppy passes on the host
+- [x] 5.5 Feature suite passes on PostgreSQL
 
 #### Manual
 
