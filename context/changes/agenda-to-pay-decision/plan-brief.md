@@ -8,23 +8,23 @@ Foundation F-12 of M-6 writes the decision that S-61 builds before 2026-12-31: a
 
 ## Starting Point
 
-There is no Agenda in the glossary or the code. The Month Plan already shows a Fixed Charge as „opłacony” after its first positive operation (`MonthItemDeviation::isSettled`), the same switch To Spend uses. So Ubezpieczenia na życie (plan 135,14, 56,95 paid for one of two people) reads as paid.
+There is no Agenda in the glossary or the code. The Month Plan already shows a Fixed Charge as „Zapłacone” after its first positive operation (`MonthItemDeviation::isSettled`), the same switch To Spend uses. So Ubezpieczenia na życie (plan 135,14, 56,95 paid for one of two people) reads as paid.
 
 ## Desired End State
 
-ADR-0114 and the glossary define To Pay: plan − paid while the month's operations paid less than the plan by more than 10% of it, otherwise 0. Agenda is the current month's list of Fixed Charges with To Pay and the month's total, also on a Dashboard tile. The Month Plan badge reads the same To Pay. To Spend, Deviation, the MCP connector and every amount stay as today. PRD v4 and the roadmap say „do zapłaty” instead of „czeka” for bills.
+ADR-0114 and the glossary define To Pay: plan − max(0, paid) while the month's operations paid less than the plan by more than 10% of it, otherwise 0. Agenda is the current month's list of Fixed Charges with To Pay and the month's total, also on a Dashboard tile. The Month Plan badge reads the same To Pay. To Spend, Deviation, the MCP connector and every amount stay as today. PRD v4 and the roadmap say „do zapłaty” instead of „czeka” for bills.
 
 ## Key Decisions Made
 
 | Decision | Choice | Why (1 sentence) |
 | --- | --- | --- |
-| Month Plan badge vs Agenda | One rule: the Fixed Charge badge follows To Pay | Two screens must not say „opłacony” and „do zapłaty 78,19” about the same charge. |
+| Month Plan badge vs Agenda | One rule: the Fixed Charge badge follows To Pay | Two screens must not say „Zapłacone” and „do zapłaty 78,19” about the same charge. |
 | To Spend and Deviation | Unchanged (first positive operation) | They are amounts, and FR-018 keeps every amount equal to the grosz. |
 | When the glossary gets the term | Now, in F-12, with a sentence in `AGENTS.md` | Matches the roadmap and the App Day precedent; F-13 extends the term before S-61 merges. |
-| Name | To Pay / „do zapłaty”, „zapłacone”, „opłacony” | Pairs with To Spend / „do wydania” and is today's Month Plan word; „czeka” already means income not received. |
+| Name | To Pay / „do zapłaty”, „zapłacone” (amount), „Zapłacone” (state) | Pairs with To Spend / „do wydania”; „do zapłaty” and „Zapłacone” are today's Month Plan badge labels (`lang/pl/ui.php:561,616`); „czeka” already means income not received. |
 | Threshold arithmetic | To Pay = P − max(0, A) when 10 × (P − A) > P, else 0 | Exactly 10% short counts as paid, a net refund never lifts To Pay above the plan, plan 0 never waits. |
 | Month and items | Current month (App Day), the items To Spend reads, no reading without a plan | Same set and same absence as the To Spend tile, so the two never disagree on which charges exist. |
-| Editing the plan | A row whose typed plan differs from the saved plan has no paid badge until „Zapisz zmiany” (also after „Ustaw plan na wydatki”) | The badge never shows a stale reading, and no TS copy is needed (`.ai/rules/month-calculators.md`). |
+| Editing the plan | A row whose typed plan differs from the saved plan has no paid badge until it is saved or approved (also after „Ustaw plan na wydatki” and the raise on entering change mode) | The badge never shows a stale reading, and no TS copy is needed (`.ai/rules/month-calculators.md`). |
 
 ## Scope
 
@@ -57,9 +57,10 @@ Decision first, then the documents that point at it. Phase 1 writes ADR-0114 in 
 
 ## Open Risks & Assumptions
 
-- S-61 must land before 2026-12-31. Until then the glossary describes Agenda and To Pay that the code does not have yet, which was accepted on 2026-11-30.
-- The badge change makes a partly paid Fixed Charge read „do zapłaty” on the Month Plan where it read „opłacony”. That is intended, but S-61 must show it in the kitchen sink.
-- F-11 may rename „do zapłaty” / „opłacony”; ADR-0114 states that S-51 renames everywhere at once.
+- S-61 must land before 2026-12-31. Until then the glossary describes Agenda and To Pay that the code does not have yet, which was accepted on 2026-11-30; `AGENTS.md` and both entries say so until S-61 merges.
+- Before approval the Proposal of a Fixed Charge is the previous month's paid amount (ADR-0066), so a partly paid month lowers the next Proposal and To Pay reads against it; the User corrects it before approval (impl-review F2).
+- The badge change makes a partly paid Fixed Charge read „do zapłaty” on the Month Plan where it read „Zapłacone”. That is intended, but S-61 must show it in the kitchen sink.
+- F-11 may rename „do zapłaty” / „Zapłacone”; ADR-0114 states that S-51 renames everywhere at once.
 
 ## Success Criteria (Summary)
 
