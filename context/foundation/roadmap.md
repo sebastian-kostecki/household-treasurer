@@ -45,11 +45,11 @@ The user cannot see in one place what is still to pay this month, and has no pla
 | ---- | ------------------------------- | ---------------------------------------------------------------------------------------------------------------------- | ---------------------- | --------------------------------------- | -------- |
 | F-11 | one-ui-name-per-concept         | (foundation) the glossary records one Polish UI name per concept (F-11, #309)                                          | —                      | FR-012                                  | ready    |
 | F-12 | agenda-to-pay-decision          | (foundation) a glossary entry and a new ADR define Agenda and the To Pay reading of a Fixed Charge (10% rule)         | —                      | FR-001, Business Logic Changes          | done |
-| F-13 | planned-purchase-decision       | (foundation) a glossary entry and a new ADR define the planned purchase and its effect on the Proposal and on Irregular | F-12                   | FR-005, FR-006, Business Logic Changes  | proposed |
+| F-13 | planned-purchase-decision       | (foundation) a glossary entry and a new ADR define the planned purchase and its effect on the Proposal and on Irregular | F-12                   | FR-005, FR-006, Business Logic Changes  | ready    |
 | F-10 | month-plan-row-decision         | (foundation) a new ADR changing ADR-0060 decides what a Month Plan row shows, purchases included (F-10, #308)          | F-13                   | FR-017                                  | proposed |
-| S-61 | agenda-to-pay                   | see in „Agenda” and on a Dashboard tile which Fixed Charges are paid and which are „do zapłaty”, with the total        | F-12                   | US-01, FR-001, FR-002, FR-018           | proposed |
+| S-61 | agenda-to-pay                   | see in „Agenda” and on a Dashboard tile which Fixed Charges are paid and which are „do zapłaty”, with the total        | F-12                   | US-01, FR-001, FR-002, FR-018           | planning |
 | S-59 | security-and-phone-copy-fixes   | read Polish security sections, a phone menu without key hints, readable Budget headers and a clear „Usuń konto”        | —                      | FR-014                                  | done        |
-| S-60 | reduced-motion-dialogs          | close dialogs without animation when reduced motion is set; browser tests stop waiting for animations (#277)           | —                      | FR-015                                  | ready    |
+| S-60 | reduced-motion-dialogs          | close dialogs without animation when reduced motion is set; browser tests stop waiting for animations (#277)           | —                      | FR-015                                  | in-progress |
 | S-50 | month-plan-proposal-entry       | fill a Proposal with Enter between fields, see where amounts come from, approve only in a sticky bar with To Spend     | —                      | FR-013                                  | ready    |
 | S-62 | planned-purchase-list           | add, edit and delete planned purchases, see them by month and on the month's „to pay” list with two totals            | F-13, S-61             | US-02, FR-003, FR-004, FR-007, FR-010, FR-020 | proposed |
 | S-63 | purchase-in-month-plan-proposal | see a month's purchases in its Proposal on their Category, or against Collected on an Irregular Category               | S-62                   | US-02, FR-005, FR-013, FR-017, FR-018   | proposed |
@@ -126,7 +126,7 @@ Foundations below assume these are present and do NOT re-scaffold them.
   - The glossary name of a planned purchase („zakup”, „planowany zakup”) (PRD Open Question 5). — Owner: user. Block: no (this is the content of the decision).
   - Should the Even Annual year signal („W roku … z …”) also expect a purchase the Proposal adds to the month (PRD Open Question 4)? — Owner: user, in this ADR. Block: no.
 - **Risk:** It changes the Proposal rule that every Month Plan reads; deciding the Irregular case and the approved-plan question here keeps S-63 and S-64 from settling them differently in two plans.
-- **Status:** proposed
+- **Status:** ready
 
 ### F-10: What a Month Plan row shows
 
@@ -154,7 +154,7 @@ Foundations below assume these are present and do NOT re-scaffold them.
 - **Blockers:** —
 - **Unknowns:** —
 - **Risk:** The north star and the hard date of 1.7.0 (2026-12-31); the tile is minimal on purpose because S-53 replaces it in 1.8.0, and the To Pay total must equal the sum of To Pay amounts to the grosz on both surfaces (NFR).
-- **Status:** proposed
+- **Status:** planning
 
 ### S-59: Security sections, phone menu, Budget headers, „Usuń konto”
 
@@ -178,7 +178,7 @@ Foundations below assume these are present and do NOT re-scaffold them.
 - **Blockers:** —
 - **Unknowns:** —
 - **Risk:** Patch 1.6.1; removing the extra wait first would make the E2E gate flaky, so the motion rule lands before the wait comes off (issue #277).
-- **Status:** ready
+- **Status:** in-progress
 
 ### S-50: Proposal entry and the approval bar
 
@@ -283,10 +283,10 @@ Foundations below assume these are present and do NOT re-scaffold them.
 | Roadmap ID | Change ID                       | Suggested issue title                                                    | Ready for `/10x-plan` | Notes                                              |
 | ---------- | ------------------------------- | ------------------------------------------------------------------------ | --------------------- | -------------------------------------------------- |
 | F-11       | one-ui-name-per-concept         | Glossary: one Polish name per concept                                    | yes                   | Issue #309; the names are the user's decision      |
-| F-12       | agenda-to-pay-decision          | Glossary + ADR: Agenda and To Pay of a Fixed Charge                      | yes                   | Run `/10x-plan agenda-to-pay-decision`             |
-| F-13       | planned-purchase-decision       | Glossary + ADR: planned purchase and its effect on the Proposal          | no                    | After F-12; issue #347                             |
+| F-12       | agenda-to-pay-decision          | Glossary + ADR: Agenda and To Pay of a Fixed Charge                      | no                    | Done, archived 2026-11-30                          |
+| F-13       | planned-purchase-decision       | Glossary + ADR: planned purchase and its effect on the Proposal          | yes                   | Run `/10x-plan planned-purchase-decision`; #347    |
 | F-10       | month-plan-row-decision         | Glossary + ADR: what a Month Plan row shows                              | no                    | After F-13; issue #308                             |
-| S-61       | agenda-to-pay                   | Agenda: Fixed Charges paid and to pay, with a Dashboard tile             | no                    | After F-12; closes issue #299                      |
+| S-61       | agenda-to-pay                   | Agenda: Fixed Charges paid and to pay, with a Dashboard tile             | yes                   | Run `/10x-plan agenda-to-pay`; closes issue #299   |
 | S-59       | security-and-phone-copy-fixes   | Polish security sections, phone menu, Budget headers, „Usuń konto”       | yes                   | Issue #320; patch 1.6.1                            |
 | S-60       | reduced-motion-dialogs          | Dialogs respect reduced motion; E2E drops the animation wait             | yes                   | Issue #277; patch 1.6.1                            |
 | S-50       | month-plan-proposal-entry       | Month Plan proposal: Enter between fields, sticky approval bar           | yes                   | Issue #311; release 1.7.0                          |
