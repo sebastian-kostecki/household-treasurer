@@ -3,9 +3,12 @@ import type { UrlMethodPair } from '@inertiajs/core';
 import { router } from '@inertiajs/vue3';
 import { usePasskeyVerify } from '@laravel/passkeys/vue';
 import { KeyRound } from '@lucide/vue';
+import { computed } from 'vue';
 import InputError from '@/components/InputError.vue';
 import { Button } from '@/components/ui/button';
 import { Spinner } from '@/components/ui/spinner';
+import { useTranslations } from '@/composables/useTranslations';
+import { passkeyErrorMessage } from '@/lib/auth-passkey-error';
 import { reportClientError } from '@/lib/error-tracking';
 import { dashboard } from '@/routes';
 
@@ -30,7 +33,9 @@ const isOAuthAuthorizeUrl = (url: string): boolean => {
     );
 };
 
-const { verify, isLoading, error, isSupported } = usePasskeyVerify({
+const t = useTranslations();
+
+const { verify, isLoading, errorInstance, isSupported } = usePasskeyVerify({
     ...(props.routes
         ? {
               routes: {
@@ -54,6 +59,10 @@ const { verify, isLoading, error, isSupported } = usePasskeyVerify({
     // The component shows the message; the tracker gets the failure too.
     onError: reportClientError,
 });
+
+const errorMessage = computed(
+    () => passkeyErrorMessage(errorInstance.value, t.auth.passkey) ?? undefined,
+);
 </script>
 
 <template>
@@ -71,7 +80,11 @@ const { verify, isLoading, error, isSupported } = usePasskeyVerify({
                 {{ isLoading ? props.loadingLabel : props.label }}
             </Button>
 
-            <InputError v-if="error" :message="error" class="text-center" />
+            <InputError
+                v-if="errorMessage"
+                :message="errorMessage"
+                class="text-center"
+            />
         </div>
 
         <div class="auth-or">{{ props.separator }}</div>

@@ -1,6 +1,7 @@
 import { useHttp } from '@inertiajs/vue3';
 import type { ComputedRef, Ref } from 'vue';
 import { computed, ref } from 'vue';
+import { useTranslations } from '@/composables/useTranslations';
 import { reportClientError } from '@/lib/error-tracking';
 import { qrCode, recoveryCodes, secretKey } from '@/routes/two-factor';
 
@@ -30,6 +31,7 @@ const hasSetupData = computed<boolean>(
 
 export const useTwoFactorAuth = (): UseTwoFactorAuthReturn => {
     const http = useHttp();
+    const t = useTranslations();
 
     const fetchQrCode = async (): Promise<void> => {
         try {
@@ -41,7 +43,7 @@ export const useTwoFactorAuth = (): UseTwoFactorAuthReturn => {
             qrCodeSvg.value = svg;
         } catch (error) {
             reportClientError(error);
-            errors.value.push('Failed to fetch QR code');
+            errors.value.push(t.settings.two_factor_qr_failed);
             qrCodeSvg.value = null;
         }
     };
@@ -55,7 +57,7 @@ export const useTwoFactorAuth = (): UseTwoFactorAuthReturn => {
             manualSetupKey.value = key;
         } catch (error) {
             reportClientError(error);
-            errors.value.push('Failed to fetch a setup key');
+            errors.value.push(t.settings.two_factor_key_failed);
             manualSetupKey.value = null;
         }
     };
@@ -84,7 +86,7 @@ export const useTwoFactorAuth = (): UseTwoFactorAuthReturn => {
             )) as string[];
         } catch (error) {
             reportClientError(error);
-            errors.value.push('Failed to fetch recovery codes');
+            errors.value.push(t.settings.recovery_codes_failed);
             recoveryCodesList.value = [];
         }
     };
