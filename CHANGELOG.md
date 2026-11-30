@@ -15,14 +15,27 @@ Domain terms (_Current Plan_, _Own Transfer_, _Capital Movement_…) come from t
 
 ## [Unreleased]
 
+## [1.6.1] — 2026-11-30
+
+Fixes ahead of the year turn: the app respects the system setting "reduce motion", the security sections of Settings read in Polish, a few phone and Budget screen defects are gone, and Symfony is updated past known security advisories. No migrations and no new `.env.prod` keys.
+
+### Changed
+
+- Dependencies: Laravel 13.44.1, Symfony 8.2, spatie/laravel-backup 10.5, Vite+ 1.7.0, `@lucide/vue` 1.84.0; development tools Pest 5.3.7, Pint 1.32.3, Sail 1.71 and Playwright 1.65.1.
+
 ### Fixed
 
+- With the system setting "reduce motion" on, the app plays no CSS animations or transitions: dialogs, sheets, menus, selects and tooltips appear and disappear at once, and dragged rows swap without gliding. The loading spinner still rotates; the charts on Reports still animate (`reduced-motion-dialogs`, ADR-0115).
 - The two-factor and passkey sections of Settings → Security read in Polish, including the 2FA and passkey messages from the server and the browser; a failed passkey prompt on login and password confirmation reads in Polish too (`security-and-phone-copy-fixes`).
 - The phone menu no longer shows keyboard hints: no view digits, no `Ctrl+K` and no "Skróty: …" line (`security-and-phone-copy-fixes`).
 - Long Budget table headers such as "Plan początkowy" and "Pozostały limit" wrap to a second line instead of running into the neighbouring column (`security-and-phone-copy-fixes`).
 - "Usuń konto" is now "Usuń konto logowania" (delete the login account), and its description and dialog list the data that goes with it, so it no longer reads as deleting a bank Account (`security-and-phone-copy-fixes`).
 - Turning two-factor authentication off and on again no longer shows the previous, dead recovery codes (`security-and-phone-copy-fixes`).
 - Passkey dates read "1 godzinę temu" and "1 minutę temu" instead of "1 godzina temu", and a passkey name is limited to 255 characters in the field (`security-and-phone-copy-fixes`).
+
+### Security
+
+- Symfony `http-kernel`, `routing`, `serializer` and `mailer` move from 8.1 to 8.2, past the seven advisories published on 2026-11-25 that `composer audit` reported against 1.6.0.
 
 ## [1.6.0] — 2026-11-20
 
@@ -350,7 +363,9 @@ The first version (MVP) deployed to production: a yearly household budget and li
 - Polish landing page, the Geist typeface with `latin-ext`, the first design system with colour tokens and amber non-blocking warnings.
 - Production Docker stack (behind Traefik and Cloudflare, HTTPS), a deploy script from `main`, CI in GitHub Actions, the NFR-PERF-01 performance test on PostgreSQL, PHPStan at level 7.
 
-[Unreleased]: https://github.com/sebastian-kostecki/household-treasurer/compare/v1.5.1...HEAD
+[Unreleased]: https://github.com/sebastian-kostecki/household-treasurer/compare/v1.6.1...HEAD
+[1.6.1]: https://github.com/sebastian-kostecki/household-treasurer/compare/v1.6.0...v1.6.1
+[1.6.0]: https://github.com/sebastian-kostecki/household-treasurer/compare/v1.5.1...v1.6.0
 [1.5.1]: https://github.com/sebastian-kostecki/household-treasurer/compare/v1.5.0...v1.5.1
 [1.5.0]: https://github.com/sebastian-kostecki/household-treasurer/compare/v1.4.5...v1.5.0
 [1.4.5]: https://github.com/sebastian-kostecki/household-treasurer/compare/v1.4.4...v1.4.5
