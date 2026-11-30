@@ -226,4 +226,4 @@ None. CSS and test config only. Revert by removing the block and restoring the c
 
 #### Manual
 
-- [ ] 2.5 After push, the CI job `e2e` on the branch is green
+- [x] 2.5 After push, the CI job `e2e` on the branch is green — a8e6d037
