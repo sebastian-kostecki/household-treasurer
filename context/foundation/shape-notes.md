@@ -1,399 +1,285 @@
 ---
 project: "Household Treasurer"
 context_type: brownfield
-created: 2026-11-07
-updated: 2026-11-07
+created: 2026-11-30
+updated: 2026-11-30
 product_type: web-app
 target_scale:
   users: small
-  qps: low
-  data_volume: small
 timeline_budget:
-  delivery_weeks: 10
-  hard_deadline: null
+  delivery_weeks: 9
+  hard_deadline: 2026-12-31
   after_hours_only: true
 checkpoint:
   current_phase: 8
   phases_completed: [1, 2, 3, 4, 5, 6, 7]
   gray_areas_resolved:
-    - topic: "kontekst"
-      decision: "brownfield, potwierdzone przez użytkownika"
-    - topic: "poprzednia sesja"
-      decision: "cały proces od nowa; shape-notes z 2026-11-04 do archiwum, zmiana period-report-by-category usunięta"
-    - topic: "rodzaj zmiany"
-      decision: "nowy moduł zarządzania kategoriami + raporty i wykresy + zmiana reguły planu miesiąca (nieregularne) + migracja danych na nową listę"
-    - topic: "wgląd"
-      decision: "przy MVP rekomendacja była: kategorie per rok, bez osobnej listy; priorytetem była kontrola miesiąca, teraz porządek"
-    - topic: "musi zostać"
-      decision: "kwoty (wykonanie, salda, do wydania), Import i podpowiedzi, budżet roczny i plan miesiąca bez ręcznej migracji, backup/restore, istniejące dane"
-    - topic: "główna persona"
-      decision: "jedna osoba prowadzi budżet całego domu, bez zmian"
-    - topic: "kontrola dostępu"
-      decision: "bez zmian"
-    - topic: "pierwszy krok"
-      decision: "lista kategorii + migracja istniejących danych; potem plan miesiąca, potem raporty"
-    - topic: "zakres vs czas"
-      decision: "cały zakres w jednym PRD, 10 tygodni, świadomie"
-    - topic: "struktura listy"
-      decision: "dwa poziomy: grupa (opcjonalna, ma typ, bez ustawień i bez planu, tylko sumuje) → kategoria; operacja zawsze na kategorii; podplany = kategorie w grupie"
-    - topic: "ustawienia kategorii"
-      decision: "rytm w planie miesiąca + opis; rytm zastępuje flagi równomierna/jednorazowa i rachunek/bieżąca (scalić, nie dokładać)"
-    - topic: "rytmy"
-      decision: "cztery: stała opłata / bieżąca / równomierna roczna / nieregularna ze stawką; przychód bez rytmu"
-    - topic: "archiwum"
-      decision: "globalne z przywracaniem; archiwalna znika z wyboru, zostaje w historii i raportach"
-    - topic: "cele"
-      decision: "zebrane tylko przy kategoriach nieregularnych; odkładam/dobieram bez zmian (domyślny procent dochodu jako nice-to-have); bez celów długoterminowych"
-    - topic: "pieniądze nieregularnych"
-      decision: "zostają na koncie głównym; zebrane to odczyt w planie, nie przelew; salda bez zmian; bez sumy zebranego przy saldzie"
-    - topic: "miesiąc rachunku"
-      decision: "do wydania czuje tylko nadwyżkę rachunku ponad zebrane; przekroczenie = rachunek > zebrane, nie > stawka"
-    - topic: "31 grudnia"
-      decision: "zebrane przechodzi na styczeń jako zebrane startowe; stawka = plan roczny / 12"
-    - topic: "start zebranego"
-      decision: "od 0 w miesiącu oznaczenia + ręczne zebrane startowe; minione miesiące bez zmian"
-    - topic: "propozycja równomiernej"
-      decision: "plan / 12, obok odczyt „zostało X na Y mies.”"
-    - topic: "szkice"
-      decision: "plan miesiąca z grupami i rytmami, Kategorie bez kwot (plan roczny zostaje w Budżecie), raport po grupach z porównaniem lat, Budżet roczny też grupuje — zaakceptowane"
-    - topic: "dane 2025"
-      decision: "mock 2025 tylko na devie; produkcja porównuje lata od 2027"
-    - topic: "priorytety"
-      decision: "nice-to-have: FR-017 trend, FR-018 klik do operacji, FR-024 procent odkładam, FR-025 ostatnie 12 miesięcy; reszta must-have"
-    - topic: "reguła domenowa"
-      decision: "wariant A: nieregularna obniża do wydania o stawkę, stawka powiększa zebrane, rachunek zużywa zebrane, do wydania czuje nadwyżkę"
-    - topic: "bieżąca vs równomierna"
-      decision: "dwa rytmy; różnica w sygnale przekroczenia: bieżąca wobec miesiąca, równomierna wobec roku (+ odczyt zostało X na Y mies.)"
-    - topic: "gwarancje migracji"
-      decision: "automatyczny backup przed, liczby kontrolne po, rollback"
+    - topic: "context"
+      decision: "brownfield (git history, composer.lock, package-lock.json); the previous session (categories, rhythms, reports; complete) archived as context/foundation/archive/shape-notes-2026-11-30-0923.md"
+    - topic: "next version"
+      decision: "the user asked for one bigger action and named Agenda, replacing the 2026-11-22 decision that the next version is UX fixes"
+    - topic: "pain"
+      decision: "(1) no single place that shows what is still to pay; (2) a purchase list with an approximate date (e.g. a month), what to buy, Category and an exact or approximate amount, used by other views"
+    - topic: "purchase effect on other views"
+      decision: "a planned purchase enters the Month Plan Proposal of its month on its Category and shows on that month's „to pay” list next to Fixed Charges; the user approves the amount with the plan; a rule for Irregular Categories (purchase paid from Collected) is still open"
+    - topic: "where"
+      decision: "a new nav page „Agenda”: the current month on top (to pay / paid: Fixed Charges and the month's purchases), below it the purchase list for later months where purchases are added; a Dashboard tile with the „waiting” total"
+    - topic: "settling a purchase"
+      decision: "manual „Kupione” on Agenda, optionally linking one operation of that Category and month (the picker suggests close amounts); Import and the operation dialogs do not change"
+    - topic: "unbought purchase"
+      decision: "stays on its month marked overdue at the top of Agenda until the user moves it to another month, marks it bought or deletes it; the next month's Proposal does not include it until it is moved"
+    - topic: "must preserve"
+      decision: "amounts without purchases unchanged to the grosz; Import, category suggestions and the operation dialogs unchanged; user:backup / user:restore cover purchases and older snapshots still restore. The user did NOT tick „an approved Month Plan stays untouched by purchases” — open, see Open Questions"
+    - topic: "persona"
+      decision: "one person runs the household budget, unchanged"
+    - topic: "purchase in a month with an approved plan"
+      decision: "Agenda asks „Dodać do planu?”; on yes the Current Month Plan of the Category rises like a manual change (the Approved Month Plan stays for comparison) and To Spend falls; on no the purchase only sits on the list (resolves the open must-preserve item: the approved plan changes only with the user's consent)"
+    - topic: "access control"
+      decision: "unchanged; purchases are private per User like the rest of the data"
+    - topic: "scope vs time"
+      decision: "scope down into two releases under one PRD: 1.7.0 before 2026-12-31 = Agenda page with „to pay” for Fixed Charges + Dashboard tile + glossary/ADR (closes #299); 1.8.0 in January 2027 = purchase list, Proposal, „Dodać do planu?”, „Kupione”, overdue, backup/restore (covers #347)"
+    - topic: "secondary"
+      decision: "Irregular Categories on Agenda with Collected in a month a bill is expected; not picked: payment day of a Fixed Charge, purchases in the annual Budget, Agenda in the MCP connector"
+    - topic: "UX fixes in the milestone"
+      decision: "the user asked to add the UX fixes recorded earlier (GitHub milestone „M-6: Views read at a glance”, #308–#320, plus #277); on the agent's recommendation 8 of them join: F-11 #309, S-50 #311, S-59 #320, #277 (step 1), S-53 #314 (step 2), F-10 #308, S-49 #310, S-51 #312 (step 3); S-52 #313, S-54 #315, S-55 #316, S-56 #317, S-57 #318, S-58 #319 stay outside, for later"
+    - topic: "releases"
+      decision: "three releases: 1.7.0 December 2026 (F-11 names, Agenda „to pay” + tile, S-50, S-59, #277), 1.8.0 January 2027 (purchases, S-53), 1.9.0 February 2027 (F-10 + S-49, S-51); each release at or under three weeks"
+    - topic: "releases (after Socratic round)"
+      decision: "1.6.1 patch at the start of December (S-59, #277); 1.7.0 December (F-11, Agenda „to pay” + simple tile, S-50); 1.8.0 January (purchases, S-53 one month tile, purchases as ⓘ on the Month Plan); 1.9.0 February (F-10 + S-49, S-51 renaming everything incl. Agenda)"
+    - topic: "domain rule"
+      decision: "accepted as drafted from the user's answers (see Business Logic); threshold 10% of the plan"
     - topic: "NFR"
-      decision: "sumy co do grosza równe Budżetowi i Wynikowi miesiąca; pozostałe progi aplikacji bez zmian"
-    - topic: "czas"
-      decision: "bez twardego terminu, po godzinach"
-    - topic: "ograniczenia systemu"
-      decision: "dane produkcyjne nie do stracenia (testy migracji na PostgreSQL z kopią danych); design system i kitchen sink dla każdego widoku"
+      decision: "„waiting” totals equal to the grosz everywhere; adding a purchase and „Kupione” by keyboard with visible focus and reduced motion respected; no new speed or phone targets beyond the app's existing ones"
+    - topic: "secondary"
+      decision: "none (FR-011 removed; no other nice-to-have picked)"
+    - topic: "framing"
+      decision: "product type and user base unchanged; hard deadline 2026-12-31 applies to release 1.7.0 only; after hours"
     - topic: "non-goals"
-      decision: "bez planu na grupie i podgrup; bez importu arkusza budżetu, liczników mediów i wynagrodzeń; bez celów długoterminowych (decyzja z Fazy 4)"
-    - topic: "user stories"
-      decision: "US-01 lista po migracji, US-02 lipiec z prądem"
-  frs_drafted: 25
+      decision: "ticked: no receivables or expected income, no recurring purchases, no change to Fixed Charges (no new Category fields, To Spend rule for a Fixed Charge unchanged). Not ticked, so not ruled out as non-goals, though outside the FRs: dates and balance forecast, settlement in Import, Agenda in MCP, Irregular Categories without a purchase, the rest of M-6"
+  frs_drafted: 19
   quality_check_status: accepted
 ---
 
-# Shape notes: Household Treasurer — zarządzanie kategoriami
+# Shape notes: Household Treasurer — Agenda
 
-Poprzednie sesje: plan miesiąca (`context/foundation/archive/shape-notes-2026-11-04-1211.md`), kategorie i raporty okresowe (`context/foundation/archive/shape-notes-2026-11-07-2230.md`, z niej powstał `context/foundation/prd-v2.md` i wycinki S-11…S-17 w `context/foundation/roadmap.md`). Użytkownik zdecydował zacząć cały proces od nowa; zmiana `period-report-by-category` została usunięta. Decyzje z tamtych sesji nie wiążą tej sesji, chyba że zapisano je tu ponownie.
+Previous sessions: Month Plan (`archive/shape-notes-2026-11-04-1211.md`), categories and period reports (`archive/shape-notes-2026-11-07-2230.md`), one category list, rhythms and reports (`archive/shape-notes-2026-11-30-0923.md`, source of `prd-v3.md`).
 
 ## Seed idea (verbatim)
 
-> chce mieć oddzielną tabelę z zarządzaniem kategoriami w projekcie, które będą potem używane w całej aplikacji (budżety, operacje) z uwzględnieniem tego że coś mogło zostać zarchiwizowane
-> - kategoria ma mieć:
->     - to co teraz
->     - jakies potrzebne ustawienia - nowe
->     - opis (czym jest tak kategoria) - nowe
-> - na podstawie moich operacji oraz używanego do tej pory pliku excel - trzeba zastanowić czy wystarczą płaskie kategorie, czy mogą być pogrupowane albo czy jedna kategoria może mieć podplany (np. do celów planu budżetowania miesiąca)
-> - wykresy, raporty - chcialby wiedziec na co wydaje w ciagu miesiaca, roku, też z porównywanie lat
-> - plan miesiaca
->     - problem z kategoriami ktore są co jakis czas, np. prad oplacam 5 razy do roku, ale chce odkladać jakaś stałą kwotę np. 100 zł miesiecznie, bo rocznie przez te 5 razy place 1200 zł - teraz po dodaniu opłaty za prad w listopadzie widnieje mi to jak plan na miesiąc, a przeciez to nie taka kwota
->     - może na dole do odkładania/dobierania powinny być inne kategorie, np. prąd, wakacje, cokolwiek na co zbieram (tzw. cele krótkoterminowe - może coś takiego potrzebuje: cele krótko (do roku) i długoterminowe (ponad rok))
->     - pytanie też jakie mogą być typy tych kategorii w planie
->     - generalnie u siebie mam takie kategorie
->         - przychody - ok
->         - wydatki
->             - kredyt (raz na miesiac)
->             - czynsz (raz na miesiac)
->             - subskrypcje AI (raz na miesiac, ale moga byc 2, zwykle 1)
->             - telefon + internet (mozna rozbic, wtedy raz na miesiac)
->             - prad (4-5 razy na rok - jak pokazac na planie miesiecznym, do tej pory odkladalem stala kwote na inne konto, aby odjac, ale moze tez zostac na koncie glownym; jak to pokazac na planie miesiecznym)
->             - ubezpieczenia na życie (2 razy (2 osoby) raz na miesiac)
->             - przedszkole (2 razy (w synow) raz na miesiac, czasem inne dodatki na wydarzenia; mozna rozbic na 2 kategorie)
->             - artykuły spozywcze (wydatki codzienne) (stala kwota na caly miesiac - bardzo wiele transakcji)
->             - apteka (jak artykuly spozywcze)
->             - leczenie prywatne (kilka wydatkow w ciagu roku)
->             - bilety i parking (wiele wydatkow w ciagu miesiaca, jak artykuly spozywcze)
->             - paliwo (stala kwota przeznaczona na miesiac; czasem przekraczam czasem mniej)
->             - serwis samochodu (raz albo razy do roku)
->             - rozrywka (jakies rzeczy dla zycia, wyjscia, co kupic na wyjsciu - stala kwota na miesiac, moze byc wiele wydatkow)
->             - restauracje (podobnie jak rozrywka, ale jedzenie na miescie)
->             - ??? coś innego jeszcze; jakies podobne kategorie ??
->             - ubrania (wiele wydatkow w ciagu roku, razej brak stalej kwoty na miesiac)
->             - rzeczy osobiste, edukacja, prezenty, usługi, dzieci, darowizny, ksiazki, elektronika, utrzymanie domu, wyposażenie domu (moze inaczej eksploatacja domu) - tak samo jak ubrania
->             - prowizje i oplaty to tez rozne kwoty w ciagu roku
->             - pozostale -
->             - ubezpieczenie samochodu (raz na rok)
->             - rekolekcje (raz na rok)
->             - wakacje (raz na rok, ale wiele wydatkow) storage/app/private/budget_szablon.xlsx
+> co robimy na następną wersję? Jakie masz propozycje?
+> moze jedna wieksza akcja? co proponujesz? Myslalem zeby jednak wdrozyc agendę
+> nie widzę co mam jeszcze do zapłacenia w jednym miejscu, potrzbuje czegos w rodzaju tez listy zakupowej - czyli określam przyblizoną datę (np. miesiac) - tresc zakupu, kategorie oraz dokladną lub przybliżoną kwotę - chce aby inne widoki to wykorzystywały;
 
-Dopowiedzenia użytkownika w trakcie sesji: „jeśli chodzi o oszczędności długoterminowe to generalnie tylko odkładam jakieś 10 % z miesiąca; IKE i innych nie używam; funduszu wydatków nieregularnych nie używam — wydaję tyle, ile trzeba w ciągu każdego miesiąca na ubrania; w kontekście obecnej aplikacji uważam bardziej, aby pilnować całego roku, np. ubrania 10 000 zł na cały rok i może się zdarzyć, że jednego miesiąca odłożę tylko 100 zł, a następnego już 1 500”; „w przypadku prądu, rekolekcji, OC i innych nie chcę już przelewać na oddzielne konto tych drobnych kwot, tylko zostawić na koncie głównym — tam niech sobie będzie, aż wykorzystam w którymś miesiącu”.
+## Starting facts (checked 2026-11-30)
+
+- Production runs 1.6.0 (M-5 closed 2026-11-20). `context/changes/` is empty.
+- Agenda, Cash Expectation and Settlement candidate were designed (ADR 0017–0022, `context/archive/2026-09-10-agenda-cash-expectations/spec.md`) and never built; ADR-0104 removed them from the glossary. A return starts with a new glossary entry and a new ADR, not with the old rules. `development-directions.md` lists „Jawne rekordy z datą (dawna Agenda)” as rejected with „shape anew”.
+- The glossary lists „Forecast”, „Schedule”, „due date”, „frequency”, „cadence” and „a Category with a due month” as _Avoid_ in existing entries.
+- Open issues touching this area: #299 (Fixed Charges paid and waiting on the Month Plan, due before the year turn), #347 (planned purchases), #342 (liquidity over time), #343 (receivables), #307 (Term Deposit maturity calendar).
+- Production November 2026 (MCP read on 2026-11-30): Fixed Charges Kredyt 1 559,66, Czynsz 923,07, Czesne 367,20, Ubezpieczenia na życie 135,14 (paid 56,95), Zajęcia pozalekcyjne 133,70, Telefony 70,00, Internet 60,97, Streaming 14,99; To Spend −1 695,57 zł (Eksploatacja auta 2 212 zł against a 150 zł Irregular Rate, Apteka 2 058 zł); Spendable Liquidity 11 879,24 zł, three Term Deposits 16 332,37 zł.
 
 ## Current System
 
-Household Treasurer to responsywna aplikacja webowa do budżetu domowego. Słownik: `context/foundation/glossary.md`; PRD planu miesiąca: `context/foundation/prd.md`; PRD kategorii i raportów (poprzednie podejście): `context/foundation/prd-v2.md`.
+Household Treasurer is a responsive web app for one household budget (glossary: `context/foundation/glossary.md`; earlier PRDs: `prd-mvp.md`, `prd.md` Month Plan, `prd-v3.md` one Category list, Rhythms and reports).
 
-- **Architektura:** monolit Laravel z frontendem Inertia + Vue, baza PostgreSQL.
-- **Użytkownicy:** konta tworzy administrator, dane każdego użytkownika są odizolowane. Faktycznie korzysta jedna osoba.
-- **Funkcje dziś:** budżet roczny (plan początkowy, plan aktualny, wykonanie), plan miesiąca i „do wydania” z sekcją „odkładam / dobieram”, tempo, powiadomienia, Podsumowanie miesiąca, porównanie planów miesięcy z rokiem, operacje ręczne i Import CSV/XLSX z podpowiedziami kategorii, konta, transfery własne, lokaty, Dashboard, `user:backup` / `user:restore`.
-- **Kategoria dziś** (`categories`: `budget_id`, `name`, `icon`, `color`, `sort_order`, `type`, `is_paced`, `month_item_kind`, kwoty planu i wykonania, `archived_at`): należy do jednego budżetu (roku). Typ: przychód albo wydatek. Wydatek ma dwie flagi: równomierna / jednorazowa (Paced / One-off) oraz rachunek / bieżąca (Month Item Kind). Można ją zarchiwizować; archiwalna zachowuje wykonanie w tym budżecie. Nowy budżet kopiuje aktywne kategorie z poprzedniego roku jako nowe rekordy (ADR-0014). Nie ma jednej tożsamości kategorii przez lata: lata łączy zapytanie po nazwie i typie (słownik, Category: _Avoid_ „a Category identity that spans years”); to łączenie działa w kopiowaniu budżetu, podpowiedziach Importu (ADR-0034), porównaniu planów miesięcy z rokiem, filtrze strony Operacje (ADR-0016) i Earmark. Nie ma grup kategorii, opisu ani ustawień poza flagami.
-- **Raporty dziś:** brak widoku raportów i wykresów. Najbliżej: Podsumowanie miesiąca, porównanie planów miesięcy z rokiem, kolumny wykonania w budżecie rocznym.
-
-### Dotychczasowe arkusze użytkownika (odczyt 2026-11-07)
-
-`storage/app/private/budget_szablon.xlsx` (szablon) i `storage/app/private/Budżet_2025.xlsx` (prawdziwy budżet 2025):
-- Zakładka „Ustawienia”: rok oraz domyślna kwota miesięczna per pozycja (rata kredytu, czynsz, telefony, internet, „stawka m-c za prąd” 150, przedszkole 1 800, ubezpieczenie, codzienne wydatki 2 900, apteka 300, ubezpieczenie auta 50/mies., fundusz remontowy, paliwo 300, amortyzacja, oszczędności = 10 % dochodu, rozrywka).
-- Zakładki miesięcy: **dwa poziomy** — grupa (Opłaty stałe, Uroda, Zdrowie, Auto i transport, Oszczędności, Rozrywka, Wydatki nieregularne) → pozycja (np. Zdrowie: Apteka, Badania, Dentysta – ortodoncja, Leczenie prywatne). Kolumny: plan, wydatek, „✓” gdy równe. Osobna tabela „Wydatki nieregularne” w miesiącu: kategoria | nazwa | plan | wydatek.
-- Przychody: praca (2 osoby), 500+/800+, darowizny, odsetki, pozostałe, zwrot podatku.
-- „Roczny”: 17 pozycji (pozycja → kwota/mies. → kwota/rok → wykonanie → %) — użytkownik planuje grubo, księguje drobno (~40 kategorii). Notatka „trzeba dodać listę grubszych”: kurs angielskiego, mikrus, ubezpieczenie mieszkania, domeny, wakacje.
-- „Analiza”: miesiące × grupy (sumy). 2025: przychody 134 671, wydatki 134 852; Opłaty stałe 60 295, Codzienne 35 282, Wydatki nieregularne 24 009 (plan 15 000, 160 %), Zdrowie 6 568, Auto 4 680, Rozrywka 4 018.
-- Tabela „Wydatki nieregularne” za 2025 po kategoriach: Ubrania 6 547 (45 zakupów w 9 mies.), Dom 6 443, Osobiste 2 285, Usługi 2 035, Prezenty 1 500, Edukacja 598, Darowizny 320, Książki 199, Dziecko 24, Praca 10.
-- **Trzy worki odkładania** na osobnych kontach: „PNB sejf” (prąd 150/mies., ubezpieczenie auta 50/mies., serwis 100/mies.), „PNB lokacyjny / oszczędnościowy” (Fundusz Wydatków Nieregularnych: wakacje, prezenty, ubrania, wyposażenie, praca — **same zera w 2025**), „mBank oszcz.” (oszczędności długoterminowe = 10 % dochodu; IKE, nadpłata — nieużywane). „Oszczędności” prowadzi też poduszkę finansową, fundusz awaryjny, rezerwę w gotówce, lokaty — to konta i lokaty, które aplikacja już ma.
-- „Media”: odczyty liczników i koszt prądu z taryf (137–165/mies.) do kalibracji stawki. „Janeczka”: składniki wynagrodzenia. Oba poza zakresem.
-
-### Stan danych na devie
-
-Jeden budżet 2026 w wykonaniu, około 1 000 operacji z Importu styczeń–wrzesień; kategorie z września i października (Żywność, Mieszkanie, Transport, Zdrowie, Inne, Pensja, druga Rozrywka, drugie Odsetki) to dane testowe. Wszystkie wydatki mają rodzaj „bieżąca”, także Kredyt, Czynsz, Ubezpieczenia. Literówki: „Restaruacje”, „Subkrypcje AI”. Prąd: 4 płatności w roku (marzec, maj, lipiec, sierpień). Mocka 2025 nie ma.
+- **Architecture:** a Laravel monolith with an Inertia + Vue front end on PostgreSQL; production at `budget.kostecki.dev`, version 1.6.0.
+- **Users:** accounts are created by the administrator, each User sees only their own data; one person uses it.
+- **What exists that Agenda touches:**
+  - Category: one list across years, with a Rhythm for expenses (Fixed Charge, Running, Even Annual, Irregular) and an optional description.
+  - Month Plan: a Proposal per month written by the Rhythm rules, approved by the User; To Spend read from it. A Fixed Charge counts its plan until the first operation with a positive amount in the month, then the actual amount, so „paid / waiting” is readable from existing data (issue #299) but no view shows it as a list.
+  - Irregular Categories: a monthly Irregular Rate builds Collected, and a bill is paid from Collected.
+  - Dashboard notices, Month report, Budget (year plan vs Execution), Operations, Import, MCP connector, `user:backup` / `user:restore`.
+- **What does not exist:** no record of a future purchase or of any dated, not-yet-booked spending; the old Agenda / Cash Expectation design (ADR 0017–0022) was never built and was removed from the glossary (ADR-0104).
 
 ## Vision & Problem Statement
 
-Zmiana: jedna, zarządzana lista kategorii użytkownika (grupy, rytm, opis, archiwum) używana w całej aplikacji — budżetach, operacjach, Imporcie, planie miesiąca i raportach — zamiast kategorii kopiowanych co rok; na niej odczyt „na co wydaję” za miesiąc i rok z porównaniem lat oraz plan miesiąca, w którym wydatki płacone kilka razy w roku mają stałą miesięczną stawkę i „zebrane”, a pieniądze zostają na koncie głównym.
+Change: a new „Agenda” page that shows in one place what is still to pay in the current month (Fixed Charges paid and waiting, and the month's planned purchases) and keeps a purchase list for later months; a planned purchase (approximate month, what to buy, Category, exact or approximate amount) enters the Month Plan Proposal of its month on its Category.
 
-Ból / luka (wskazane przez użytkownika):
-1. nie ma osobnej tabeli kategorii zarządzanej w jednym miejscu; kategoria należy do roku, a archiwizacja jest per budżet,
-2. kategoria nie ma opisu („czym jest ta kategoria”) ani ustawień poza dwiema flagami,
-3. nie wiadomo, czy wystarczą płaskie kategorie, czy potrzebne są grupy albo podplany jednej kategorii (do planu miesiąca),
-4. brak wykresów i raportów: ile i na co w miesiącu, w roku, z porównaniem lat,
-5. plan miesiąca: prąd płacony 4–5 razy w roku po dodaniu rachunku w listopadzie widnieje jako plan miesiąca pełną kwotą, a użytkownik chce odkładać stałą kwotę; dotąd przelewał ją na inne konto i nie chce już tego robić,
-6. sekcja „odkładam / dobieram” nie zna celów (prąd, wakacje, cokolwiek, na co się zbiera) — po analizie budżetu 2025 zredukowane do „zebranego” przy kategoriach nieregularnych; cele długoterminowe poza zakresem.
+Pain / gap (user's words, condensed):
+1. „nie widzę co mam jeszcze do zapłacenia w jednym miejscu”,
+2. no place for a purchase list with an approximate date (e.g. a month), what to buy, Category and an exact or approximate amount, which other views would use.
 
-Wgląd (dlaczego dotąd tego nie było; słowa użytkownika): przy MVP taka była rekomendacja — początkowo wydawało się, że osobne kategorie nie są potrzebne; priorytetem była kontrola miesiąca, teraz czas na porządek.
+Insight (why not earlier): the September Agenda design predated Rhythms and the Month Plan and was a calendar of unbooked cash events with settlement in Import; it was never built. The Month Plan now carries most bills, so what is missing is the „when” and the purchases the plan does not know about.
 
-Rodzaj zmiany: nowy moduł (zarządzanie kategoriami) + znacząca funkcja (raporty i wykresy) + zmiana reguły (plan miesiąca dla wydatków nieregularnych) + migracja danych (istniejące operacje i budżety na nową listę).
+Change category: new module (Agenda page and purchase list) + modified rule (the Month Plan Proposal reads planned purchases).
 
 ## User & Persona
 
-Jedna osoba prowadzi budżet całego domu: loguje się i wpisuje wszystko, także dochody i wydatki drugiej osoby. Ta sama osoba zarządza listą kategorii i czyta raporty. Bez zmian.
+One person runs the household budget: logs in, enters everything including the other person's income and spending, plans the months and keeps the purchase list. Unchanged.
 
 ## Access Control
 
-Obecny model: konta tworzy administrator (`user:create`), samodzielna rejestracja jest wyłączona, każdy użytkownik widzi wyłącznie własne dane. Dostępne 2FA i passkeys. Lista kategorii i grupy są prywatne per użytkownik jak reszta danych.
+Current model: accounts are created by the administrator (`user:create`), self-registration is off, each User sees only their own data; 2FA and passkeys available; the MCP connector reads the signed-in User's data only. Planned purchases are private per User like every other record.
 
 No changes planned — current model preserved.
 
 ## Success Criteria
 
 ### Primary
-- Użytkownik przechodzi przepływ zmiany w aplikacji (kolejność wdrożenia: 1–2, potem 3–4, potem 5):
-  1. otwiera widok „Kategorie”: jedna lista przez lata, z grupami, rytmem, opisem i sekcją archiwum,
-  2. edytuje kategorię (grupa, rytm, opis) i widzi zmianę w budżecie, operacjach i Imporcie; istniejące budżety i ~1 000 operacji wskazują na tę listę bez ręcznej pracy,
-  3. w planie miesiąca wydatek płacony kilka razy w roku (prąd) ma stałą miesięczną stawkę i „zebrane” zamiast kwoty rachunku,
-  4. w miesiącu rachunku „do wydania” nie spada o cały rachunek, tylko o stawkę (i nadwyżkę ponad zebrane),
-  5. otwiera „Raporty”, wybiera miesiąc albo rok, widzi wydatki według grup i kategorii i porównuje z rokiem poprzednim.
-- Najmniejszy przyrost, który dowodzi, że zmiana działa: kroki 1–2 (lista kategorii + migracja istniejących danych). Bez niego raporty porównują lata po nazwie.
+- Step 1 (release 1.7.0, before 2026-12-31): the user opens „Agenda” and sees for the current month which Fixed Charges are paid and which are waiting (a payment short of the plan by more than 10% leaves the rest waiting), with the „waiting” total; the same total is on a Dashboard tile. No new data entry is needed.
+- Step 2 (release 1.8.0, January 2027), in order:
+  1. the user adds a planned purchase: approximate month, what to buy, Category, exact or approximate amount;
+  2. a purchase in a future month enters the Month Plan Proposal of that month on its Category; a purchase in a month whose plan is approved asks „Dodać do planu?” and on yes raises the Current Month Plan of the Category;
+  3. the month's purchases appear on its „to pay” list next to the Fixed Charges, with two totals („rachunki czekają X · zakupy ok. Y”); on an Irregular Category the purchase shows against Collected instead of raising the plan;
+  4. after buying, „Kupione” takes the purchase off the list, optionally linked to one operation of that Category and month;
+  5. a purchase not bought in its month stays as overdue at the top of Agenda until moved, marked bought or deleted.
 
 ### Secondary
-- Użytkownik nie potrzebuje już arkusza: ustawienia kwot, grupy i worki odkładania z Excela mają odpowiednik w aplikacji (plan roczny, grupy, rytm nieregularny).
-- Prąd i podobne wydatki nie wymagają osobnego konta na odkładanie: stawka i „zebrane” są widoczne w aplikacji, pieniądze zostają na koncie głównym.
-- Nowe funkcje powstają w zgodzie z design systemem (`context/foundation/design-system.md`), a braki design systemu, które przy tym wyjdą, są w nim poprawiane.
+- None. The one candidate (Irregular Categories on Agenda with Collected) was removed in the Socratic round (FR-011); the user picked no other.
 
 ### Guardrails
-- Kwoty: wykonanie kategorii, salda kont i „do wydania” nie zmieniają się przez migrację; żadna istniejąca operacja nie zmienia kwoty ani kategorii.
-- Import CSV/XLSX działa, a podpowiedzi kategorii trafiają co najmniej tak dobrze jak przed zmianą.
-- Budżet roczny i plan miesiąca działają po wdrożeniu bez ręcznej migracji: użytkownik otwiera 2026 i wszystko jest na miejscu.
-- `user:backup` i `user:restore` obejmują nową listę kategorii; stary snapshot nadal się wczytuje.
-- Dane, które już istnieją (budżety, kategorie, operacje, konta, lokaty), przechodzą w całości.
+- With no planned purchase, To Spend, balances, Execution, the year plan and the Month report are equal to the grosz to what they are today.
+- An Approved Month Plan never changes; the Current Month Plan changes only after the user's „Dodać do planu?”.
+- Import, category suggestions and the operation dialogs behave as today.
+- The MCP connector returns the same fields and amounts as today.
+- `user:backup` / `user:restore` carry purchases; snapshots from before the change still restore.
 
-Najszybszy sygnał awarii (wskazany przez użytkownika): zmienione kwoty lub kategorie istniejących operacji; gorsze podpowiedzi Importu; budżet 2026 wymagający ręcznego przypisania kategorii.
+## Timeline
+
+Three releases under one PRD, about 9 weeks after hours from 2026-12-01 to the end of February 2027:
+
+- 1.6.1, start of December 2026 (patch): S-59, #277.
+- 1.7.0, December 2026, hard date 2026-12-31 (the year turn): F-11 names, Agenda „to pay” for Fixed Charges + simple Dashboard tile, S-50.
+- 1.8.0, January 2027: planned purchases (Proposal, „Dodać do planu?” / „Zdjąć z planu?”, „Kupione”, overdue, backup/restore), S-53 Dashboard with one month tile, purchases as ⓘ on the Month Plan.
+- 1.9.0, February 2027: F-10 + S-49 Month Plan row, S-51 one name everywhere.
 
 ## Timeline acknowledgment
 
-Acknowledged on 2026-11-07: 10-week change requires sustained dedication; user accepted. Zakres obejmuje cztery części: moduł zarządzania kategoriami, migrację istniejących danych, zmianę reguły planu miesiąca (wydatki nieregularne), raporty i wykresy. Użytkownik odrzucił zmniejszenie zakresu do samego modułu kategorii; wdrożenie idzie wycinkami w kolejności 1–2 → 3–4 → 5.
+Acknowledged on 2026-11-30: a 9-week milestone in three releases of at most three weeks each requires sustained dedication; the user chose the three-step split with the UX fixes added and accepted it.
 
-## Decyzje strukturalne (Faza 4, przed FR)
+## UX fixes carried in (restated from GitHub issues, 2026-11-30)
 
-1. **Struktura: dwa poziomy.** Grupa (opcjonalna, ma typ przychód/wydatek, bez ustawień i bez planu, tylko sumuje w planie miesiąca, Budżecie i raportach) → kategoria. Operacja zawsze trafia na kategorię. „Podplany” to kategorie w grupie (Przedszkole → Jan / Adam / wydarzenia; Praca → Sebastian / Jana). Kredyt czy Czynsz mogą być bez grupy. Plan roczny jest na kategorii; grupa go sumuje (pula „Zmienne” jak „Wydatki nieregularne” w Excelu).
-2. **Ustawienia kategorii: rytm w planie miesiąca + opis** (poza dzisiejszymi: nazwa, ikona, kolor, kolejność, typ, archiwum). Rytm zastępuje flagi równomierna/jednorazowa i rachunek/bieżąca („trzeba scalić wszystko, aby to działało dobrze”). Domyślna kwota miesięczna niepotrzebna: wynika z planu rocznego.
-3. **Cztery rytmy** (przychód bez rytmu):
+Their source, the UX review of 2026-11-21 and the draft `prd-v4.md`, was removed on 2026-11-28; the issues are the only record. Restated here so the PRD does not point at a missing file.
 
-   | Rytm | Przykłady z 2025 | Kwota w propozycji planu miesiąca | Dziś |
-   |---|---|---|---|
-   | stała opłata | kredyt, czynsz, telefon, internet, przedszkole, ubezpieczenia | ostatnia kwota; po zapłacie faktyczna | „rachunek” |
-   | bieżąca | spożywcze 2 900, apteka, bilety i parking, paliwo, rozrywka, restauracje | limit na miesiąc, wiele transakcji | „bieżąca” |
-   | równomierna roczna | ubrania, dom, osobiste, usługi, prezenty, edukacja, książki, elektronika | plan roczny ÷ 12, obok „zostało X na Y mies.” | „równomierna” + „Pozostało w miesiącu” |
-   | nieregularna ze stawką | prąd, OC, serwis, rekolekcje, wakacje, domeny, ubezpieczenie mieszkania | stawka = plan roczny ÷ 12; „zebrane”; rachunek zużywa zebrane | brak |
+- **F-11 #309** (documents): the glossary records one Polish UI name per concept: executed amount, remainder, plan, income, budget phase, Own Transfer, Capital Movement, Spendable Liquidity, Total funds caption, Set-aside, Fixed Charge, Counterparty, going to the Budget; including „Faktycznie” or „Wydane” for the actual amount of the month. Open: which one — owner: user.
+- **S-50 #311**: in a Month Plan Proposal Enter moves to the next field; the user sees where proposed amounts come from (an ⓘ or once per Rhythm group) and the deadline „zatwierdź do 31.12, 23:59”; approval only by clicking „Zatwierdź” in a sticky bar showing the live To Spend. Open: whether Enter in an amount field approves the plan today (to reproduce with a test first).
+- **S-59 #320**: two-factor and passkey sections in Polish; no keyboard hints in the phone menu; Budget table headers that do not run into each other; „Usuń konto” in Settings says it deletes the login account and all its data, not a bank Account.
+- **#277**: dialogs (and likely sheets and notifications) respect the reduced-motion setting per Atrament; browser tests run with reduced motion and no longer wait extra for animations.
+- **S-53 #314**: Dashboard shows the month first: planned income / expenses / balance as one line, Accounts and Term Deposits above the budget block on a phone, notice cards with full labels, a captioned number in the narrow table, a To Spend tile that explains itself, opens the Month Plan and says why it is absent without a plan, „as of” stated once; the Dashboard still shows the current calendar year. Must not lose a notice's link to its filtered place (ADR-0050).
+- **F-10 #308** (documents, a new ADR changing ADR-0060): what a Month Plan row shows: „Zostało” for Running and Even Annual (today's deviation with the sign flipped, „ponad o X” over plan), how an Even Annual month overrun shows when the year is not over plan, the year caption as the Budget's Available Limit instead of Year after the Month, whether Year after the Month stays anywhere, the approved amount as a marker at „Plan” instead of its own column, a new Polish name for Month Remaining instead of „Pozostało w miesiącu”. Open questions owned by the user.
+- **S-49 #310**: the Month Plan row as decided in F-10 („Artykuły spożywcze” reads „Zostało 1 388,57” instead of a green −1 388,57), no „zostało 0,00” on a Fixed Charge, how much of a bill Collected covered on an Irregular row, no separate „Zatwierdzony” column, section totals for plan and actual, the To Spend formula with its amounts, column meaning by click or tap. Every amount equals today's reading to the grosz.
+- **S-51 #312**: one name per concept (from F-11) in every view and confirmation message, the Import preview included, while Import behaves as today; the MCP connector keeps returning the same fields.
 
-   Uwaga po rundzie Sokratesa: bieżąca i równomierna mają tę samą propozycję (plan ÷ 12); różni je tylko odczyt reszty roku. Do rozstrzygnięcia w Fazie 5, czy to dwa rytmy.
-4. **Archiwum globalne z przywracaniem.** Zarchiwizowana kategoria znika z wyboru (operacje, plan, nowy budżet), zostaje w historii, budżetach i raportach lat, w których miała wykonanie; na istniejącej operacji pozostaje i jest widoczna w selektorze tylko wtedy, gdy już jest wybrana.
-5. **Cele:** „zebrane” tylko przy kategoriach nieregularnych; sekcja „odkładam / dobieram” bez zmian (użytkownik odkłada ~10 % dochodu; domyślny procent jako nice-to-have); bez celów długoterminowych i bez nazwanych pozycji odkładania.
-6. **Pieniądze nieregularnych zostają na koncie głównym.** „Zebrane” to odczyt w planie, nie przelew; salda i Spendable Liquidity bez zmian. Bez osobnego odczytu „w tym zebrane” przy saldzie — zebrane tylko w wierszach kategorii.
-7. **Miesiąc rachunku** (lipiec, stawka 150, zebrane 300 + 150, rachunek 400): „do wydania” obniża się tylko o stawkę; rachunek zużywa zebrane (450 → 50); przekroczenie to rachunek ponad zebrane (600 → nadwyżka 150 obniża „do wydania”), nie ponad stawkę. Wynik miesiąca i raport liczą faktyczny rachunek.
-8. **Start zebranego:** od 0 w miesiącu oznaczenia kategorii jako nieregularnej, plus ręczne „zebrane startowe” (np. 300 z dotychczasowego sejfu); minione miesiące bez zmian.
-9. **31 grudnia:** niewydane zebrane przechodzi na styczeń jako zebrane startowe (rezerwa na zobowiązanie, które trwa; stan jak saldo, nie strumień); stawka nowego roku = plan roczny ÷ 12; użytkownik koryguje plan, gdy bufor rośnie. Zebrane jest odczytem liczonym z operacji i planów, więc grudniowe rachunki i korekty przeliczają je same.
-10. **Szkice zaakceptowane:** plan miesiąca z grupami (zwijane, suma grupy, sygnał przekroczenia na wierszu grupy) i rytmem w wierszu; widok „Kategorie” bez kwot (plan roczny zostaje w Budżecie, bo ta sama kategoria ma inny plan w każdym roku); nowy budżet bierze aktywne kategorie z listy, kwoty podpowiada z planu aktualnego poprzedniego roku; raport po grupach z rozwinięciem do kategorii i porównaniem z rokiem poprzednim; Budżet roczny też grupuje.
+Left out of this milestone, for later: S-52 #313 (explanations by one rule on Budget, Dashboard, Reports), S-54 #315 and S-55 #316 (amounts, Accounts and Term Deposits link to operations), S-56 #317 (report links), S-57 #318 (year change stays on the Month Plan; changes ADR-0087), S-58 #319 (the month travels between views).
 
 ## Functional Requirements
 
-### Lista kategorii
+### Agenda: to pay (release 1.7.0)
+- FR-001: User can open „Agenda” from the menu and the ⌘K palette and see, for the current month, which Fixed Charges are paid and which are waiting, with the „waiting” total; a Fixed Charge paid below its plan by more than a threshold percentage shows „zapłacone X · czeka Y” and Y counts in the total, a smaller shortfall counts as paid. Priority: must-have. Change: new
+  > Socrates: Counter-argument considered: „Ubezpieczenia na życie (plan 135,14, paid 56,95 for one of two people) would show paid under the To Spend rule while the second payment waits.” Resolution: partial payment shows the rest as waiting; To Spend is unchanged. Follow-up: „Internet 60,97 against 61,00 would show czeka 0,03.” Resolution: a percentage threshold; its value is open (Business Logic).
+- FR-002: User can see the „waiting” total on a simple Dashboard tile that leads to Agenda. Priority: must-have. Change: new
+  > Socrates: Counter-argument considered: „S-53 rebuilds the Dashboard in January, so a December tile is reworked a month later.” Resolution: kept as a minimal tile in today's layout; S-53 absorbs it (FR-016).
+- FR-003: User can add, edit and delete a planned purchase with a month, a description, an expense Category and one amount marked exact or approximate („ok.”). Priority: must-have. Change: new
+  > Socrates: Counter-argument considered: „the Proposal takes one number anyway, so »ok.« computes nothing.” Resolution: kept as a label shown on Agenda and at „Kupione” (plan vs actual); no ranges.
+- FR-004: User can see on Agenda the purchase list for later months, any month ahead; a purchase in a year without a Budget is marked „brak budżetu RRRR” and enters the Proposal once that Budget exists. Priority: must-have. Change: new
+  > Socrates: Counter-argument considered: „March 2028 has no Budget and no Proposal to enter.” Resolution: no horizon limit; the purchase waits for the Budget.
+- FR-005: User can see the purchases of a month in that month's Month Plan Proposal: on a Fixed Charge, Running or Even Annual Category the Proposal adds the purchase amount to the Category; on an Irregular Category the plan (Irregular Rate) stays and the purchase shows as an expected bill against Collected („zebrane 1 200 · nadwyżka ok. 1 300”), with To Spend feeling the surplus only at payment, as today. Priority: must-have. Change: modified
+  > Socrates: Counter-argument considered: „Elektronika i AGD is Irregular; adding 2 500 to its plan would count the purchase twice with Collected.” Resolution: on Irregular the purchase is an expected bill against Collected, the plan does not change.
+- FR-006: User can, when adding a purchase to a month with an approved plan, answer „Dodać do planu?”; yes raises the Current Month Plan of the Category (the Approved Month Plan stays); when that purchase is later moved or deleted, Agenda asks „Zdjąć z planu?”. Not asked for an Irregular Category (FR-005). Priority: must-have. Change: modified
+  > Socrates: Counter-argument considered: „after adding 600 to the plan and deleting or moving the purchase, the plan stays 600 higher.” Resolution: Agenda asks „Zdjąć z planu?”.
+- FR-007: User can see the month's purchases on its „to pay” list next to the Fixed Charges, with two totals: „rachunki czekają X · zakupy ok. Y”. Priority: must-have. Change: new
+  > Socrates: Counter-argument considered: „one total mixing exact bills and approximate purchases fakes precision.” Resolution: two totals, on Agenda and on the tile.
+- FR-008: User can mark a purchase „Kupione”, optionally linking one operation of that Category and month, chosen from a list that suggests close amounts; if the operation is later deleted the purchase stays bought and only loses the link, and a Category change keeps the link. Priority: must-have. Change: new
+  > Socrates: Counter-argument considered: „the linked operation is later deleted or recategorised after Import.” Resolution: the purchase stays bought; the link drops only on deletion.
+- FR-009: User can see a purchase not bought in its month as overdue at the top of Agenda and move it to another month, mark it bought or delete it; overdue covers purchases only. Priority: must-have. Change: new
+  > Socrates: Counter-argument considered: „an unpaid Fixed Charge from last month is overdue too.” Resolution: overdue is purchases only; a past month's bills belong to the Month report.
+- FR-010: Administrator can back up and restore planned purchases with `user:backup` / `user:restore` (a new snapshot version, older versions restore with no purchases); rolling back release 1.8.0 never deletes purchases: it refuses with a message while any purchase exists, so 1.8.0 stays a minor version. Priority: must-have. Change: modified
+  > Socrates: Counter-argument considered: „by the CHANGELOG rules a rollback that loses data is a major version; rolling back 1.8.0 would drop the purchases.” Resolution: the rollback refuses while any purchase exists.
+- FR-011: removed. Irregular Categories on Agenda with Collected in an expected month — the app has no dates for Irregular bills; a purchase in the Irregular Category (e.g. „Prąd, marzec, ok. 600”) does the same through FR-005. Moved to Non-Goals.
+  > Socrates: Counter-argument considered: „the app does not know in which month a Prąd bill is expected; a purchase does exactly this.” Resolution: removed.
 
-- FR-001: User can zobaczyć w widoku „Kategorie” jedną listę kategorii przez lata: grupy, kategorie z rytmem i opisem, sekcję archiwum. Priority: must-have. Change: new
-  > Socratic: Rozważono: trzecie miejsce z kategoriami, martwy ekran bez kwot, 40 kategorii na telefonie. Rozstrzygnięcie: bez kontrargumentu, zostaje jak zapisano.
-- FR-002: User can utworzyć kategorię i edytować jej nazwę, ikonę, kolor, kolejność, typ, grupę, rytm i opis. Priority: must-have. Change: modified
-  > Socratic: Kontrargument: zmiana typu (przychód ↔ wydatek) kategorii z operacjami łamie sumy. Rozstrzygnięcie: zmiana typu zablokowana, gdy kategoria ma jakąkolwiek operację w dowolnym roku.
-- FR-003: User can zarchiwizować kategorię i ją przywrócić; archiwalna znika z wyboru w operacjach, planie i nowym budżecie, a zostaje w historii i raportach. Priority: must-have. Change: modified
-  > Socratic: Rozważono: archiwalna z planem w bieżącym budżecie, brak „usuń”, przywrócenie z historią. Rozstrzygnięcie: bez kontrargumentu, zostaje jak zapisano (porządki literówek i danych testowych załatwia FR-023).
-- FR-004: User can utworzyć, nazwać, uporządkować i usunąć grupę kategorii; grupa jest opcjonalna, ma typ (przychód albo wydatek), nie ma planu ani ustawień, tylko sumuje. Priority: must-have. Change: new
-  > Socratic: Kontrargument: grupy także dla przychodów? Rozstrzygnięcie: tak, dla obu typów; grupa ma typ i nie miesza kategorii różnych typów.
-- FR-005: User can utworzyć nowy budżet, który bierze aktywne kategorie z listy (zamiast kopiować kategorie poprzedniego roku) i podpowiada kwoty planu z planu aktualnego poprzedniego roku. Priority: must-have. Change: modified
-  > Socratic: Kontrargument: „pyta tylko o kwoty” to 40 pustych pól. Rozstrzygnięcie: kwoty podpowiadane z planu aktualnego poprzedniego roku (jak dziś przy kopiowaniu); FR zaktualizowany.
+### UX fixes
+- FR-012: User meets one Polish name per concept in every view and message (F-11 in 1.7.0 decides the names; S-51 in 1.9.0 renames every view, Agenda included). Agenda is built on today's names. Priority: must-have. Change: modified
+  > Socrates: Counter-argument considered: „between F-11 in December and S-51 in February Agenda would speak new names and the rest old ones.” Resolution: Agenda uses today's names; S-51 renames everything at once.
+- FR-013: User can fill a Month Plan Proposal with Enter moving between fields, see where each proposed amount comes from, and approve only through a sticky „Zatwierdź” bar with the live To Spend (S-50, release 1.7.0; purchases join the „where from” hint in 1.8.0). Priority: must-have. Change: modified
+  > Socrates: Counter-argument considered: „the »where from« hint will not know purchases until 1.8.0.” Resolution: stays in December; Enter and the bar protect the December and January approvals; purchases are added to the hint in January.
+- FR-014: User reads the security sections in Polish, a phone menu without keyboard hints, readable Budget headers and a clear „Usuń konto” (S-59). Shipped as patch 1.6.1 at the start of December. Priority: must-have. Change: modified
+  > Socrates: Counter-argument considered: „these are fixes, not features; by the versioning rules they can ship now as a patch.” Resolution: patch 1.6.1, still part of this milestone.
+- FR-015: User with reduced motion set sees dialogs close without animation, and the browser tests no longer wait extra for animations (#277). Shipped as patch 1.6.1. Priority: must-have. Change: modified
+  > Socrates: Counter-argument considered: as FR-014. Resolution: patch 1.6.1.
+- FR-016: User sees the month first on the Dashboard with full notice labels and one month tile: „Do wydania X” (to the Month Plan) and „Czeka: rachunki Y, zakupy ok. Z” (to Agenda), replacing the FR-002 tile (S-53, release 1.8.0). Priority: must-have. Change: modified
+  > Socrates: Counter-argument considered: „Agenda's »waiting« tile and S-53's To Spend tile are two tiles about the same month.” Resolution: one month tile.
+- FR-017: User reads a Month Plan row with „Zostało”, without extra columns, with section totals and the To Spend formula (F-10, S-49, release 1.9.0); in 1.8.0 the Month Plan shows purchases only as an ⓘ at the Category amount, without changing the row layout. Priority: must-have. Change: modified
+  > Socrates: Counter-argument considered: „from January the row also shows purchases, so rebuilding it in February is double work.” Resolution: January shows purchases minimally (ⓘ); February rebuilds the row once, purchases included.
 
-### Migracja istniejących danych
-
-- FR-006: User can korzystać po wdrożeniu z istniejących budżetów, kategorii i operacji bez ręcznej pracy: kategorie o tej samej nazwie i typie w różnych latach stają się jedną kategorią listy, a kwoty i przypisania operacji nie zmieniają się. Priority: must-have. Change: new
-  > Socratic: Kontrargument: literówki („Restaruacje” / „Restauracje”) nie scalą się automatycznie. Rozstrzygnięcie: ręczne scalanie kategorii po migracji — nowy FR-023 (must-have).
-- FR-007: User can zobaczyć rytm nadany istniejącym kategoriom automatycznie z dzisiejszych flag i go poprawić. Priority: must-have. Change: new
-  > Socratic: Rozważono: wszystko jest dziś „bieżąca”, mapowanie zmienia plan bieżącego miesiąca. Rozstrzygnięcie: bez kontrargumentu, zostaje jak zapisano.
-
-### Plan miesiąca
-
-- FR-008: User can zobaczyć w planie miesiąca kategorie w grupach z sumą grupy (zwijane) oraz kategorie bez grupy osobno; sygnał przekroczenia kategorii jest widoczny także na wierszu zwiniętej grupy. Priority: must-have. Change: modified
-  > Socratic: Kontrargument: zwinięta grupa ukrywa przekroczenie. Rozstrzygnięcie: sygnał „ponad plan” na wierszu grupy; FR zaktualizowany.
-- FR-009: User can zobaczyć propozycję planu, w której kwota kategorii wynika z rytmu: stała opłata — ostatnia kwota; bieżąca — limit miesięczny; równomierna roczna — plan roczny ÷ 12 z odczytem „zostało X na Y mies.”; nieregularna — plan roczny ÷ 12. Priority: must-have. Change: modified
-  > Socratic: Kontrargument: „reszta roku ÷ pozostałe miesiące” skacze (1 500 we wrześniu → 200 w październiku). Rozstrzygnięcie: plan ÷ 12 z informacją o reszcie roku; FR zaktualizowany.
-- FR-010: User can oznaczyć kategorię jako nieregularną, podać zebrane startowe i zobaczyć przy niej stawkę oraz „zebrane”; „do wydania” obniża się o stawkę w każdym miesiącu, także bez rachunku. Priority: must-have. Change: new
-  > Socratic: Kontrargument: od kiedy liczy się zebrane przy oznaczeniu w listopadzie. Rozstrzygnięcie: od 0 w miesiącu oznaczenia plus ręczne zebrane startowe; minione miesiące bez zmian; FR zaktualizowany.
-- FR-011: User can zaksięgować rachunek na kategorię nieregularną tak, że zużywa on „zebrane”, a „do wydania” obniża tylko nadwyżka ponad zebrane; przekroczenie to rachunek ponad zebrane. Priority: must-have. Change: new
-  > Socratic: Kontrargument: zwrot, edycja lub usunięcie rachunku. Rozstrzygnięcie: zebrane jest odczytem liczonym z operacji (zwroty netto) i planów, nie zapisaną liczbą, więc każda korekta przelicza je sama.
-- FR-012: User can zobaczyć w nowym budżecie zebrane startowe kategorii nieregularnej przeniesione z 31 grudnia. Priority: must-have. Change: new
-  > Socratic: Kontrargument: budżet 2027 tworzony w grudniu, gdy zebrane jeszcze się zmienia. Rozstrzygnięcie: zebrane startowe to odczyt stanu na 31 grudnia, nie liczba zapisana przy tworzeniu budżetu.
-- FR-013: User can korzystać z „odkładam / dobieram” jak dotąd. Priority: must-have. Change: preserved
-  > Socratic: Kontrargument: 10 % dochodu to ustawienie, nie ręczny wpis. Rozstrzygnięcie: nowy FR-024 (nice-to-have); FR-013 bez zmian.
-
-### Raporty
-
-- FR-014: User can wybrać okres raportu: miesiąc albo rok. Priority: must-have. Change: new
-  > Socratic: Kontrargument: brak okresu „ostatnie 12 miesięcy”. Rozstrzygnięcie: nowy FR-025 (nice-to-have); v1 miesiąc i rok.
-- FR-015: User can zobaczyć przychody, wydatki, wynik oraz grupy i kategorie z kwotą (i udziałem % dla wydatków) w wybranym okresie, jako wykres i tabelę, z rozwinięciem grupy do kategorii. Priority: must-have. Change: new
-  > Socratic: Kontrargument: udział % przychodów bez sensu. Rozstrzygnięcie: udział % tylko dla wydatków; FR zaktualizowany.
-- FR-016: User can porównać okres z tym samym okresem rok wcześniej (kwota, różnica) na tej samej kategorii listy. Priority: must-have. Change: new
-  > Socratic: Kontrargument: 2025 jest w Excelu, nie w aplikacji. Rozstrzygnięcie: mock 2025 tylko na devie (seeder); na produkcji porównanie lat działa od 2027.
-- FR-017: User can zobaczyć kwoty grup i kategorii w kolejnych miesiącach roku (trend). Priority: nice-to-have. Change: new
-  > Socratic: Kontrargument: sezonowość nieregularnych (0, 0, 430, 0) psuje wykres. Rozstrzygnięcie: trend domyślnie po grupach, rozwinięcie do kategorii na życzenie.
-- FR-018: User can przejść z kategorii w raporcie do jej operacji w wybranym okresie. Priority: nice-to-have. Change: new
-  > Socratic: Kontrargument: strona Operacje filtruje po nazwie i typie (ADR-0016). Rozstrzygnięcie: filtr po kategorii listy (i grupie); zmiana ADR-0016.
-
-### Zachowane i dostosowane
-
-- FR-019: User can wybrać kategorię operacji spośród aktywnych kategorii listy (w grupach); kategoria archiwalna na istniejącej operacji pozostaje i jest widoczna w selektorze tylko wtedy, gdy jest już wybrana. Priority: must-have. Change: modified
-  > Socratic: Kontrargument: edycja starej operacji na kategorii archiwalnej. Rozstrzygnięcie: kategoria zostaje, formularz nie wymusza zmiany; FR zaktualizowany.
-- FR-020: User can importować operacje z podpowiedziami kategorii jak dotąd; podpowiedź wskazuje kategorię listy, trafność nie gorsza niż przed zmianą. Priority: must-have. Change: preserved
-  > Socratic: Rozważono: pomiar „nie gorzej”, uczenie z wielu lat (ADR-0034). Rozstrzygnięcie: bez kontrargumentu, zostaje jak zapisano.
-- FR-021: User can korzystać z budżetu rocznego (plan początkowy, plan aktualny, wykonanie) jak dotąd, z kategoriami w grupach i sumą grupy; sumy całości nie zmieniają się przez migrację. Priority: must-have. Change: modified
-  > Socratic: Kontrargument: Budżet bez grup byłby jedynym widokiem bez nich. Rozstrzygnięcie: Budżet też grupuje; zmiana z preserved na modified.
-- FR-022: User can wykonać `user:backup` i `user:restore` obejmujące listę kategorii, grupy, rytm, opis, zebrane startowe i miesiąc oznaczenia; snapshot w starym formacie nadal się wczytuje. Priority: must-have. Change: modified
-  > Socratic: Rozważono: zebrane jako odczyt, restore starego formatu = ta sama migracja. Rozstrzygnięcie: bez kontrargumentu, zostaje jak zapisano.
-
-### Dodane w rundzie Sokratesa
-
-- FR-023: User can scalić dwie kategorie listy w jedną: operacje, plany i zebrane przechodzą na kategorię docelową, po potwierdzeniu z podglądem liczb (ile operacji, jakie plany). Priority: must-have. Change: new
-  > Socratic: Kontrargument: nieodwracalne. Rozstrzygnięcie: potwierdzenie z podglądem liczb przed scaleniem; FR zaktualizowany.
-- FR-024: User can ustawić domyślny procent planowanych przychodów, który propozycja planu wpisuje jako „odkładam”. Priority: nice-to-have. Change: new
-  > Socratic: Wynika z FR-013; bez osobnego wyzwania.
-- FR-025: User can wybrać okres raportu „ostatnie 12 miesięcy”. Priority: nice-to-have. Change: new
-  > Socratic: Wynika z FR-014; bez osobnego wyzwania.
+### Preserved
+- FR-018: User sees To Spend, balances, Execution, the year plan, the Month report and the MCP connector's fields and amounts equal to the grosz to today when there is no planned purchase. Priority: must-have. Change: preserved
+  > Socrates: Counter-argument considered: „the MCP connector also reads the Month Plan and To Spend and is not listed.” Resolution: added; Agenda in MCP is for later.
+- FR-019: User imports statements and enters operations exactly as today: Import, category suggestions and the operation dialogs do not change behaviour and say nothing about purchases. Priority: must-have. Change: preserved
+  > Socrates: Counter-argument considered: „Import sees 2 389 in Elektronika i AGD in June and stays silent while the washing machine waits.” Resolution: Import stays silent; overdue reminds of the purchase.
+- FR-020: Administrator can restore a snapshot made before this change. Priority: must-have. Change: preserved
+  > Socrates: Counter-argument considered: „a 1.8.0 snapshot with purchases is refused by 1.7.0 after a rollback.” Resolution: accepted as rare; a rollback uses the whole-database backup and `user:restore` refuses a newer version with a clear message, as today.
 
 ## User Stories
 
-### US-01: Jedna lista kategorii po migracji
+### US-01: What is still to pay in December
+- Given the December 2026 plan is approved and Kredyt (1 559,66) and Czesne (367,20) are paid while Czynsz (923,07), Ubezpieczenia na życie (135,14), Zajęcia pozalekcyjne (133,70), Telefony, Internet and Streaming are not
+- When the user opens „Agenda”
+- Then the paid Fixed Charges are marked paid, the others waiting, the „waiting” total equals the sum of the waiting plans, and the Dashboard tile shows the same total
 
-- **Given** budżet 2026 w wykonaniu z ~1 000 operacji i kategoriami z flagami
-- **When** użytkownik po wdrożeniu otwiera „Kategorie”
-- **Then** widzi jedną listę kategorii z rytmem nadanym z flag, może nadać grupy i opisy, a budżet 2026, operacje i Import działają bez ręcznej pracy
-
-#### Acceptance Criteria
-- Wykonanie każdej kategorii budżetu 2026 i salda kont są co do grosza takie jak przed migracją.
-- Żadna operacja nie zmieniła kategorii ani kwoty.
-
-### US-02: Prąd jako wydatek nieregularny
-
-- **Given** kategoria Prąd oznaczona jako nieregularna, plan roczny 1 800, zebrane 300 na 1 lipca
-- **When** 12 lipca Import księguje rachunek 400 na Prąd
-- **Then** w planie lipca Prąd pokazuje stawkę 150, rachunek 400 i zebrane 50; „do wydania” lipca jest obniżone o 150, nie o 400; saldo konta głównego spadło o 400
-
-#### Acceptance Criteria
-- Przy rachunku 600 „do wydania” lipca jest obniżone o 300 (stawka 150 + nadwyżka 150), zebrane 0, wiersz oznaczony jako przekroczony.
-- Wynik lipca i raport roku liczą 400 (faktyczny rachunek), nie 150.
+### US-02: A washing machine in June
+- Given no purchase exists and the June 2027 plan is not approved
+- When the user adds „Pralka, czerwiec 2027, Elektronika i AGD, ok. 2 500”
+- Then the June Proposal shows 2 500 more on Elektronika i AGD with the purchase as its source, the purchase is on June's „to pay” list, and after „Kupione” with the 2 389,00 operation it leaves the list
 
 ## Business Logic
 
-Kategoria nieregularna obniża „do wydania” co miesiąc o stawkę (plan roczny ÷ 12), która powiększa jej zebrane; rachunek zużywa zebrane, a „do wydania” miesiąca obniża tylko nadwyżka rachunku ponad zebrane.
+A Fixed Charge waits while the operations of the month have paid less than its plan by more than 10% of the plan; a planned purchase waits in its month, and the Month Plan Proposal adds it to its Category, except on an Irregular Category, where it becomes an expected bill against Collected.
 
-Obecnie system liczy „do wydania” jako: przychody (plan, a po wpływie kwota faktyczna) − pozycje „rachunek” (plan, a po wpłacie kwota faktyczna) − pozycje „bieżąca” (większa z: plan, kwota faktyczna) − odkładam + dobieram (`context/foundation/glossary.md`, To Spend; ADR-0033). Wydatek płacony kilka razy w roku nie pasuje: jako „bieżąca” startuje od ostatniej kwoty i obniża „do wydania” skokiem w miesiącu rachunku, jako „jednorazowa” startuje od 0 i znika z miesięcy bez płatności.
-
-Ta zmiana modyfikuje regułę przez rytm kategorii (zastępuje flagi równomierna/jednorazowa i rachunek/bieżąca):
-- **stała opłata** — jak dziś „rachunek”: plan, a po pierwszej płatności kwota faktyczna;
-- **bieżąca** — jak dziś „bieżąca”: większa z planu i kwoty faktycznej; przekroczenie, gdy miesiąc > limit;
-- **równomierna roczna** — jak bieżąca w „do wydania”, ale propozycja to plan roczny ÷ 12 z odczytem „zostało X na Y mies.”, a przekroczenie liczy się wobec planu rocznego, nie miesiąca;
-- **nieregularna ze stawką** — do „do wydania” wchodzi stawka (plan roczny ÷ 12) w każdym miesiącu; stawka powiększa zebrane; rachunek (operacja na tej kategorii, zwroty netto) zmniejsza zebrane; część rachunku ponad zebrane (łącznie ze stawką bieżącego miesiąca) obniża „do wydania” tego miesiąca i jest przekroczeniem. Przykład: plan 1 800 → 150/mies.; zebrane 300 na 1 lipca; rachunek 400 → zebrane 50, „do wydania” lipca niżej tylko o 150; rachunek 600 → zebrane 0, „do wydania” niżej o 300.
-
-Zebrane jest odczytem (nie zapisaną liczbą): zebrane startowe (ręczne przy oznaczeniu, albo stan na 31 grudnia poprzedniego roku) + suma stawek od miesiąca oznaczenia − rachunki (zwroty netto), nie mniej niż 0. Widać je przy wierszu kategorii w planie miesiąca i w Podsumowaniu miesiąca. Nie zmienia sald kont ani Spendable Liquidity; pieniądze zostają na koncie głównym. Na 31 grudnia zebrane przechodzi na nowy rok; stawka nowego roku = nowy plan roczny ÷ 12.
-
-Grupa nie ma reguły: sumuje plan i wykonanie swoich kategorii w planie miesiąca, Budżecie i raportach; sygnał przekroczenia kategorii pokazuje się także na wierszu grupy.
-
-Raport okresu i porównanie lat to nowy odczyt bez nowej reguły: kwoty kategorii w okresie to wykonanie z operacji datowanych w tym okresie, zwroty netto, bez transferów własnych i ruchów kapitału; wynik miesiąca równa się Wynikowi miesiąca (Month Result), suma roku równa się wykonaniu w Budżecie. Porównanie lat działa po kategorii listy (tej samej tożsamości), nie po nazwie.
+- **Paid / waiting (new rule).** Inputs the user sees: the Fixed Charge's plan for the month (Current Month Plan, or the Proposal before approval) and the operations of that Category dated in the month. Output: paid, or „zapłacone X · czeka Y” where Y = plan − paid when the shortfall is more than 10% of the plan; a smaller shortfall counts as paid. It is a reading on Agenda and its tile; To Spend keeps its own rule (a Fixed Charge counts the actual amount after the first positive operation), so the two readings differ on purpose for a partly paid charge.
+- **Purchase in the Proposal (modified rule).** The system currently writes a Month Plan Proposal per Category from its Rhythm. This change adds the amounts of the month's planned purchases to their Fixed Charge, Running or Even Annual Category in that Proposal. On an Irregular Category the Proposal stays the Irregular Rate and the purchase is shown as an expected bill: Collected, the purchase amount and the surplus over Collected; To Spend feels the surplus only when the bill is paid, as today. In a month whose plan is approved nothing changes without the user's „Dodać do planu?”; moving or deleting such a purchase asks „Zdjąć z planu?”.
+- **Totals.** The „to pay” list shows two totals: waiting bills (exact) and the month's purchases not yet bought („ok.” when any is approximate).
+- **Overdue.** A purchase not marked bought after its month ends is overdue until moved, bought or deleted; the next month's Proposal ignores it until it is moved.
 
 ## Non-Functional Requirements
 
-- Kwoty w raporcie, planie miesiąca i Budżecie są co do grosza równe dla tego samego okresu: suma kategorii raportu za rok = wykonanie Budżetu, wynik miesiąca raportu = Wynik miesiąca; suma grupy = suma jej kategorii.
-- Dotychczasowe wymagania aplikacji obowiązują nowe widoki: raport roku otwiera się w czasie do 2 sekund przy 10 000 operacji (`context/foundation/prd-mvp.md`, sekcja 10), izolacja danych użytkownika, kwoty bez obliczeń zmiennoprzecinkowych.
+- The „waiting” totals on Agenda and on the Dashboard tile are equal to the grosz to the sum of the waiting amounts by the rule above, in every place they appear.
+- With no planned purchase, every amount the app shows today (To Spend, balances, Execution, year plan, Month report, MCP answers) is unchanged to the grosz.
+- Adding, editing and moving a purchase and „Kupione” can be done by keyboard alone with a visible focus; with „reduce motion” set, nothing animates on closing.
+- Agenda meets the app's existing speed and phone thresholds; no new targets.
 
 ## Constraints & Preserved Behavior
 
-Nie mogą się zepsuć:
-- Kwoty: wykonanie każdej kategorii, salda kont i lokat, Spendable Liquidity, Total funds, „do wydania” zatwierdzonych planów minionych miesięcy — co do grosza jak przed migracją. Żadna operacja nie zmienia kwoty, daty, konta ani kategorii (kategoria dostaje nową tożsamość listy, ale tę samą nazwę i typ).
-- Budżet roczny: plan początkowy, plan aktualny, wykonanie, „Pozostało w miesiącu” minionych miesięcy. Rytm działa na propozycje i „do wydania” od miesiąca, w którym został nadany lub zmieniony; minione miesiące bez zmian.
-- Import: formaty, duplikaty, podpowiedzi kategorii (trafność mierzona na tych samych danych przed i po zmianie kodu; porządki w danych kończą się przed pomiarem „przed”).
-- Plan miesiąca: zatwierdzanie, „odkładam / dobieram”, tempo, powiadomienia, Podsumowanie miesiąca.
-- `user:backup` / `user:restore`: nowa wersja formatu obejmuje listę kategorii, grupy, rytm, opis, zebrane startowe i miesiąc oznaczenia; snapshot w starym formacie wczytuje się przez tę samą migrację co wdrożenie (nazwa + typ → kategoria listy, rytm z flag).
-
-Migracja danych (wskazane przez użytkownika):
-- Automatyczny `user:backup` każdego użytkownika przed zmianą schematu.
-- Liczby kontrolne po migracji: suma wykonania per budżet i per kategoria, liczba operacji, salda kont — porównane przed/po i zapisane w logu; różnica zatrzymuje wdrożenie.
-- Powrót do wersji sprzed (rollback): migracja odwracalna albo przywrócenie ze snapshotu bez utraty operacji dodanych po wdrożeniu.
-- Kategorie o tej samej nazwie i typie w różnych budżetach stają się jedną kategorią listy; rytm z flag (mapowanie do ustalenia w ADR; dziś wszystkie wydatki są „bieżąca”); żadna kategoria nie jest nieregularna domyślnie; grupy puste po migracji.
-
-Wymogi istniejącego systemu:
-- Zmiana reguły „do wydania”, zasady „kategoria należy do jednego budżetu” (słownik: Category, _Avoid_ „a Category identity that spans years”) i kopiowania kategorii (ADR-0014) wymaga wpisów w `context/foundation/glossary.md` i nowych ADR przed kodem; dotknięte też ADR-0016 (filtr Operacji), ADR-0034 (podpowiedzi Importu), ADR-0024/0033 (pula równomiernych, plan miesiąca).
-- Dane 2025 tylko na devie (seeder), do sprawdzenia porównania lat; produkcja porównuje lata od 2027.
-- Produkcja ma dane, których nie wolno stracić: migracja wdrażana tylko po testach na PostgreSQL z kopią danych produkcyjnych; bez okna serwisowego, ale bez utraty operacji.
-- Każdy nowy widok (Kategorie, Raporty) i zmieniony (plan miesiąca, Budżet, selektor kategorii) ma stany w kitchen sinku `/dev/...`, przechodzi `npm run check:ui` i używa tokenów design systemu (`context/foundation/design-system.md`); brak w design systemie, który przy tym wyjdzie, jest poprawiany w nim (Secondary).
+- **Glossary first.** ADR-0104 removed Agenda, Cash Expectation and Settlement candidate; „Forecast”, „Schedule”, „due date” and „a Category with a due month” are _Avoid_. Step 1 starts with a new glossary entry (Agenda, paid / waiting) and a new ADR; step 2 with an entry for the planned purchase and an ADR for its effect on the Proposal and on Irregular Categories. The old ADRs 0017–0022 stay superseded.
+- **Data.** Existing data does not change; purchases are new records. Rolling back release 1.8.0 refuses while any purchase exists (FR-010).
+- **Snapshots.** `user:backup` gets a new snapshot version carrying purchases, restored with their Category and optional operation; older versions restore with no purchases; a newer snapshot is refused by older code with a clear message.
+- **MCP connector.** Same tools, fields and amounts; Agenda in MCP is not part of this change.
+- **Import and operation dialogs.** No change in behaviour or copy about purchases.
+- **UI.** Atrament design system: tokens only; every Agenda state on its design-system preview page and under the UI check.
+- **Versioning.** 1.6.1 is a patch (fixes only); 1.7.0, 1.8.0 and 1.9.0 are minor versions under the CHANGELOG rules.
 
 ## Product framing
 
-- Typ produktu: No change — existing web-app.
-- Skala: No change — jedna osoba (small).
-- Termin: brak twardego terminu; cel 10 tygodni, praca po godzinach.
+- Product type: no change — existing web app.
+- Target scale: no change — one household, one person entering data.
+- Time: hard deadline 2026-12-31 for release 1.7.0 (Agenda „to pay”, before the year turn); no hard date for 1.8.0 and 1.9.0; after-hours work.
 
 ## Non-Goals
 
-- **Plan na grupie i więcej niż dwa poziomy.** Grupa tylko sumuje kategorie; bez limitu grupy, bez podgrup. Pula „Zmienne” to suma planów jej kategorii.
-- **Import arkusza budżetu, liczniki mediów, wynagrodzenia.** Zakładki „Roczny”, „Media” i „Janeczka” nie mają odpowiednika w aplikacji; dane 2025 wchodzą tylko jako mock na devie.
-- **Cele długoterminowe i nazwane pozycje odkładania.** IKE, poduszka, fundusz awaryjny jako byty z kwotą docelową — użytkownik ich nie używa („generalnie tylko odkładam jakieś 10 % z miesiąca”); „odkładam / dobieram” zostaje jedną kwotą.
+- **No receivables or expected income.** Agenda holds spending only: no „someone will pay me back”, no expected inflows (issue #343 stays separate).
+- **No recurring purchases.** A planned purchase is one-off; anything that returns every month or year is a Category's Rhythm.
+- **No change to Fixed Charges.** Agenda adds no field to a Category (payment day, Account) and does not change the To Spend rule for a Fixed Charge; paid / waiting is a reading of existing data.
+- **No Irregular Categories on Agenda without a purchase** (FR-011 removed in the Socratic round).
 
 ## Open Questions
 
-1. **Mapowanie dzisiejszych flag na rytm przy migracji.** „Rachunek” → stała opłata jest jasne; „bieżąca” równomierna → bieżąca czy równomierna roczna, „jednorazowa” → równomierna roczna czy nieregularna? Na devie wszystkie wydatki są „bieżąca”. Właściciel: użytkownik, przy ADR rytmu; FR-007 i tak pozwala poprawić.
-2. **Słownictwo UI dla stawki i zebranego.** Wiersz nieregularny mówi dziś w szkicach „odkładam 150 · zebrane 450”, a sekcja na dole to też „odkładam”; nazwy polskie i angielskie (słownik) do ustalenia w ADR. Właściciel: użytkownik.
-3. **Pojęcia z dokumentów, których nie ma w kodzie** (Earmark, Reserve, Year Close, Cash Expectation) są zdefiniowane na „kategorii należącej do budżetu” i łączeniu po nazwie. Czy przepisać ich definicje w słowniku w tej zmianie, czy oznaczyć jako do rewizji? Właściciel: użytkownik, przy ADR tożsamości kategorii.
-4. **Porządek w danych przed migracją.** Literówki, dane testowe z września–października, błędnie przypisane operacje (Prime Video w Rozrywce, Sinsay w Artykułach spożywczych) — czy użytkownik sprząta przed wdrożeniem, czy po, przez FR-023 i zmianę kategorii operacji? Wpływa na pomiar trafności Importu „przed”. Właściciel: użytkownik.
+1. F-11: „Faktycznie” or „Wydane” for the actual amount of the month, and the other names of the consistency list. — Owner: user; decided in release 1.7.0.
+2. F-10: the new Polish name for Month Remaining, how an Even Annual month overrun shows, whether Year after the Month stays. — Owner: user; release 1.9.0.
+3. S-50: does Enter in a Proposal amount field approve the plan today? — Owner: plan (reproduce with a test first).
+4. Even Annual purchase: the Proposal adds the purchase to the month; whether the year signal („W roku … z …”) should also expect it. — Owner: plan of release 1.8.0.
+5. The glossary name of a planned purchase (Polish UI „zakup”, „planowany zakup”) and of paid / waiting, under the _Avoid_ list („due date”, „Schedule”). — Owner: user, in the ADRs of steps 1 and 2.
 
-## Forward: technical-roadmap
+## Forward: technical roadmap
 
-- Ten dokument zastępuje `context/foundation/prd-v2.md` i wycinki S-11…S-17 w `context/foundation/roadmap.md` (zmiana `period-report-by-category` usunięta w tej sesji); `/10x-prd` i `/10x-roadmap` powinny to uwzględnić (nowa wersja PRD, nowy kamień milowy).
-- Przed kodem: wpisy w `context/foundation/glossary.md` (Category przez lata, Category Group, Rhythm, stawka, zebrane) i nowe ADR; zmiana terminu oznaczonego _Avoid_ („a Category identity that spans years”) oraz ADR-0014, ADR-0016, ADR-0024/0033 (pula równomiernych → rytm), ADR-0034.
-- Kolejność wdrożenia: (1) lista kategorii + grupy + migracja + Kategorie + selektory + Budżet z grupami + snapshot v+1; (2) rytmy w planie miesiąca, nieregularna i zebrane, Podsumowanie miesiąca; (3) Raporty (okres, grupy, porównanie lat, wykres — biblioteka wykresów to decyzja planu plus ADR, `.ai/rules/reports.md`); nice-to-have po nich.
-- Migracja: `user:backup` przed, liczby kontrolne po (suma wykonania per budżet/kategoria, liczba operacji, salda), rollback; testy na PostgreSQL z kopią danych produkcyjnych.
-- Mock budżetu 2025 z operacjami tylko na devie (seeder) do porównania lat i trendu.
-- Pomiar trafności podpowiedzi Importu przed i po na tych samych danych (istnieje próg z `import-category-suggestions`); porządki w danych przed pomiarem „przed”.
-- Odczyt „zebrane” liczony, nie przechowywany: zebrane startowe + stawki od miesiąca oznaczenia − rachunki netto, min 0; na 31 grudnia staje się zebranym startowym nowego roku.
+Moved out of the body on 2026-11-30 when `/10x-prd` flagged them as implementation detail; for `/10x-plan`, not for the PRD.
+
+- The purchase migration's `down()` drops the table only when it is empty and otherwise refuses with a message (FR-010, keeps 1.8.0 minor).
+- Migrations and amount readings are tested on PostgreSQL.
+- #277: Playwright runs with reduced motion; the global `expect.timeout` workaround from `e2e-in-ci` comes off.
+- A `/dev/...` kitchen sink for every Agenda state; `npm run check:ui` guards the views.
+- Every Inertia prop change on both sides with an `assertInertia` test.
+- `user:restore` remaps the purchase's Category and optional operation ids.
 
 ## Quality cross-check
 
-Run 2026-11-07: Access Control, Business Logic, Project artifacts, Timeline-cost acknowledgment, Non-Goals, Preserved behavior — all present. Status: accepted.
+2026-11-30, brownfield: Access Control, Business Logic (one-sentence rule), project artifacts, timeline-cost acknowledgment, Non-Goals and preserved behavior all present. Accepted by the user; no gaps carried to the PRD.

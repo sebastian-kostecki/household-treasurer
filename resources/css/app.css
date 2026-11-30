@@ -102,6 +102,22 @@
     ::file-selector-button {
         border-color: var(--color-gray-200, currentColor);
     }
+
+    /*
+      Reduced motion (ADR-0115): no CSS animation or transition, except the
+      rotating Spinner. `!important` in `base` beats the `animate-*` and
+      `transition-*` utilities; `animation-name: none` lets Reka `Presence`
+      unmount a closed dialog at once.
+    */
+    @media (prefers-reduced-motion: reduce) {
+        *:not(.animate-spin),
+        *:not(.animate-spin)::before,
+        *:not(.animate-spin)::after {
+            animation-name: none !important;
+            transition-duration: 0s !important;
+            transition-delay: 0s !important;
+        }
+    }
 }
 
 @layer utilities {
@@ -692,6 +708,11 @@
     /* Shortcut line above the user in the sidebar footer. */
     .sidebar-hint {
         @apply text-sidebar-foreground px-2 text-[11px]/4;
+    }
+
+    /* The phone menu (the sidebar as a sheet) shows no keyboard hints. */
+    [data-mobile='true'] :is(.kbd, .sidebar-hint) {
+        @apply hidden;
     }
 
     /* "Szukaj i przejdź" button: sidebar-accent at rest, like the search field of the pattern. */
@@ -2120,6 +2141,17 @@
 
     .budget-category-header-row {
         @apply table-header border-border/60 hidden border-b px-4 py-2.5;
+    }
+
+    /* Amount labels wrap inside their column; `table-header` would keep them on one line. */
+    .budget-category-header-row
+        > :is(
+            .budget-category-cell-initial,
+            .budget-category-cell-current,
+            .budget-category-cell-execution,
+            .budget-category-cell-remaining
+        ) {
+        @apply self-end whitespace-normal;
     }
 
     @variant md {

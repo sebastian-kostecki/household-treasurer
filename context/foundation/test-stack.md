@@ -15,7 +15,7 @@
 - storageState: playwright/.auth/user.json (gitignored)
 - seed: tests/e2e/seed.spec.ts — protects #7 (a critical browser flow stops working although HTTP and Vitest tests pass; here the operation dialog: add expense, list, reload, delete; a gate spec, tag @gate)
 - browser CLI: playwright-cli (session `-s=household-treasurer`), command skill at .claude/skills/playwright-cli/SKILL.md
-- updated: 2026-11-19
+- updated: 2026-11-30
 
 ## E2E w CI
 
@@ -23,8 +23,8 @@
 
 - job `e2e` w `.github/workflows/tests.yml`, równolegle do `ci`, na pushu do `main` i `development` oraz każdym PR; własna usługa PostgreSQL 18
 - komenda: `npm run e2e:gate` (`playwright test --project=gate`); projekt `gate` wybiera testy z tagiem `@gate` i zależy od `setup`, projekt `chromium` (lokalnie) ich nie uruchamia
-- bramki: `seed`, `import-other-format-without-header`, `month-plan-groups`, `irregular-collected`, `import-approve`
+- bramki: `seed`, `import-other-format-without-header`, `month-plan-groups`, `irregular-collected`, `import-approve`, `reduced-motion`
 - serwer na runnerze: `scripts/e2e-server-ci.sh` (wybierany po `GITHUB_ACTIONS`); build, migrację i seed robi job, skrypt odmawia startu przy `public/hot` lub bez `public/build/manifest.json`
 - konto: `e2e@example.test`, hasło `password` jawnie w `env` joba; `php artisan demo:seed-household e2e@example.test` na świeżej bazie joba (nie sekret, baza żyje tylko w trakcie joba)
-- `retries: 0`, `trace: 'retain-on-failure'`, projekt `gate` z `timeout: 90_000`, `expect.timeout: 10_000`; przy porażce lub anulowaniu artefakt `playwright-report` (raport HTML, `test-results/` z trace i `storage/logs/`, 14 dni); `expect.timeout` to obejście animacji dialogu bez `prefers-reduced-motion` (issue #277)
+- `retries: 0`, `trace: 'retain-on-failure'`, projekt `gate` z `timeout: 90_000`, `reducedMotion: 'reduce'` (ADR-0115); przy porażce lub anulowaniu artefakt `playwright-report` (raport HTML, `test-results/` z trace i `storage/logs/`, 14 dni)
 - próba stabilności lokalnie: `CI=1` na świeżej bazie, `--project=setup`, potem `--project=gate --no-deps --repeat-each=20`

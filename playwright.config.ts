@@ -27,11 +27,6 @@ export default defineConfig({
     // without what another one has just put in it (the import preview), and a
     // spec that deletes the account another one has picked breaks it too.
     workers: 1,
-    // A closed dialog stays in the DOM until its exit animation ends, which on
-    // a loaded runner can take longer than the default 5 s. The assertions
-    // stay the same; only the wait for them is longer. A workaround: the app
-    // ignores prefers-reduced-motion (issue #277); drop it once that is fixed.
-    expect: { timeout: 10_000 },
     reporter: process.env.CI
         ? [['list'], ['github'], ['html', { open: 'never' }]]
         : 'html',
@@ -39,6 +34,10 @@ export default defineConfig({
         baseURL,
         trace: 'retain-on-failure',
         screenshot: 'only-on-failure',
+        // With reduced motion the app plays no CSS animation, so a closed
+        // dialog leaves the DOM at once instead of after its exit animation
+        // (ADR-0115, issue #277).
+        reducedMotion: 'reduce',
     },
     projects: [
         { name: 'setup', testMatch: /.*\.setup\.ts/ },

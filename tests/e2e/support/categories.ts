@@ -1,4 +1,5 @@
 import { expect, type Locator, type Page } from '@playwright/test';
+import { SERVER_RESPONSE_TIMEOUT } from './timeouts';
 
 async function openRowMenu(row: Locator, categoryName: string) {
     await row
@@ -22,7 +23,7 @@ export async function assignCategoryToGroup(
     await dialog.getByRole('radio', { name: group, exact: true }).click();
     await dialog.getByRole('button', { name: 'Zapisz' }).click();
 
-    await expect(dialog).toHaveCount(0);
+    await expect(dialog).toHaveCount(0, { timeout: SERVER_RESPONSE_TIMEOUT });
 }
 
 // „Operacje” in the row menu leads to Operations filtered by the Category.

@@ -14,7 +14,7 @@ Create a database with `docker exec household-treasurer-pgsql-1 psql -U sail -d 
 
 | Need | Own resource | How |
 | --- | --- | --- |
-| PostgreSQL tests, gate | database `testing_<db>` | Create it empty, then use the worktree test command from AGENTS.md ("Commands") with `-e DB_DATABASE=testing_<db>`, both for `artisan test` and for `ci:check`. `RefreshDatabase` wipes the database it runs on, so two sessions on one database break each other's runs. |
+| PostgreSQL tests, gate | database `testing_<db>` | Create it empty, then run `scripts/worktree-run.sh testing_<db> php artisan test --compact <path>` and `scripts/worktree-run.sh testing_<db> composer ci:check` (AGENTS.md "Commands"). `RefreshDatabase` wipes the database it runs on, so two sessions on one database break each other's runs. |
 | E2E (`npx playwright test`) | database `e2e_<db>`, port 8100–8199 | `create database e2e_<db> template household_treasurer_e2e` copies the E2E user, the demo household and the previous-year mock. The copy fails while another session is connected to the template; wait for that run to finish. Then run `E2E_PORT=<port> E2E_DB_DATABASE=e2e_<db> npx playwright test`, with `E2E_USERNAME` / `E2E_PASSWORD` exported from the main checkout's `.env`. The port also names the server container (`scripts/e2e-server.sh`). Pick a port nobody listens on (`ss -ltn`): outside CI Playwright reuses a server it finds on the port, so a busy port runs your tests against another worktree's code. |
 | Browser preview | database `preview_<db>`, port 8090+ | `worktree-preview.md`. |
 

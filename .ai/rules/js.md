@@ -18,7 +18,7 @@ Money is integer Minor units. Display with formatMoney from @/lib/format (1 234,
 
 ## Reuse surface building blocks before writing new markup
 
-Check ListSurface, CategoryChip, CategoryMeterRow, OperationTypeTile, IconAction (icon button with tooltip and aria-label), IndexEmptyState, Heading, AccountAvatar and SegmentedControl first. Also StatPanel and ExecutionMeter. Surfaces follow ADR-0037: grey floor, panels are `card` with a full `border` and `rounded-lg`, no resting shadows. Do not edit components/ui/* for a single screen.
+Check ListSurface, CategoryChip, CategoryMeterRow, OperationTypeTile, IconAction (icon button with tooltip and aria-label), IndexEmptyState, AccountAvatar and SegmentedControl first. Also StatPanel and ExecutionMeter. Surfaces follow ADR-0037: grey floor, panels are `card` with a full `border` and `rounded-lg`, no resting shadows. Do not edit components/ui/* for a single screen.
 The Account or Term Deposit mark is `AccountAvatar` (ADR-0054): the bank logo (`mark_url`) on the `bank-mark-plate` token (a light plate in `.dark`, ADR-0094; the plate sits only under a logo, text and icon marks stay on `muted`) with `radius-sm`, `object-contain`, `aria-hidden` and `alt=""`, falling back to the short text mark from `accountShortMark` in `@/lib/account-identity` in the `mark-label` style (ADR-0047), also after an image error. A cash Account shows the `Coins` icon everywhere, also with a `mark_url` (ADR-0058), and Other shows `Building2`. Size by role: `xs` in a text line (notices, filter chip; the financial operation row shows the Account name as text, no avatar), `sm` in pick lists (`AccountSelect`, `AccountBankSelect`, which shows only the short mark), `md` in tables and rows. Pass narrow props (`type`, `bank`, `mark_url`), never `v-bind` of the whole object. A Term Deposit in a picker is `AccountSelect` with `termDepositPickerOptions` from `@/lib/account-identity`, not a native select (ADR-0094). A new Bank gets its short mark in `account-identity.ts` and its logo in `Bank::markPath()` in the same commit.
 
 ## Non-blocking warnings use the warning Alert variant; a reading note uses `note`
@@ -41,7 +41,7 @@ The Dashboard (ADR-0043, ADR-0045) follows the same rule: the block "Budżet <ye
 
 ## Settings pages follow ADR-0049
 
-A settings section is `SettingsPanel` with its fields in `FormField`; the `Form` wraps the whole panel and the action sits in the panel footer. The danger zone is `<Alert variant="danger">` plus a `Button` `outline-destructive` that opens a `ConfirmActionDialog`. Texts come from `t.settings.*` (`lang/pl/ui.php`), no English literals. `Heading` stays only in the two-factor and passkeys sections until their own change. The theme choice is `SegmentedControl` with `tone="neutral"`. The settings layout owns the visible `h1` (`page-title`); settings pages have none.
+A settings section is `SettingsPanel` with its fields in `FormField`; the `Form` wraps the whole panel and the action sits in the panel footer. The danger zone is `<Alert variant="danger">` plus a `Button` `outline-destructive` that opens a `ConfirmActionDialog`. Texts come from `t.settings.*` (`lang/pl/ui.php`), no English literals. The theme choice is `SegmentedControl` with `tone="neutral"`. The settings layout owns the visible `h1` (`page-title`); settings pages have none.
 
 ## Tokens and shared components come first; the UI literal check guards cleaned views
 

@@ -12,6 +12,7 @@
 import { test, expect, type Locator, type Page } from '@playwright/test';
 import { selectBudgetYear } from './support/budget-year';
 import { assignCategoryToGroup } from './support/categories';
+import { TOAST_GONE_TIMEOUT } from './support/timeouts';
 
 async function expectReportsQuery(
     page: Page,
@@ -348,7 +349,9 @@ test.describe('wide window: the panel stands beside the Rankings', () => {
         } finally {
             await page.goto('/categories');
             await page.mouse.move(0, 0);
-            await expect(page.locator('[data-sonner-toast]')).toHaveCount(0);
+            await expect(page.locator('[data-sonner-toast]')).toHaveCount(0, {
+                timeout: TOAST_GONE_TIMEOUT,
+            });
             await groupBlock(page, group)
                 .getByRole('button', { name: `Więcej działań grupy ${group}` })
                 .click();

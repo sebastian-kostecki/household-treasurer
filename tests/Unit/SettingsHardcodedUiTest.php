@@ -14,6 +14,12 @@ const SETTINGS_VIEW_FILES = [
     'resources/js/components/DeleteUser.vue',
     'resources/js/components/AppearanceTabs.vue',
     'resources/js/components/SettingsPanel.vue',
+    'resources/js/components/ManageTwoFactor.vue',
+    'resources/js/components/TwoFactorSetupModal.vue',
+    'resources/js/components/TwoFactorRecoveryCodes.vue',
+    'resources/js/components/ManagePasskeys.vue',
+    'resources/js/components/PasskeyItem.vue',
+    'resources/js/components/PasskeyRegister.vue',
     'resources/js/pages/dev/SettingsKitchenSink.vue',
 ];
 
