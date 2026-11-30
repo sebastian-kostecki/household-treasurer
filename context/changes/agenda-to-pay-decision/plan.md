@@ -252,11 +252,11 @@ The change has no code, so it has no tests. The phase checks are `grep` on docum
 
 #### Automated
 
-- [x] 2.1 No „czeka” / „waiting” left for bills in the PRD outside quotes
-- [x] 2.2 The roadmap uses the new name
-- [x] 2.3 Both product documents cite ADR-0114
-- [x] 2.4 The code map is current
-- [x] 2.5 Only documents changed
+- [x] 2.1 No „czeka” / „waiting” left for bills in the PRD outside quotes — 24f9e0b0
+- [x] 2.2 The roadmap uses the new name — 24f9e0b0
+- [x] 2.3 Both product documents cite ADR-0114 — 24f9e0b0
+- [x] 2.4 The code map is current — 24f9e0b0
+- [x] 2.5 Only documents changed — 24f9e0b0
 
 #### Manual
 
