@@ -9,3 +9,5 @@ Year Close. The direction left open in `development-directions.md` ("Rok 2027") 
 Return of a term. A feature in this area (liquidity over time, a summary of the year) starts with a new glossary entry and a new ADR (`AGENTS.md`), not with restoring the old rules. The old ADRs stay as the record of the design; each carries a "Superseded by ADR-0104" note.
 
 We rejected a "Designed, not built" section in the glossary (the rules would stay where the agent reads them), marks in place (the rule would still stand in a live entry), leaving the names in the _Avoid_ lists as plain words (without a definition they do not say what they collide with), and removing only Agenda and Cash Expectation while leaving Year Close for the decision on the summary of the year (two ways of doing it in one change).
+
+Amended by ADR-0114: Agenda returns as a new term with a different meaning (the current month's Fixed Charges and their To Pay); Cash Expectation, Settlement candidate and the rules of ADR 0017–0022 stay out.

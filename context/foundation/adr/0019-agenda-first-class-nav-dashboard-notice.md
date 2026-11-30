@@ -5,3 +5,5 @@ Cash Expectations are created, listed, and settled on Agenda, a new top-level na
 We rejected putting unpaid rows on Operations or Budget (they are not Financial Operations and they do not earmark Available Limit), a Dashboard workspace, and an overdue badge that would disagree with either the shell year or the notice list.
 
 Superseded by ADR-0104: never built; Cash Expectation and Agenda left the glossary.
+
+The name Agenda returns in ADR-0114 with a different meaning; this design stays superseded.
