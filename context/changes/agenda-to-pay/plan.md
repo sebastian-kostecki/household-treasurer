@@ -539,10 +539,10 @@ None: no schema change and no stored data. Snapshots restore unchanged (FR-020).
 
 #### Automated
 
-- [x] 1.1 To Pay arithmetic tests pass
-- [x] 1.2 Month reading and Month Plan tests pass on PostgreSQL
-- [x] 1.3 To Spend and MCP are unchanged
-- [x] 1.4 Pint is clean
+- [x] 1.1 To Pay arithmetic tests pass — 23fadf05
+- [x] 1.2 Month reading and Month Plan tests pass on PostgreSQL — 23fadf05
+- [x] 1.3 To Spend and MCP are unchanged — 23fadf05
+- [x] 1.4 Pint is clean — 23fadf05
 
 #### Manual
 
@@ -552,9 +552,9 @@ None: no schema change and no stored data. Snapshots restore unchanged (FR-020).
 
 #### Automated
 
-- [ ] 2.1 Badge mapping tests pass
-- [ ] 2.2 Types and UI literals pass
-- [ ] 2.3 The Month Plan UI guard passes
+- [x] 2.1 Badge mapping tests pass
+- [x] 2.2 Types and UI literals pass
+- [x] 2.3 The Month Plan UI guard passes
 
 #### Manual
 

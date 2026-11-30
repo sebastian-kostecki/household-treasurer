@@ -6,6 +6,7 @@ const open: MonthItemStatusContext = {
     overPlan: false,
     planMinorUnits: 100_000,
     isClosed: false,
+    planEdited: false,
 };
 
 describe('monthItemStatus', () => {
@@ -151,5 +152,40 @@ describe('monthItemStatus', () => {
                 closed,
             ),
         ).toEqual({ key: 'settled_bill', variant: 'ok' });
+    });
+
+    it('gives an edited fixed charge no paid or due badge', () => {
+        const edited = { ...open, planEdited: true };
+
+        for (const is_settled of [true, false]) {
+            const row = {
+                type: 'expense',
+                rhythm: 'fixed_charge',
+                is_settled,
+            } as const;
+
+            expect(monthItemStatus(row, edited)).toBeNull();
+            expect(
+                monthItemStatus(row, { ...edited, isClosed: true }),
+            ).toBeNull();
+        }
+    });
+
+    it('keeps over plan on an edited fixed charge', () => {
+        expect(
+            monthItemStatus(
+                { type: 'expense', rhythm: 'fixed_charge', is_settled: true },
+                { ...open, planEdited: true, overPlan: true },
+            ),
+        ).toEqual({ key: 'status_over_plan', variant: 'destructive-soft' });
+    });
+
+    it('keeps the income badge when its plan is edited', () => {
+        expect(
+            monthItemStatus(
+                { type: 'income', rhythm: null, is_settled: true },
+                { ...open, planEdited: true },
+            ),
+        ).toEqual({ key: 'settled_income', variant: 'ok' });
     });
 });

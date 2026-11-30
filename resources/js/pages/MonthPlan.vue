@@ -33,6 +33,7 @@ import {
 import { monthPacePreview } from '@/lib/month-pace-preview';
 import {
     changeModeAmountInputs,
+    isPlanEditedSinceRead,
     matchActualState,
 } from '@/lib/month-plan-match-actual';
 import {
@@ -482,6 +483,10 @@ function rowState(row: MonthPlanItem): MonthPlanRowState {
                 ? parsedAmount(row)
                 : row.plan_minor_units,
             isClosed: props.monthPlan?.summary != null,
+            planEdited: isPlanEditedSinceRead(row, parsedAmount(row), {
+                editable: isEditable.value && isEditableRow(row),
+                changing: isChanging.value,
+            }),
         }),
         collectedMinorUnits: collectedAtEnd(row),
         yearStale: yearStale(row),

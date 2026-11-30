@@ -27,6 +27,7 @@ import {
 import { parsePlanAmountInput } from '@/lib/month-plan-amount';
 import {
     changeModeAmountInputs,
+    isPlanEditedSinceRead,
     matchActualState,
 } from '@/lib/month-plan-match-actual';
 import {
@@ -48,7 +49,9 @@ import {
     groupedReading,
     joinCandidateExpense,
     negativeDrawReading,
+    overpaidBill,
     paidBill,
+    partlyPaidBill,
     pastReading,
     pastSummary,
     runningExpense,
@@ -82,6 +85,10 @@ const stateMatrix: { state: string; where: string }[] = [
     {
         state: 'match-actual',
         where: 'Tabela „Tryb zmian: plan = wydatki”: znacznik „Plan podniesiony do wydatków” (Paliwo), przyciski „Ustaw plan na wydatki” (Zakupy dodatkowe, ręcznie obniżony plan Jedzenia) oraz wiersze bez kontrolki (dochody, wydatek poniżej planu). Kliknięcie przycisku wpisuje kwotę do pola i przenosi fokus na pole.',
+    },
+    {
+        state: 'fixed-charge',
+        where: 'Opłacona w części (Ubezpieczenia na życie: 56,95 z 135,14) ma „do zapłaty” w tabeli odczytu i „niezapłacone” w minionym miesiącu. Tabela „Tryb zmian: stałe opłaty”: nadpłacona i podniesiona (Prąd) zachowuje „Zapłacone”, z planem wpisanym inaczej niż zapisany (Czynsz) nie ma odznaki, z planem poniżej wydatków (Ubezpieczenia na życie) ma „ponad plan”.',
     },
     {
         state: 'groups',
@@ -133,6 +140,8 @@ type TableConfig = {
     key: string;
     caption: string;
     editable: boolean;
+    /** Change mode of an approved plan, not an editable proposal. */
+    changing: boolean;
     incomeRows: MonthPlanItem[];
     expenseRows: MonthPlanItem[];
     idleRows: MonthPlanItem[];
@@ -173,6 +182,7 @@ function tableConfig(
         key,
         caption,
         editable: false,
+        changing: false,
         ...splitRows(reading),
         incomeGroups: reading.income_groups,
         expenseGroups: reading.expense_groups,
@@ -215,6 +225,7 @@ const tables = reactive<TableConfig[]>([
         approvedReading,
         {
             editable: true,
+            changing: true,
             amountInputs: {
                 ...changeModeAmountInputs([
                     ...approvedReading.income_items,
@@ -222,6 +233,24 @@ const tables = reactive<TableConfig[]>([
                 ]),
                 [runningExpense.category_id]:
                     minorUnitsToGroupedMoneyInput(50_000),
+            },
+        },
+    ),
+    tableConfig(
+        'edit-fixed-charges',
+        'Tryb zmian: stałe opłaty (podniesiona nadpłacona z „Zapłacone”, wpisana inna kwota bez odznaki, plan poniżej wydatków z „ponad plan”)',
+        approvedReading,
+        {
+            editable: true,
+            changing: true,
+            expenseRows: [overpaidBill, paidBill, partlyPaidBill],
+            idleRows: [],
+            amountInputs: {
+                ...inputsFor(approvedReading),
+                ...changeModeAmountInputs([overpaidBill]),
+                [paidBill.category_id]: minorUnitsToGroupedMoneyInput(160_000),
+                [partlyPaidBill.category_id]:
+                    minorUnitsToGroupedMoneyInput(5_000),
             },
         },
     ),
@@ -388,6 +417,10 @@ function stateOf(
                     ? fieldAmount
                     : row.plan_minor_units,
                 isClosed: !config.showSetAside,
+                planEdited: isPlanEditedSinceRead(row, fieldAmount, {
+                    editable: hasField,
+                    changing: config.changing,
+                }),
             }),
             collectedMinorUnits: collectedOf(config, row, fieldAmount),
             yearStale: config.yearStale,
