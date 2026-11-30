@@ -219,10 +219,10 @@ None. CSS and test config only. Revert by removing the block and restoring the c
 
 #### Automated
 
-- [x] 2.1 The gate passes with the default assertion timeout: `npm run e2e:gate`
-- [x] 2.2 The local `chromium` project passes (the drag-and-drop specs included)
-- [x] 2.3 20-round stability trial on a fresh database, all green
-- [x] 2.4 `grep -n "expect: { timeout" playwright.config.ts` returns nothing
+- [x] 2.1 The gate passes with the default assertion timeout: `npm run e2e:gate` — 3a595c88
+- [x] 2.2 The local `chromium` project passes (the drag-and-drop specs included) — 3a595c88
+- [x] 2.3 20-round stability trial on a fresh database, all green — 3a595c88
+- [x] 2.4 `grep -n "expect: { timeout" playwright.config.ts` returns nothing — 3a595c88
 
 #### Manual
 
