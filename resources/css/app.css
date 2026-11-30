@@ -102,6 +102,22 @@
     ::file-selector-button {
         border-color: var(--color-gray-200, currentColor);
     }
+
+    /*
+      Reduced motion (ADR-0115): no CSS animation or transition, except the
+      rotating Spinner. `!important` in `base` beats the `animate-*` and
+      `transition-*` utilities; `animation-name: none` lets Reka `Presence`
+      unmount a closed dialog at once.
+    */
+    @media (prefers-reduced-motion: reduce) {
+        *:not(.animate-spin),
+        *:not(.animate-spin)::before,
+        *:not(.animate-spin)::after {
+            animation-name: none !important;
+            transition-duration: 0s !important;
+            transition-delay: 0s !important;
+        }
+    }
 }
 
 @layer utilities {
