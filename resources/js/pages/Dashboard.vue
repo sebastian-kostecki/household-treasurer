@@ -184,6 +184,7 @@ const canSelectCurrentYearInShell = computed(() =>
             :budget-year="budget_year"
             :current-month="current_month"
             :month-to-spend="month_to_spend"
+            :month-to-pay="month_to_pay"
             :month-pace="month_pace"
             :collected-minor-units="collected_minor_units"
             :spendable-liquidity-minor-units="spendable_liquidity_minor_units"

@@ -565,11 +565,11 @@ None: no schema change and no stored data. Snapshots restore unchanged (FR-020).
 
 #### Automated
 
-- [x] 3.1 Build regenerates Wayfinder routes
-- [x] 3.2 Agenda page and sink tests pass on PostgreSQL
-- [x] 3.3 UI guards and translation keys pass
-- [x] 3.4 Types, literals and the view-list tests pass
-- [x] 3.5 Shortcut E2E passes
+- [x] 3.1 Build regenerates Wayfinder routes — 48b84d48
+- [x] 3.2 Agenda page and sink tests pass on PostgreSQL — 48b84d48
+- [x] 3.3 UI guards and translation keys pass — 48b84d48
+- [x] 3.4 Types, literals and the view-list tests pass — 48b84d48
+- [x] 3.5 Shortcut E2E passes — 48b84d48
 
 #### Manual
 
@@ -580,9 +580,9 @@ None: no schema change and no stored data. Snapshots restore unchanged (FR-020).
 
 #### Automated
 
-- [ ] 4.1 Dashboard and Agenda tests pass on PostgreSQL
-- [ ] 4.2 Dashboard UI guard and fixtures pass
-- [ ] 4.3 Types and literals pass
+- [x] 4.1 Dashboard and Agenda tests pass on PostgreSQL
+- [x] 4.2 Dashboard UI guard and fixtures pass
+- [x] 4.3 Types and literals pass
 
 #### Manual
 

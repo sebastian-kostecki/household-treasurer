@@ -18,6 +18,7 @@ use App\Support\CollectedCoverage;
 use App\Support\CurrentMonthReading;
 use App\Support\DashboardNotices;
 use App\Support\MonthPace;
+use App\Support\MonthToPay;
 use App\Support\ShellState;
 use App\Support\SpendableLiquidity;
 use App\Support\TotalFunds;
@@ -65,6 +66,7 @@ class DashboardController extends Controller
         $dashboardNotices = [];
         $monthToSpend = null;
         $monthToSpendReading = null;
+        $monthToPay = null;
         $monthPace = null;
         $collectedCoverage = null;
         $currentMonth = null;
@@ -124,6 +126,15 @@ class DashboardController extends Controller
                         'to_spend_minor_units' => (int) $summary['to_spend_minor_units'],
                     ];
                 }
+
+                $toPayReading = MonthToPay::of($monthToSpendReading);
+
+                if ($toPayReading !== null) {
+                    $monthToPay = [
+                        'state' => $toPayReading->state,
+                        'to_pay_minor_units' => $toPayReading->totalMinorUnits(),
+                    ];
+                }
             }
         }
 
@@ -151,6 +162,7 @@ class DashboardController extends Controller
             'expenseCategories' => $expenseCategories,
             'dashboardNotices' => $dashboardNotices,
             'month_to_spend' => $monthToSpend,
+            'month_to_pay' => $monthToPay,
             'month_pace' => $monthPace,
             'collected_minor_units' => $collectedCoverage['collected_minor_units'] ?? null,
             'current_month' => $currentMonth,

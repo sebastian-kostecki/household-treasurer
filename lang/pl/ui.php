@@ -253,6 +253,7 @@ return [
         'open_budget' => 'Otwórz budżet',
         'select_year_failed' => 'Nie udało się otworzyć wybranego roku. Odśwież stronę i spróbuj ponownie.',
         'month_to_spend' => 'Do wydania · :month',
+        'month_to_pay' => 'Do zapłaty · :month',
         'month_days_caption' => 'upływ dni :elapsed/:days',
         'liquidity_caption' => 'konta, bez lokat',
         'liquidity_collected_caption' => 'w tym zebrane :amount',

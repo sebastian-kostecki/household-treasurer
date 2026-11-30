@@ -2706,6 +2706,24 @@
         @apply border-border min-w-0 space-y-1 border-t px-5 py-4 first:border-t-0;
     }
 
+    /* Dashboard z czterema miarami: od md do xl po dwie w rzędzie, bo w jednym rzędzie kwoty się nie mieszczą. */
+    @variant md {
+        @variant max-xl {
+            .dashboard-stat-panel .stat-panel:has(> :nth-child(4)) {
+                grid-auto-flow: row;
+                grid-template-columns: repeat(2, minmax(0, 1fr));
+
+                & > :nth-child(odd) {
+                    @apply border-l-0;
+                }
+
+                & > :nth-child(n + 3) {
+                    @apply border-t;
+                }
+            }
+        }
+    }
+
     @variant md {
         .stat-panel {
             grid-auto-flow: column;
