@@ -38,7 +38,7 @@ Run through `scripts/worktree-run.sh testing_agenda_to_pay` and the host CLI, no
 
 ## After the fixes (2026-11-30)
 
-All findings were fixed on the user's instruction. The verdicts above describe the state that was reviewed. Rerun after the fixes: `composer ci:check` 2256 passed, 4 skipped; `vendor/bin/sloppy ci` passed; `global-shortcuts.spec.ts` + `reports.spec.ts` 20/20; `npm run e2e:gate` 6/6. The Manual rows are still pending.
+All findings were fixed on the user's instruction. The verdicts above describe the state that was reviewed. Rerun after the fixes: `composer ci:check` 2256 passed, 4 skipped; `vendor/bin/sloppy ci` passed; `global-shortcuts.spec.ts` + `reports.spec.ts` 20/20; `npm run e2e:gate` 6/6. The Manual rows were pending then; the user confirmed all eight on the worktree preview on 2026-11-30.
 
 ## Findings
 

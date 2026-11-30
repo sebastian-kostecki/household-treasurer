@@ -546,7 +546,7 @@ None: no schema change and no stored data. Snapshots restore unchanged (FR-020).
 
 #### Manual
 
-- [ ] 1.5 A partly paid Fixed Charge reads „do zapłaty” on the local Month Plan with To Spend and Deviation unchanged
+- [x] 1.5 A partly paid Fixed Charge reads „do zapłaty” on the local Month Plan with To Spend and Deviation unchanged — 6a04b5d2
 
 ### Phase 2: No paid badge on an edited Fixed Charge row
 
@@ -558,8 +558,8 @@ None: no schema change and no stored data. Snapshots restore unchanged (FR-020).
 
 #### Manual
 
-- [ ] 2.4 The Month Plan sink shows the partly paid and the edited Fixed Charge states
-- [ ] 2.5 Change mode keeps „Zapłacone” on a raised row, a typed plan removes it and „Anuluj” brings it back
+- [x] 2.4 The Month Plan sink shows the partly paid and the edited Fixed Charge states — 25e7112c
+- [x] 2.5 Change mode keeps „Zapłacone” on a raised row, a typed plan removes it and „Anuluj” brings it back — 25e7112c
 
 ### Phase 3: The Agenda page
 
@@ -573,8 +573,8 @@ None: no schema change and no stored data. Snapshots restore unchanged (FR-020).
 
 #### Manual
 
-- [ ] 3.6 `/dev/ui/agenda` shows every scenario at phone and desktop width, light and dark
-- [ ] 3.7 Agenda opens from the sidebar, ⌘K and key 5; a name opens filtered Operations
+- [x] 3.6 `/dev/ui/agenda` shows every scenario at phone and desktop width, light and dark — ca196d1e
+- [x] 3.7 Agenda opens from the sidebar, ⌘K and key 5; a name opens filtered Operations — ca196d1e
 
 ### Phase 4: „Do zapłaty” on the Dashboard
 
@@ -586,8 +586,8 @@ None: no schema change and no stored data. Snapshots restore unchanged (FR-020).
 
 #### Manual
 
-- [ ] 4.4 The Dashboard sink shows „Do zapłaty” with „Niezatwierdzony” and „Agenda →”
-- [ ] 4.5 The Dashboard total equals the Agenda total on the local app
+- [x] 4.4 The Dashboard sink shows „Do zapłaty” with „Niezatwierdzony” and „Agenda →” — c2eb8f2f
+- [x] 4.5 The Dashboard total equals the Agenda total on the local app — c2eb8f2f
 
 ### Phase 5: Documents, path rules and the gate
 
@@ -601,4 +601,4 @@ None: no schema change and no stored data. Snapshots restore unchanged (FR-020).
 
 #### Manual
 
-- [ ] 5.6 The user walks US-01 on the local app: Agenda, Dashboard and Month Plan agree on 1 337,87
+- [x] 5.6 The user walks US-01 on the local app: Agenda, Dashboard and Month Plan agree on 1 337,87 — bc8f11ef
