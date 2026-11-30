@@ -2021,6 +2021,25 @@ class DashboardTest extends TestCase
                 ->where('month_to_spend', ['state' => 'approved', 'to_spend_minor_units' => -326_473]));
     }
 
+    public function test_dashboard_to_pay_changes_month_at_the_polish_midnight(): void
+    {
+        [$user] = DecemberFixedCharges::create();
+
+        $this->travelTo('2026-12-31 22:59:59');
+        $this->actingAs($user)
+            ->get(route('dashboard'))
+            ->assertInertia(fn (Assert $page) => $page
+                ->where('month_to_pay', ['state' => 'approved', 'to_pay_minor_units' => 133_787]),
+            );
+
+        $this->travelTo('2026-12-31 23:00:00');
+        $this->actingAs($user)
+            ->get(route('dashboard'))
+            ->assertInertia(fn (Assert $page) => $page
+                ->where('month_to_pay', null),
+            );
+    }
+
     public function test_dashboard_to_pay_reads_the_proposal_of_an_unapproved_month(): void
     {
         $this->travelTo('2026-12-10 10:00:00');

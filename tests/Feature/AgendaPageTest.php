@@ -46,6 +46,19 @@ test('the approved December has the hand-counted total of 1 337,87 in two groups
                 ->where('has_operations', true)));
 });
 
+test('the groups keep the Month Plan order, not the order of creation, name or amount', function () {
+    [$user, $budget, , $plan] = DecemberFixedCharges::create();
+    $first = BudgetLine::factory()->for($budget)->fixedCharge()->create(['name' => 'Żłobek', 'sort_order' => 1]);
+    DecemberFixedCharges::plan($plan, $first, 100);
+
+    $this->actingAs($user)
+        ->get(route('agenda'))
+        ->assertInertia(fn (Assert $page) => $page
+            ->component('Agenda')
+            ->where('agenda.to_pay.0.name', 'Żłobek')
+            ->where('agenda.to_pay.1.name', 'Czynsz'));
+});
+
 test('a partly paid Fixed Charge stays to pay with what is left', function () {
     [$user, $budget, $lines] = DecemberFixedCharges::create();
     DecemberFixedCharges::pay($user, $budget, $lines['Ubezpieczenia na życie'], '2026-12-05', 5_695);
@@ -140,10 +153,11 @@ test('a year without a Budget has no Agenda reading', function () {
 });
 
 test('the Fixed Charges of another user are never listed', function () {
-    [$user] = DecemberFixedCharges::create();
+    // The other Budget is created first, so a lookup by year alone would find it.
     [, $otherBudget] = DecemberFixedCharges::create();
     $otherLine = BudgetLine::factory()->for($otherBudget)->fixedCharge()->create(['name' => 'Cudza opłata']);
     DecemberFixedCharges::plan($otherBudget->monthPlans()->sole(), $otherLine, 9_900);
+    [$user] = DecemberFixedCharges::create();
 
     $this->actingAs($user)
         ->get(route('agenda'))

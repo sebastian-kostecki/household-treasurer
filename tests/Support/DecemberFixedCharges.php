@@ -42,7 +42,7 @@ final class DecemberFixedCharges
 
         foreach (self::CHARGES as $name => [$planned, $paid]) {
             $line = BudgetLine::factory()->for($budget)->fixedCharge()->create([
-                'name' => $name, 'sort_order' => count($lines), 'planned_amount_minor_units' => 12 * $planned,
+                'name' => $name, 'sort_order' => 10 * (count($lines) + 1), 'planned_amount_minor_units' => 12 * $planned,
             ]);
             self::plan($plan, $line, $planned);
 

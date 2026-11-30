@@ -447,6 +447,16 @@ describe('sidebar follows the Atrament Sidebar component (ADR-0053)', () => {
         expect(sidebar).not.toContain('NavItem[]');
     });
 
+    it('has no more views than there are digit shortcuts', () => {
+        // The shortcut of a view is its position, and only the keys 1-9 work.
+        const views = read('composables/useAppViews.ts').match(
+            /title: t\.nav\./g,
+        );
+
+        expect(views).not.toBeNull();
+        expect(views!.length).toBeLessThanOrEqual(9);
+    });
+
     it('mounts the new budget dialog in the layout, not inside the sidebar', () => {
         // On a phone the sidebar content lives in a sheet and is unmounted while
         // it is closed, so a dialog inside it cannot be opened from the palette.

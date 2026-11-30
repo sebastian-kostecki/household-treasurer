@@ -30,11 +30,11 @@ const stateMatrix = [
     },
     {
         state: 'hover',
-        where: 'Nazwa kategorii z operacjami (scenariusze december i partly-paid) oraz „Przejdź do budżetu” (draft, no-budget), najechanie myszą.',
+        where: 'Nazwa kategorii z operacjami (scenariusze december i partly-paid) oraz przyciski „Otwórz budżet na rok …” (draft) i „Dodaj budżet na rok …” (no-budget, otwiera dialog), najechanie myszą.',
     },
     {
         state: 'focus-visible',
-        where: 'Kolejność Tab: nazwy kategorii z operacjami, „Przejdź do budżetu”.',
+        where: 'Kolejność Tab: nazwy kategorii z operacjami, przycisk w scenariuszach draft i no-budget.',
     },
 ];
 </script>

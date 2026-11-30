@@ -65,6 +65,15 @@ test('a partly paid Fixed Charge lowers the total by what was paid', function ()
         ->toBe(['plan' => 13_514, 'paid' => 5_695, 'to_pay' => 7_819, 'is_paid' => false, 'has_operations' => true]);
 });
 
+test('a charge refunded to zero has operations although nothing is paid', function () {
+    [$user, $budget, $lines] = DecemberFixedCharges::create();
+    DecemberFixedCharges::pay($user, $budget, $lines['Czynsz'], '2026-12-03', 92_307);
+    DecemberFixedCharges::pay($user, $budget, $lines['Czynsz'], '2026-12-04', -92_307);
+
+    expect(toPayRows(monthToPayOf($budget))['Czynsz'])
+        ->toBe(['plan' => 92_307, 'paid' => 0, 'to_pay' => 92_307, 'is_paid' => false, 'has_operations' => true]);
+});
+
 test('a lowered Proposal reads a payment of the previous amount as paid', function () {
     [$user, $budget, $lines] = DecemberFixedCharges::create();
     $budget->monthPlans()->where('month', 12)->sole()->delete();

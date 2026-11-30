@@ -31,6 +31,15 @@ const operationsQuery = computed(() =>
     ),
 );
 
+const operationsLinkLabel = computed(() => {
+    const monthName =
+        t.budget[`month_name_${props.month}` as keyof typeof t.budget];
+
+    return t.reports.operations_link_label
+        .replace(':name', props.item.name)
+        .replace(':period', `${monthName} ${props.year}`);
+});
+
 const toPayText = computed(() => {
     const due = formatMoneyAmount(props.item.to_pay_minor_units);
 
@@ -54,6 +63,7 @@ const toPayText = computed(() => {
                 v-if="operationsQuery !== null"
                 :href="operations({ query: operationsQuery })"
                 class="report-name-link"
+                :aria-label="operationsLinkLabel"
             >
                 <CategoryChip
                     :name="item.name"

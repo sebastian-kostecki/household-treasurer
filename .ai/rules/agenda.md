@@ -20,4 +20,5 @@ paths:
 - To Pay comes only from `MonthToPay`; the client groups and formats what the server sent and never computes it.
 - Agenda and the „Do zapłaty” measure of the Dashboard read `CurrentMonthReading` of the App Day, never the session Budget year.
 - The Dashboard total and the Agenda total are one reading: `AgendaPageTest` and `DashboardTest` assert the same hand-counted literal.
+- The states without a reading act on the App Day year (select it, or create it with `CreateBudgetDialog`), never a plain link to the Budget page, which opens the year selected in the session.
 - Every Agenda state is a scenario in `/dev/ui/agenda` (`resources/js/lib/agenda-fixtures.ts`).

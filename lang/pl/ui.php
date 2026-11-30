@@ -695,8 +695,9 @@ return [
         'draft_title' => 'Budżet na rok :year jest jeszcze szkicem',
         'draft_description' => 'Agenda pojawi się po rozpoczęciu realizacji. Zrobisz to na stronie Budżet.',
         'no_budget_title' => 'Brak budżetu na rok :year',
-        'no_budget_description' => 'Dodaj budżet na stronie Budżet i rozpocznij jego realizację.',
-        'go_to_budget' => 'Przejdź do budżetu',
+        'no_budget_description' => 'Dodaj budżet na ten rok i rozpocznij jego realizację.',
+        'open_budget' => 'Otwórz budżet na rok :year',
+        'add_budget' => 'Dodaj budżet na rok :year',
     ],
     'accounts' => [
         'title' => 'Konta',

@@ -41,6 +41,7 @@ Interfejs jest po polsku, waluta to PLN. Konta logowania tworzy administrator; s
 
 - **Budżet roczny** — kategorie dochodów i wydatków na rok kalendarzowy, plan początkowy zamrażany przy starcie realizacji i plan bieżący, który korygujesz na bieżąco.
 - **Plan miesiąca** — ile zostało w bieżącym miesiącu na stałe opłaty i kategorie bieżące, osobno od limitu rocznego, z grupami kategorii.
+- **Agenda** — stałe opłaty bieżącego miesiąca, zapłacone i do zapłaty, z sumą widoczną też na dashboardzie.
 - **Konta, gotówka i lokaty** — płynność dysponowalna i łączne środki obok budżetu, a nie w nim.
 - **Operacje** — wydatki, dochody, zwroty, transfery własne między kontami i ruchy kapitału do lokat, z podglądem „przed → po” w każdym oknie.
 - **Import wyciągów** — CSV i XLSX z mBanku i BNP Paribas, wykrywanie duplikatów, parowanie transferów własnych i podpowiedzi kategorii uczone na Twojej historii.

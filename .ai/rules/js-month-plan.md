@@ -26,7 +26,7 @@ The tree of a type section and the sums of its group rows (Plan, Actual, count, 
 
 ## Status badges come from monthItemStatus
 
-The table has a Status column (ADR-0042). The badge comes from `monthItemStatus` (resources/js/lib/month-plan-status.ts), called in the page's `rowState` with the live plan amount and whether the month is closed (`summary !== null`): nothing planned and nothing settled has no badge, and a closed month says „niezapłacone” / „nie wpłynęło” instead of „do zapłaty” / „czeka”. Badge `brand` marks the approved plan, `outline` a closed past month („Końcowy”).
+The table has a Status column (ADR-0042). The badge comes from `monthItemStatus` (resources/js/lib/month-plan-status.ts), called in the page's `rowState` with the live plan amount and whether the month is closed (`summary !== null`): nothing planned and nothing settled has no badge, and a closed month says „niezapłacone” / „nie wpłynęło” instead of „do zapłaty” / „czeka”. The call also passes `planEdited` from `isPlanEditedSinceRead` (`lib/month-plan-match-actual.ts`): an edited Fixed Charge row has no paid or due badge, except a row change mode raised that still holds its start value (ADR-0114). Badge `brand` marks the approved plan, `outline` a closed past month („Końcowy”).
 
 ## Every month plan component is on the hardcoded-UI test list and in the kitchen sink
 

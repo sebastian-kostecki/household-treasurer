@@ -1,7 +1,9 @@
 <script setup lang="ts">
-import { Head, Link } from '@inertiajs/vue3';
-import { computed } from 'vue';
+import { Form, Head } from '@inertiajs/vue3';
+import { computed, ref } from 'vue';
+import BudgetController from '@/actions/App/Http/Controllers/BudgetController';
 import AgendaRow from '@/components/AgendaRow.vue';
+import CreateBudgetDialog from '@/components/CreateBudgetDialog.vue';
 import IndexEmptyState from '@/components/IndexEmptyState.vue';
 import ListSurface from '@/components/ListSurface.vue';
 import { Alert, AlertDescription } from '@/components/ui/alert';
@@ -10,12 +12,13 @@ import { Button } from '@/components/ui/button';
 import { Card } from '@/components/ui/card';
 import { useTranslations } from '@/composables/useTranslations';
 import { formatMoney } from '@/lib/format';
-import { budget as budgetRoute } from '@/routes';
 import type { AgendaPageProps } from '@/types/agenda';
 
 const props = defineProps<AgendaPageProps>();
 
 const t = useTranslations();
+
+const createBudgetDialogOpen = ref(false);
 
 const monthLabel = computed(
     () =>
@@ -81,12 +84,38 @@ const allPaid = computed(
             :title="unavailable.title"
             :description="unavailable.description"
         >
+            <!-- Both act on the App Day year: a plain link to the Budget would
+                 open the year selected in the session. -->
             <template #actions>
-                <Button as-child>
-                    <Link :href="budgetRoute()">
-                        {{ t.agenda.go_to_budget }}
-                    </Link>
-                </Button>
+                <Form
+                    v-if="budget_phase === 'draft'"
+                    v-bind="BudgetController.selectYear.form()"
+                    v-slot="{ processing }"
+                >
+                    <input type="hidden" name="year" :value="year" />
+                    <Button type="submit" :disabled="processing">
+                        {{
+                            t.agenda.open_budget.replace(':year', String(year))
+                        }}
+                    </Button>
+                </Form>
+                <CreateBudgetDialog
+                    v-else
+                    v-model:open="createBudgetDialogOpen"
+                    year-input-id="agenda-create-budget-year"
+                    :suggested-year="year"
+                >
+                    <template #trigger>
+                        <Button>
+                            {{
+                                t.agenda.add_budget.replace(
+                                    ':year',
+                                    String(year),
+                                )
+                            }}
+                        </Button>
+                    </template>
+                </CreateBudgetDialog>
             </template>
         </IndexEmptyState>
 
@@ -121,9 +150,11 @@ const allPaid = computed(
                 </template>
 
                 <ul>
+                    <!-- Without a footer the last line would double the card border. -->
                     <AgendaRow
                         v-for="item in group.items"
                         :key="item.category_id"
+                        :class="group.hasAmounts ? '' : 'last:border-b-0'"
                         :item="item"
                         :year="year"
                         :month="month"

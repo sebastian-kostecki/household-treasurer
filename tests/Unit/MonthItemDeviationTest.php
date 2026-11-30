@@ -14,6 +14,7 @@ dataset('month item deviation cases', [
     'bill paid and refunded' => [CategoryType::Expense, Rhythm::FixedCharge, 10_000, 0, true, -10_000, false, false],
     'income without inflow' => [CategoryType::Income, null, 800_000, 0, false, null, false, false],
     'income above plan' => [CategoryType::Income, null, 800_000, 820_000, true, 20_000, false, true],
+    'income partly received' => [CategoryType::Income, null, 800_000, 100_000, true, -700_000, false, true],
     'running expense at plan 0' => [CategoryType::Expense, Rhythm::Running, 0, 30_000, true, 30_000, true, false],
     'running with only a refund' => [CategoryType::Expense, Rhythm::Running, 0, -5_000, false, -5_000, false, false],
     'running bought and refunded' => [CategoryType::Expense, Rhythm::Running, 0, 0, true, 0, false, false],

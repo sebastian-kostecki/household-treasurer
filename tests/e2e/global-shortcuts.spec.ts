@@ -6,12 +6,13 @@ import { test, expect, type Page } from '@playwright/test';
 
 // The shortcut listener is attached when the layout mounts, which can happen
 // after `goto` resolves; a key pressed earlier is lost, so repeat the press
-// until the expected navigation happens.
+// until the expected navigation happens. A repeated press cancels the visit
+// still in flight, so each press waits longer than a slow visit takes.
 async function pressUntilUrl(page: Page, key: string, url: RegExp) {
     await expect(async () => {
         await page.keyboard.press(key);
-        await expect(page).toHaveURL(url, { timeout: 1000 });
-    }).toPass({ timeout: 10000 });
+        await expect(page).toHaveURL(url, { timeout: 5000 });
+    }).toPass({ timeout: 20000 });
 }
 
 test('a digit switches the view', async ({ page }) => {
