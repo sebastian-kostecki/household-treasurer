@@ -9,6 +9,7 @@ use App\Support\OAuthConsentProps;
 use App\Support\RehearsalClock;
 use App\Support\SheetLoad\SheetMapping;
 use Carbon\CarbonImmutable;
+use Carbon\Translator;
 use Illuminate\Cache\RateLimiting\Limit;
 use Illuminate\Foundation\Events\DiagnosingHealth;
 use Illuminate\Http\Request;
@@ -50,6 +51,26 @@ class AppServiceProvider extends ServiceProvider
         $this->configureMcpRateLimit();
         $this->configureErrorTunnelRateLimit();
         $this->configureErrorAlertRateLimit();
+        $this->configurePolishRelativeDates();
+    }
+
+    /**
+     * Carbon's Polish locale puts the unit in the accusative only for "za …"; "… temu" takes the same case.
+     * The messages go to the translator the dates use, which `Translator::get('pl')` does not return.
+     */
+    protected function configurePolishRelativeDates(): void
+    {
+        $translator = CarbonImmutable::getTranslator();
+
+        if ($translator instanceof Translator) {
+            $translator->setMessages('pl', [
+                'ago' => static fn (string $time): string => strtr($time, [
+                    'godzina' => 'godzinę',
+                    'minuta' => 'minutę',
+                    'sekunda' => 'sekundę',
+                ]).' temu',
+            ]);
+        }
     }
 
     /**

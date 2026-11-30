@@ -4,6 +4,8 @@ namespace Tests\Feature\Settings;
 
 use App\Models\User;
 use Illuminate\Foundation\Testing\RefreshDatabase;
+use Illuminate\Support\Facades\DB;
+use Illuminate\Support\Facades\Schema;
 use Tests\TestCase;
 
 class ProfileUpdateTest extends TestCase
@@ -78,6 +80,31 @@ class ProfileUpdateTest extends TestCase
 
         $this->assertGuest();
         $this->assertNull($user->fresh());
+    }
+
+    /**
+     * The danger zone says all data goes with the login, while some foreign keys
+     * between that data are restrictOnDelete.
+     */
+    public function test_deleting_the_user_removes_all_their_data()
+    {
+        $rowsPerTable = fn (): array => collect(Schema::getTableListing(schemaQualified: false))
+            ->mapWithKeys(fn (string $table): array => [$table => DB::table($table)->count()])
+            ->all();
+        $before = $rowsPerTable();
+
+        $user = User::factory()->create();
+        $this->artisan('demo:seed-household', ['user' => $user->email])->assertSuccessful();
+
+        foreach (['accounts', 'term_deposits', 'budgets', 'financial_operations', 'own_transfers', 'capital_movements'] as $table) {
+            $this->assertDatabaseHas($table, ['user_id' => $user->id]);
+        }
+
+        $this->actingAs($user)
+            ->delete(route('profile.destroy'), ['password' => 'password'])
+            ->assertSessionHasNoErrors();
+
+        $this->assertSame($before, $rowsPerTable());
     }
 
     public function test_correct_password_must_be_provided_to_delete_account()

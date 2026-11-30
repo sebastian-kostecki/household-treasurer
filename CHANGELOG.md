@@ -21,6 +21,8 @@ Domain terms (_Current Plan_, _Own Transfer_, _Capital Movement_…) come from t
 - The phone menu no longer shows keyboard hints: no view digits, no `Ctrl+K` and no "Skróty: …" line (`security-and-phone-copy-fixes`).
 - Long Budget table headers such as "Plan początkowy" and "Pozostały limit" wrap to a second line instead of running into the neighbouring column (`security-and-phone-copy-fixes`).
 - "Usuń konto" is now "Usuń konto logowania" (delete the login account), and its description and dialog list the data that goes with it, so it no longer reads as deleting a bank Account (`security-and-phone-copy-fixes`).
+- Turning two-factor authentication off and on again no longer shows the previous, dead recovery codes (`security-and-phone-copy-fixes`).
+- Passkey dates read "1 godzinę temu" and "1 minutę temu" instead of "1 godzina temu", and a passkey name is limited to 255 characters in the field (`security-and-phone-copy-fixes`).
 
 ## [1.6.0] — 2026-11-20
 

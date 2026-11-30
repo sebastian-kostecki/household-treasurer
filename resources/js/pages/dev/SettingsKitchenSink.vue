@@ -39,16 +39,18 @@ useTwoFactorAuth().recoveryCodesList.value = [
     'przyklad04-kodzik0004',
 ];
 
+// Negative ids match no stored passkey: the removal dialog posts to the real
+// route, so a real id here would delete a local passkey.
 const samplePasskeys = [
     {
-        id: 1,
+        id: -1,
         name: 'MacBook Pro',
         authenticator: 'iCloud Keychain',
         created_at_diff: '2 miesiące temu',
         last_used_at_diff: '3 dni temu',
     },
     {
-        id: 2,
+        id: -2,
         name: 'iPhone',
         authenticator: null,
         created_at_diff: '5 dni temu',

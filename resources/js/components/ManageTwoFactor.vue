@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import { Form } from '@inertiajs/vue3';
 import { ShieldCheck } from '@lucide/vue';
-import { onUnmounted, ref } from 'vue';
+import { onUnmounted, ref, watch } from 'vue';
 import SettingsPanel from '@/components/SettingsPanel.vue';
 import TwoFactorRecoveryCodes from '@/components/TwoFactorRecoveryCodes.vue';
 import TwoFactorSetupModal from '@/components/TwoFactorSetupModal.vue';
@@ -16,7 +16,7 @@ export type Props = {
     twoFactorEnabled?: boolean;
 };
 
-withDefaults(defineProps<Props>(), {
+const props = withDefaults(defineProps<Props>(), {
     canManageTwoFactor: false,
     requiresConfirmation: false,
     twoFactorEnabled: false,
@@ -25,6 +25,17 @@ withDefaults(defineProps<Props>(), {
 const t = useTranslations();
 const { hasSetupData, clearTwoFactorAuthData } = useTwoFactorAuth();
 const showSetupModal = ref<boolean>(false);
+
+// Turning 2FA off keeps this component mounted, and the codes and setup data
+// held by the composable belong to the secret that is gone.
+watch(
+    () => props.twoFactorEnabled,
+    (enabled) => {
+        if (!enabled) {
+            clearTwoFactorAuthData();
+        }
+    },
+);
 
 onUnmounted(() => clearTwoFactorAuthData());
 </script>

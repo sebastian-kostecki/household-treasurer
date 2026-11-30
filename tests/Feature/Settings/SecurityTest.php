@@ -7,6 +7,7 @@ use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Support\Facades\Hash;
 use Inertia\Testing\AssertableInertia as Assert;
 use Laravel\Fortify\Features;
+use PHPUnit\Framework\Attributes\DataProvider;
 use Tests\TestCase;
 
 class SecurityTest extends TestCase
@@ -136,8 +137,38 @@ class SecurityTest extends TestCase
             ->assertInertia(fn (Assert $page) => $page
                 ->component('settings/Security')
                 ->where('passkeys.0.created_at_diff', '2 dni temu')
-                ->where('passkeys.0.last_used_at_diff', '1 godzina temu'),
+                ->where('passkeys.0.last_used_at_diff', '1 godzinę temu'),
             );
+    }
+
+    #[DataProvider('relativePasskeyDates')]
+    public function test_relative_passkey_date_uses_the_polish_case(int $seconds, string $expected)
+    {
+        $this->freezeTime();
+        $user = User::factory()->create();
+        $passkey = $user->passkeys()->create([
+            'name' => 'Laptop',
+            'credential_id' => 'credential-id',
+            'credential' => [],
+        ]);
+        $passkey->forceFill(['last_used_at' => now()->subSeconds($seconds)])->save();
+
+        $this->actingAs($user)
+            ->withSession(['auth.password_confirmed_at' => time()])
+            ->get(route('security.edit'))
+            ->assertInertia(fn (Assert $page) => $page
+                ->where('passkeys.0.last_used_at_diff', $expected),
+            );
+    }
+
+    public static function relativePasskeyDates(): array
+    {
+        return [
+            'one second' => [1, '1 sekundę temu'],
+            'one minute' => [60, '1 minutę temu'],
+            'several minutes' => [120, '2 minuty temu'],
+            'many hours' => [5 * 3600, '5 godzin temu'],
+        ];
     }
 
     public function test_wrong_two_factor_confirmation_code_error_is_polish()
@@ -145,13 +176,14 @@ class SecurityTest extends TestCase
         $this->skipUnlessFortifyHas(Features::twoFactorAuthentication());
 
         $user = User::factory()->withTwoFactor()->create([
+            'two_factor_secret' => encrypt('JBSWY3DPEHPK3PXP'),
             'two_factor_confirmed_at' => null,
         ]);
 
         $this->actingAs($user)
             ->withSession(['auth.password_confirmed_at' => time()])
             ->from(route('security.edit'))
-            ->post(route('two-factor.confirm'), ['code' => ''])
+            ->post(route('two-factor.confirm'), ['code' => '000000'])
             ->assertSessionHasErrorsIn('confirmTwoFactorAuthentication', [
                 'code' => 'Podany kod uwierzytelniania dwuskładnikowego jest nieprawidłowy.',
             ]);

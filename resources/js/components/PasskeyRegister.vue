@@ -101,6 +101,7 @@ const handleCancel = () => {
                 :id="id"
                 type="text"
                 v-model="name"
+                maxlength="255"
                 :class="controlClass"
                 :aria-describedby="describedBy"
                 :placeholder="t.settings.passkeys_name_placeholder"
