@@ -539,10 +539,10 @@ None: no schema change and no stored data. Snapshots restore unchanged (FR-020).
 
 #### Automated
 
-- [x] 1.1 To Pay arithmetic tests pass — 23fadf05
-- [x] 1.2 Month reading and Month Plan tests pass on PostgreSQL — 23fadf05
-- [x] 1.3 To Spend and MCP are unchanged — 23fadf05
-- [x] 1.4 Pint is clean — 23fadf05
+- [x] 1.1 To Pay arithmetic tests pass — 6a04b5d2
+- [x] 1.2 Month reading and Month Plan tests pass on PostgreSQL — 6a04b5d2
+- [x] 1.3 To Spend and MCP are unchanged — 6a04b5d2
+- [x] 1.4 Pint is clean — 6a04b5d2
 
 #### Manual
 
@@ -552,9 +552,9 @@ None: no schema change and no stored data. Snapshots restore unchanged (FR-020).
 
 #### Automated
 
-- [x] 2.1 Badge mapping tests pass — cdf926b7
-- [x] 2.2 Types and UI literals pass — cdf926b7
-- [x] 2.3 The Month Plan UI guard passes — cdf926b7
+- [x] 2.1 Badge mapping tests pass — 25e7112c
+- [x] 2.2 Types and UI literals pass — 25e7112c
+- [x] 2.3 The Month Plan UI guard passes — 25e7112c
 
 #### Manual
 
@@ -565,11 +565,11 @@ None: no schema change and no stored data. Snapshots restore unchanged (FR-020).
 
 #### Automated
 
-- [x] 3.1 Build regenerates Wayfinder routes — 48b84d48
-- [x] 3.2 Agenda page and sink tests pass on PostgreSQL — 48b84d48
-- [x] 3.3 UI guards and translation keys pass — 48b84d48
-- [x] 3.4 Types, literals and the view-list tests pass — 48b84d48
-- [x] 3.5 Shortcut E2E passes — 48b84d48
+- [x] 3.1 Build regenerates Wayfinder routes — ca196d1e
+- [x] 3.2 Agenda page and sink tests pass on PostgreSQL — ca196d1e
+- [x] 3.3 UI guards and translation keys pass — ca196d1e
+- [x] 3.4 Types, literals and the view-list tests pass — ca196d1e
+- [x] 3.5 Shortcut E2E passes — ca196d1e
 
 #### Manual
 
@@ -580,9 +580,9 @@ None: no schema change and no stored data. Snapshots restore unchanged (FR-020).
 
 #### Automated
 
-- [x] 4.1 Dashboard and Agenda tests pass on PostgreSQL — b20b33bf
-- [x] 4.2 Dashboard UI guard and fixtures pass — b20b33bf
-- [x] 4.3 Types and literals pass — b20b33bf
+- [x] 4.1 Dashboard and Agenda tests pass on PostgreSQL — c2eb8f2f
+- [x] 4.2 Dashboard UI guard and fixtures pass — c2eb8f2f
+- [x] 4.3 Types and literals pass — c2eb8f2f
 
 #### Manual
 
@@ -593,11 +593,11 @@ None: no schema change and no stored data. Snapshots restore unchanged (FR-020).
 
 #### Automated
 
-- [x] 5.1 No marker left — 018a04dd
-- [x] 5.2 Rules index lists the new rule — 018a04dd
-- [x] 5.3 Full gate passes in Sail — 018a04dd
-- [x] 5.4 Sloppy passes on the host — 018a04dd
-- [x] 5.5 Feature suite passes on PostgreSQL — 018a04dd
+- [x] 5.1 No marker left — bc8f11ef
+- [x] 5.2 Rules index lists the new rule — bc8f11ef
+- [x] 5.3 Full gate passes in Sail — bc8f11ef
+- [x] 5.4 Sloppy passes on the host — bc8f11ef
+- [x] 5.5 Feature suite passes on PostgreSQL — bc8f11ef
 
 #### Manual
 
