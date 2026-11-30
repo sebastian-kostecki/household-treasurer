@@ -389,43 +389,43 @@ Made after all phases, from `reviews/impl-review.md`. They go beyond the phases 
 
 #### Automated
 
-- [x] 1.1 auth-passkey-error.test.ts passes for every error name — 95369618
-- [x] 1.2 SecurityTest passes with Polish created_at_diff and Polish wrong-code message — 95369618
-- [x] 1.3 SettingsHardcodedUiTest passes with the six components listed — 95369618
-- [x] 1.4 check:ui, ui-contract.test.ts and types:check pass — 95369618
-- [x] 1.5 No English literal left in the six components and useTwoFactorAuth.ts — 95369618
+- [x] 1.1 auth-passkey-error.test.ts passes for every error name — 4e5a120b
+- [x] 1.2 SecurityTest passes with Polish created_at_diff and Polish wrong-code message — 4e5a120b
+- [x] 1.3 SettingsHardcodedUiTest passes with the six components listed — 4e5a120b
+- [x] 1.4 check:ui, ui-contract.test.ts and types:check pass — 4e5a120b
+- [x] 1.5 No English literal left in the six components and useTwoFactorAuth.ts — 4e5a120b
 
 #### Manual
 
-- [x] 1.6 Security page in the running app: three Polish panels through the whole 2FA flow — 95369618
-- [x] 1.7 Passkey add, cancel and remove read in Polish; removal through the confirmation dialog — 95369618
-- [x] 1.8 Cancelled passkey login shows the Polish message — 95369618
-- [x] 1.9 /dev/ui/settings shows the new scenarios in light and dark mode; unsupported line in Polish — 95369618
+- [x] 1.6 Security page in the running app: three Polish panels through the whole 2FA flow — 4e5a120b
+- [x] 1.7 Passkey add, cancel and remove read in Polish; removal through the confirmation dialog — 4e5a120b
+- [x] 1.8 Cancelled passkey login shows the Polish message — 4e5a120b
+- [x] 1.9 /dev/ui/settings shows the new scenarios in light and dark mode; unsupported line in Polish — 4e5a120b
 
 ### Phase 2: Phone menu and Budget headers
 
 #### Automated
 
-- [x] 2.1 Phone menu E2E passes — 30e48b3f
-- [x] 2.2 check:ui passes — 30e48b3f
-- [x] 2.3 Build passes — 30e48b3f
+- [x] 2.1 Phone menu E2E passes — bd4a5de0
+- [x] 2.2 check:ui passes — bd4a5de0
+- [x] 2.3 Build passes — bd4a5de0
 
 #### Manual
 
-- [x] 2.4 Budget kitchen sink headers do not touch at 1280 px and wrap with ⓘ after the last word — 30e48b3f
-- [x] 2.5 Month Plan headers look unchanged — 30e48b3f
-- [x] 2.6 Phone menu at 390 px shows no hints; desktop at 1280 px shows them — 30e48b3f
+- [x] 2.4 Budget kitchen sink headers do not touch at 1280 px and wrap with ⓘ after the last word — bd4a5de0
+- [x] 2.5 Month Plan headers look unchanged — bd4a5de0
+- [x] 2.6 Phone menu at 390 px shows no hints; desktop at 1280 px shows them — bd4a5de0
 
 ### Phase 3: „Usuń konto logowania” and close-out
 
 #### Automated
 
-- [x] 3.1 SettingsHardcodedUiTest still passes — fce00f3d
-- [x] 3.2 composer ci:check passes — fce00f3d
-- [x] 3.3 sloppy ci passes — fce00f3d
-- [x] 3.4 Pint leaves PHP clean — fce00f3d
+- [x] 3.1 SettingsHardcodedUiTest still passes — aa765fbf
+- [x] 3.2 composer ci:check passes — aa765fbf
+- [x] 3.3 sloppy ci passes — aa765fbf
+- [x] 3.4 Pint leaves PHP clean — aa765fbf
 
 #### Manual
 
-- [x] 3.5 Profile danger zone shows „Usuń konto logowania” with the data list in the dialog — fce00f3d
-- [x] 3.6 CHANGELOG Fixed entries read correctly for a 1.6.1 patch — fce00f3d
+- [x] 3.5 Profile danger zone shows „Usuń konto logowania” with the data list in the dialog — aa765fbf
+- [x] 3.6 CHANGELOG Fixed entries read correctly for a 1.6.1 patch — aa765fbf

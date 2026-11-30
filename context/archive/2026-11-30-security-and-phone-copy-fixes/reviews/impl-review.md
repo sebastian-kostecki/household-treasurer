@@ -21,13 +21,14 @@
 
 ## Evidence
 
-- Commits `95369618`, `30e48b3f`, `fce00f3d`, `e7aa0fba` (base `1c60a8cd`). Every planned change is present; none is missing.
-- Run for this review on `e7aa0fba`: `composer ci:check` exit 0 (2214 passed, 4 skipped), `vendor/bin/sloppy ci` exit 0 (3 medium, 3 low), `npm run build` exit 0, `shell-mobile-menu.spec.ts` 4/4, the plan's English-literal grep with no hits.
+- Commits `4e5a120b`, `bd4a5de0`, `aa765fbf`, `d4ed9c02` (base `1c60a8cd`). Every planned change is present; none is missing.
+- Run for this review on `d4ed9c02`: `composer ci:check` exit 0 (2214 passed, 4 skipped), `vendor/bin/sloppy ci` exit 0 (3 medium, 3 low), `npm run build` exit 0, `shell-mobile-menu.spec.ts` 4/4, the plan's English-literal grep with no hits.
 - Manual rows: all 9 confirmed by the user on 2026-11-30.
 - Checked and rejected: "passkey removal no longer keeps the scroll position". `resources/js/lib/visit-scroll.ts` keeps it for writes that return to the same page.
 - `development` has moved (`59fe2c64`); the gate above ran before any rebase.
-- After the fixes (uncommitted, on top of `e7aa0fba`): `composer ci:check` exit 0 (2220 passed, 4 skipped), `vendor/bin/sloppy ci` exit 0 (3 medium, 3 low), `shell-mobile-menu.spec.ts` and `two-factor-recovery-codes.spec.ts` passed. The verdicts below describe the state before the fixes.
-- Rebased onto `59fe2c64` on 2026-11-30 (commit ids here and in the plan are the rebased ones). Repeated there: `composer ci:check` exit 0 (2220 passed, 4 skipped), Sloppy exit 0, E2E 6/6 including `reduced-motion.spec.ts`.
+- After the fixes (uncommitted, on top of `d4ed9c02`): `composer ci:check` exit 0 (2220 passed, 4 skipped), `vendor/bin/sloppy ci` exit 0 (3 medium, 3 low), `shell-mobile-menu.spec.ts` and `two-factor-recovery-codes.spec.ts` passed. The verdicts below describe the state before the fixes.
+- Rebased onto `59fe2c64` on 2026-11-30. Repeated there: `composer ci:check` exit 0 (2220 passed, 4 skipped), Sloppy exit 0, E2E 6/6 including `reduced-motion.spec.ts`.
+- Rebased again onto `c68e2336` before the merge; commit ids here and in the plan are those of this second rebase.
 
 ## Findings
 
