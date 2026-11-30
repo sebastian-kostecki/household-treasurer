@@ -1,10 +1,10 @@
 ---
 change_id: agenda-to-pay-decision
 title: Agenda to pay decision
-status: impl_reviewed
+status: archived
 created: 2026-11-30
 updated: 2026-11-30
-archived_at: null
+archived_at: 2026-11-30T10:46:49Z
 ---
 
 ## Notes

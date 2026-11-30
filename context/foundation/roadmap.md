@@ -44,7 +44,7 @@ The user cannot see in one place what is still to pay this month, and has no pla
 | ID   | Change ID                       | Outcome (user can …)                                                                                                   | Prerequisites          | PRD refs                                | Status   |
 | ---- | ------------------------------- | ---------------------------------------------------------------------------------------------------------------------- | ---------------------- | --------------------------------------- | -------- |
 | F-11 | one-ui-name-per-concept         | (foundation) the glossary records one Polish UI name per concept (F-11, #309)                                          | —                      | FR-012                                  | ready    |
-| F-12 | agenda-to-pay-decision          | (foundation) a glossary entry and a new ADR define Agenda and the To Pay reading of a Fixed Charge (10% rule)         | —                      | FR-001, Business Logic Changes          | in-progress |
+| F-12 | agenda-to-pay-decision          | (foundation) a glossary entry and a new ADR define Agenda and the To Pay reading of a Fixed Charge (10% rule)         | —                      | FR-001, Business Logic Changes          | done |
 | F-13 | planned-purchase-decision       | (foundation) a glossary entry and a new ADR define the planned purchase and its effect on the Proposal and on Irregular | F-12                   | FR-005, FR-006, Business Logic Changes  | proposed |
 | F-10 | month-plan-row-decision         | (foundation) a new ADR changing ADR-0060 decides what a Month Plan row shows, purchases included (F-10, #308)          | F-13                   | FR-017                                  | proposed |
 | S-61 | agenda-to-pay                   | see in „Agenda” and on a Dashboard tile which Fixed Charges are paid and which are „do zapłaty”, with the total        | F-12                   | US-01, FR-001, FR-002, FR-018           | proposed |
@@ -111,7 +111,7 @@ Foundations below assume these are present and do NOT re-scaffold them.
 - **Unknowns:**
   - Resolved 2026-11-30: the glossary name is To Pay, „do zapłaty” (ADR-0114; PRD Open Question 5).
 - **Risk:** AGENTS.md requires the glossary entry and ADR before code because ADR-0104 removed Agenda; a rule written straight into code would also let the two readings of a partly paid Fixed Charge (Agenda vs To Spend) drift apart unnoticed.
-- **Status:** in-progress
+- **Status:** done
 
 ### F-13: Planned purchase
 
@@ -385,3 +385,4 @@ This table is the clean handoff to Jira/Linear or any MCP-backed backlog. Includ
 - **S-40: użytkownik, który w grudniu pracował w roku 2026, po przełomie otwiera aplikację w roku 2027 bez ręcznej zmiany roku, a test `_known_gap` luki 3 przechodzi jako zwykły test** — Archived 2026-11-19 → `context/archive/2026-11-19-session-year-follows-year-turn/`. Lesson: —.
 - **S-48: użytkownik (właściciel) po wdrożeniu zmian M-5 przechodzi na produkcji, na własnych danych, listę sprawdzeń: konektor MCP z telefonu i z claude.ai (To Spend równy Dashboardowi, wpis gotówki, przełącznik `MCP_WRITE_ENABLED`) oraz zmiany przełomu roku (S-40, S-41, S-43), i zapisuje wynik** — Archived 2026-11-20 → `context/archive/2026-11-20-production-smoke-tests/`. Lesson: —.
 - **S-45: użytkownik (właściciel) dostaje zgłoszenie wyjątku z produkcji ze stosem wywołań i kontekstem żądania, bez szukania go w pliku logu** — Archived 2026-11-20 → `context/archive/2026-11-20-production-error-tracking/`. Lesson: —.
+- **F-12: (foundation) a new glossary entry and a new ADR define Agenda and the To Pay reading of a Fixed Charge (ADR-0114): „do zapłaty” while the operations of the month have paid less than its plan by more than 10% of the plan, as a reading separate from the To Spend rule, which the Month Plan badge of a Fixed Charge follows too; ADR 0017–0022 stay superseded.** — Archived 2026-11-30 → `context/archive/2026-11-30-agenda-to-pay-decision/`. Lesson: —.
