@@ -86,7 +86,7 @@ final class MonthPlanJoinCandidates
             'is_join_candidate' => true,
             'deviation_minor_units' => MonthItemDeviation::deviationMinorUnits($category->type, $rhythm, 0, 0, false, $collectedAtStart),
             'is_over_plan' => MonthItemDeviation::isOverPlan($category->type, $rhythm, 0, 0, 0, 0, $collectedAtStart),
-            'is_settled' => MonthItemDeviation::isSettled($category->type, $rhythm, false),
+            'is_settled' => MonthItemDeviation::isSettled($category->type, $rhythm, 0, 0, false),
             'is_idle_even_annual' => $isEvenAnnual,
             'rhythm' => $rhythm?->value,
             'year_execution_minor_units' => 0,

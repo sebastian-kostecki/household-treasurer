@@ -47,7 +47,7 @@ The user cannot see in one place what is still to pay this month, and has no pla
 | F-12 | agenda-to-pay-decision          | (foundation) a glossary entry and a new ADR define Agenda and the To Pay reading of a Fixed Charge (10% rule)         | —                      | FR-001, Business Logic Changes          | done |
 | F-13 | planned-purchase-decision       | (foundation) a glossary entry and a new ADR define the planned purchase and its effect on the Proposal and on Irregular | F-12                   | FR-005, FR-006, Business Logic Changes  | ready    |
 | F-10 | month-plan-row-decision         | (foundation) a new ADR changing ADR-0060 decides what a Month Plan row shows, purchases included (F-10, #308)          | F-13                   | FR-017                                  | proposed |
-| S-61 | agenda-to-pay                   | see in „Agenda” and on a Dashboard tile which Fixed Charges are paid and which are „do zapłaty”, with the total        | F-12                   | US-01, FR-001, FR-002, FR-018           | planning |
+| S-61 | agenda-to-pay                   | see in „Agenda” and on a Dashboard tile which Fixed Charges are paid and which are „do zapłaty”, with the total        | F-12                   | US-01, FR-001, FR-002, FR-018           | in-progress |
 | S-59 | security-and-phone-copy-fixes   | read Polish security sections, a phone menu without key hints, readable Budget headers and a clear „Usuń konto”        | —                      | FR-014                                  | done        |
 | S-60 | reduced-motion-dialogs          | close dialogs without animation when reduced motion is set; browser tests stop waiting for animations (#277)           | —                      | FR-015                                  | done        |
 | S-50 | month-plan-proposal-entry       | fill a Proposal with Enter between fields, see where amounts come from, approve only in a sticky bar with To Spend     | —                      | FR-013                                  | ready    |
@@ -154,7 +154,7 @@ Foundations below assume these are present and do NOT re-scaffold them.
 - **Blockers:** —
 - **Unknowns:** —
 - **Risk:** The north star and the hard date of 1.7.0 (2026-12-31); the tile is minimal on purpose because S-53 replaces it in 1.8.0, and the To Pay total must equal the sum of To Pay amounts to the grosz on both surfaces (NFR).
-- **Status:** planning
+- **Status:** in-progress
 
 ### S-59: Security sections, phone menu, Budget headers, „Usuń konto”
 

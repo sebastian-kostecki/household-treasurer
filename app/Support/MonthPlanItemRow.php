@@ -83,7 +83,7 @@ final class MonthPlanItemRow
                 $category->planned_amount_minor_units,
                 $collectedAtStart,
             ),
-            'is_settled' => MonthItemDeviation::isSettled($category->category->type, $rhythm, $hasPositiveAmount),
+            'is_settled' => MonthItemDeviation::isSettled($category->category->type, $rhythm, $plan, $actual, $hasPositiveAmount),
             'is_idle_even_annual' => $isEvenAnnual && $plan === 0 && ! $toSpend->actuals->hasOperations($category->id),
             'rhythm' => $rhythm?->value,
             'year_execution_minor_units' => $category->execution_minor_units,
