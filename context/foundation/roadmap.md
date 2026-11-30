@@ -307,7 +307,7 @@ This table is the clean handoff to Jira/Linear or any MCP-backed backlog. Includ
 3. **S-50: does Enter in a Proposal amount field approve the plan today?** — Owner: plan (reproduce with a test first). Block: no; S-50 (PRD Open Question 3).
 4. **Even Annual purchase: the Proposal adds the purchase to the month; should the year signal („W roku … z …”) also expect it?** — Owner: plan of release 1.8.0. Block: no; F-13, S-63 (PRD Open Question 4).
 5. **The glossary name of a planned purchase („zakup”, „planowany zakup”) and of paid / waiting, under the _Avoid_ list („due date”, „Schedule”)?** — Owner: user, in the ADRs of steps 1 and 2. Block: F-12, F-13 (PRD Open Question 5).
-6. **The GitHub milestone, renamed on 2026-11-30 to „M-6: Agenda and views read at a glance”,** still holds S-52 and S-54…S-58 (#313, #315–#319), which this milestone leaves for later, and lacks #277, #299 and #347. Move the six issues to a later milestone and add the three? — Owner: user. Block: no; roadmap-wide.
+6. ~~**The GitHub milestone „M-6: Views read at a glance”.**~~ Resolved 2026-11-30: renamed to „M-6: Agenda and views read at a glance” with #277, #299 and #347 added; S-52 and S-54…S-58 (#313, #315–#319) moved to the new GitHub milestone „Views read at a glance (later)”.
 7. **Last deploy before the year turn.** Release 1.7.0 has the hard date 2026-12-31; up to which day to deploy so that production stands on a checked version on 31 December? — Owner: user. Block: no; F-12, S-61, S-50, F-11.
 8. **Deploy snapshots without retention** (carried from M-5). `scripts/deploy.sh` writes a `user:backup` of every user before each deploy and nothing deletes them; S-62 makes each snapshot carry purchases too. How many to keep, and prune them in `deploy.sh`? — Owner: user. Block: no; no slice.
 
@@ -319,7 +319,7 @@ This table is the clean handoff to Jira/Linear or any MCP-backed backlog. Includ
 - **Irregular Categories on Agenda without a purchase** — Why parked: PRD v4 §Non-Goals (FR-011 removed; a purchase in the Irregular Category does the same).
 - **Agenda in the MCP connector** — Why parked: PRD v4 §Non-Goals; the connector keeps its tools and fields (FR-018).
 - **Purchases in Import** (settling or mentioning them) — Why parked: PRD v4 §Non-Goals (FR-019).
-- **Rest of the GitHub milestone „M-6: Views read at a glance”**: S-52 #313, S-54 #315, S-55 #316, S-56 #317, S-57 #318, S-58 #319 — Why parked: PRD v4 §Non-Goals; for a later milestone.
+- **Rest of the UX review** (GitHub milestone „Views read at a glance (later)”): S-52 #313, S-54 #315, S-55 #316, S-56 #317, S-57 #318, S-58 #319 — Why parked: PRD v4 §Non-Goals; for a later milestone.
 - **Liquidity over time (#342) and a Term Deposit maturity calendar (#307)** — Why parked: outside the PRD v4 FRs; not ruled out as non-goals by the user.
 - **Automatic deployment, remaining test plan phases** (#340, #341) — Why parked: carried from M-5; deployment stays manual.
 - **Year Close and Reserve in code** — Why parked: carried from M-5; never built, a return starts with a new glossary entry and ADR (ADR-0104).
