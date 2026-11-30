@@ -19,7 +19,7 @@ Setup and everyday commands: `README.md` ("Getting started", "Testing and qualit
 
 - Gate: `composer ci:check` (steps in `composer.json` → `scripts`) plus `vendor/bin/sloppy ci` on the host (CI runs it as its own step). After PHP changes: `vendor/bin/pint --dirty --format agent`.
 - PostgreSQL tests, main checkout: `docker compose exec -u sail -e DB_CONNECTION=pgsql -e DB_HOST=pgsql -e DB_DATABASE=testing laravel.test php artisan test --compact <path>`
-- PostgreSQL tests, worktree (the Sail stack serves the main checkout; each change has its own test database, see `context/foundation/agents/parallel-changes.md`): `docker run --rm -u 1000:1000 -e HOME=/tmp -e DB_CONNECTION=pgsql -e DB_HOST=pgsql -e DB_DATABASE=testing_<change> -e DB_USERNAME=sail -e DB_PASSWORD=password --network household-treasurer_sail -v "$PWD":/var/www/html -w /var/www/html --entrypoint php sail-8.5/app artisan test --compact <path>`; for the full gate swap the tail for `--entrypoint composer sail-8.5/app ci:check`.
+- PostgreSQL tests, worktree (the Sail stack serves the main checkout; each change has its own test database, see `context/foundation/agents/parallel-changes.md`): `scripts/worktree-run.sh testing_<change> php artisan test --compact <path>`; the full gate: `scripts/worktree-run.sh testing_<change> composer ci:check`. The script runs the Sail image on the Sail network with that database.
 - Fresh checkout or worktree, in CI order: `composer install`, `.env` from `.env.example`, `php artisan key:generate`, `npm ci`, `npm run build`. The build generates the Wayfinder directories, so after changing routes run `npm run build` before `npm run types:check`.
 
 ## Where things live
@@ -149,7 +149,7 @@ Activate the skill for the area before you edit it, not after you get stuck:
 # Laravel Sail
 
 - Main checkout: run PHP, Artisan, Composer and Node commands through Sail (`vendor/bin/sail artisan …`, `vendor/bin/sail composer …`, `vendor/bin/sail npm …`).
-- Worktree: the running Sail stack serves the main checkout, so `vendor/bin/sail` in a worktree does not reach the worktree's code. Use the `docker run … sail-8.5/app` commands from "Commands" at the top of this file and `context/foundation/agents/parallel-changes.md`.
+- Worktree: the running Sail stack serves the main checkout, so `vendor/bin/sail` in a worktree does not reach the worktree's code. Use `scripts/worktree-run.sh <database> php|composer …` ("Commands" at the top of this file, `context/foundation/agents/parallel-changes.md`).
 - `vendor/bin/sail artisan test` runs on SQLite (`phpunit.xml`). Tests that touch migrations, raw SQL, dates, JSON or constraints use the PostgreSQL commands from "Commands".
 
 === tests rules ===
