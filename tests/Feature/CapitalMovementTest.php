@@ -13,6 +13,7 @@ use App\Models\CapitalMovement;
 use App\Models\TermDeposit;
 use App\Models\User;
 use App\Support\AccountIdentity;
+use App\Support\AppDay;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Support\Facades\DB;
 use Inertia\Testing\AssertableInertia as Assert;
@@ -173,13 +174,14 @@ class CapitalMovementTest extends TestCase
 
     public function test_future_movement_date_is_rejected(): void
     {
+        $this->travelTo('2026-11-23 23:30:00');
         $user = User::factory()->create();
         [$account, $termDeposit] = $this->createAccountAndTermDeposit($user);
 
         $this->actingAs($user)
             ->from(route('operations'))
             ->post(route('capital-movements.store'), [
-                'movement_date' => now()->addDay()->toDateString(),
+                'movement_date' => AppDay::today()->addDay()->toDateString(),
                 'amount_minor_units' => 1000,
                 'description' => 'Parking',
                 'direction' => CapitalMovementDirection::ToTermDeposit->value,

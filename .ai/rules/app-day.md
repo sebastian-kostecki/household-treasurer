@@ -24,5 +24,6 @@ paths:
 ## Tests
 
 - Freeze time with `travelTo` at the Polish midnight boundaries: 22:59:59 and 23:00:00 UTC in winter (31 December), 21:59:59 and 22:00:00 UTC in summer (30 June). Never at 00:00 UTC, which proves nothing about the Polish day.
+- A day relative to today in a request payload comes from `AppDay::today()` (`AppDay::today()->addDay()->toDateString()` for "the future"), never from `now()->addDay()`. Between 23:00 and 24:00 UTC (22:00 in summer) the UTC date is already the Polish today, so the test accepts what it should refuse. The clock guard does not read `tests/`.
 - Vitest passes the day explicitly and uses no fake timers (`resources/js/lib/app-day.test.ts`).
 - `app:rehearsal-clock` is a visual check in the browser, not proof.

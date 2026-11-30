@@ -9,6 +9,7 @@ use App\Models\Budget;
 use App\Models\BudgetLine;
 use App\Models\OwnTransfer;
 use App\Models\User;
+use App\Support\AppDay;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Support\Facades\DB;
 use Inertia\Testing\AssertableInertia as Assert;
@@ -125,13 +126,14 @@ class OwnTransferTest extends TestCase
 
     public function test_future_transfer_date_is_rejected(): void
     {
+        $this->travelTo('2026-11-23 23:30:00');
         $user = User::factory()->create();
         [$source, $destination] = $this->createAccountPair($user);
 
         $this->actingAs($user)
             ->from(route('operations'))
             ->post(route('own-transfers.store'), [
-                'transfer_date' => now()->addDay()->toDateString(),
+                'transfer_date' => AppDay::today()->addDay()->toDateString(),
                 'amount_minor_units' => 1000,
                 'description' => 'Transfer',
                 'source_account_id' => $source->id,
