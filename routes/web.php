@@ -2,6 +2,7 @@
 
 use App\Http\Controllers\AccountController;
 use App\Http\Controllers\AccountReconciliationController;
+use App\Http\Controllers\AgendaController;
 use App\Http\Controllers\BudgetController;
 use App\Http\Controllers\CapitalMovementController;
 use App\Http\Controllers\CategoryController;
@@ -12,6 +13,7 @@ use App\Http\Controllers\CommandPaletteCategoryController;
 use App\Http\Controllers\CsvImportController;
 use App\Http\Controllers\DashboardController;
 use App\Http\Controllers\Dev\AccountsKitchenSinkController;
+use App\Http\Controllers\Dev\AgendaKitchenSinkController;
 use App\Http\Controllers\Dev\AuthKitchenSinkController;
 use App\Http\Controllers\Dev\CategoriesKitchenSinkController;
 use App\Http\Controllers\Dev\DashboardKitchenSinkController;
@@ -40,6 +42,7 @@ Route::middleware(['auth', 'verified'])->group(function () {
     Route::get('dev/ui/dashboard', [DashboardKitchenSinkController::class, 'show'])->name('dev.ui.dashboard');
     Route::get('dev/ui/auth', [AuthKitchenSinkController::class, 'show'])->name('dev.ui.auth');
     Route::get('dev/ui/welcome', [WelcomeKitchenSinkController::class, 'show'])->name('dev.ui.welcome');
+    Route::get('dev/ui/agenda', [AgendaKitchenSinkController::class, 'show'])->name('dev.ui.agenda');
     Route::get('dev/ui/accounts', [AccountsKitchenSinkController::class, 'show'])->name('dev.ui.accounts');
     Route::get('dev/ui/import', [ImportStartKitchenSinkController::class, 'show'])->name('dev.ui.import');
     Route::get('dev/import-preview', [ImportPreviewKitchenSinkController::class, 'show'])->name('dev.import-preview');
@@ -64,6 +67,7 @@ Route::middleware(['auth', 'verified'])->group(function () {
     Route::post('budget/year', [BudgetController::class, 'selectYear'])->name('budget.select-year');
     Route::get('command-palette/categories', CommandPaletteCategoryController::class)->name('command-palette.categories');
     Route::get('month-plan', [MonthPlanController::class, 'show'])->name('month-plan');
+    Route::get('agenda', [AgendaController::class, 'show'])->name('agenda');
     Route::get('reports', [ReportController::class, 'show'])->name('reports');
     if (app()->environment('local')) {
         Route::inertia('dev/month-plan', 'dev/MonthPlanSink');

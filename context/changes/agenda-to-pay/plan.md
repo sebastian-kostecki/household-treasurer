@@ -552,9 +552,9 @@ None: no schema change and no stored data. Snapshots restore unchanged (FR-020).
 
 #### Automated
 
-- [x] 2.1 Badge mapping tests pass
-- [x] 2.2 Types and UI literals pass
-- [x] 2.3 The Month Plan UI guard passes
+- [x] 2.1 Badge mapping tests pass — cdf926b7
+- [x] 2.2 Types and UI literals pass — cdf926b7
+- [x] 2.3 The Month Plan UI guard passes — cdf926b7
 
 #### Manual
 
@@ -565,11 +565,11 @@ None: no schema change and no stored data. Snapshots restore unchanged (FR-020).
 
 #### Automated
 
-- [ ] 3.1 Build regenerates Wayfinder routes
-- [ ] 3.2 Agenda page and sink tests pass on PostgreSQL
-- [ ] 3.3 UI guards and translation keys pass
-- [ ] 3.4 Types, literals and the view-list tests pass
-- [ ] 3.5 Shortcut E2E passes
+- [x] 3.1 Build regenerates Wayfinder routes
+- [x] 3.2 Agenda page and sink tests pass on PostgreSQL
+- [x] 3.3 UI guards and translation keys pass
+- [x] 3.4 Types, literals and the view-list tests pass
+- [x] 3.5 Shortcut E2E passes
 
 #### Manual
 

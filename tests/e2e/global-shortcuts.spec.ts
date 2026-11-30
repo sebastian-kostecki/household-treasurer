@@ -20,15 +20,14 @@ test('a digit switches the view', async ({ page }) => {
     await pressUntilUrl(page, '2', /\/budget$/);
 });
 
-// Categories sits right after the Budget, so the later views move up by one:
-// the last view, Operations, is 7.
-test('the digit after the Budget opens Kategorie and the last digit Operations', async ({
-    page,
-}) => {
+// The digit is the position of the view in the menu: Categories is 3, Agenda
+// (after the Month Plan) 5 and Operations 8.
+test('a digit opens the view at its position in the menu', async ({ page }) => {
     await page.goto('/dashboard');
 
     await pressUntilUrl(page, '3', /\/categories$/);
-    await pressUntilUrl(page, '7', /\/operations$/);
+    await pressUntilUrl(page, '5', /\/agenda$/);
+    await pressUntilUrl(page, '8', /\/operations$/);
 });
 
 test('a digit typed in the Operations search field stays in the field', async ({
