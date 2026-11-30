@@ -411,10 +411,10 @@ The danger zone names the login account and the data that goes with it. The glos
 
 #### Automated
 
-- [x] 3.1 SettingsHardcodedUiTest still passes
-- [x] 3.2 composer ci:check passes
-- [x] 3.3 sloppy ci passes
-- [x] 3.4 Pint leaves PHP clean
+- [x] 3.1 SettingsHardcodedUiTest still passes — c6436852
+- [x] 3.2 composer ci:check passes — c6436852
+- [x] 3.3 sloppy ci passes — c6436852
+- [x] 3.4 Pint leaves PHP clean — c6436852
 
 #### Manual
 
