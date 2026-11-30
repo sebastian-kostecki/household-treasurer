@@ -15,6 +15,13 @@ Domain terms (_Current Plan_, _Own Transfer_, _Capital Movement_…) come from t
 
 ## [Unreleased]
 
+### Fixed
+
+- The two-factor and passkey sections of Settings → Security read in Polish, including the 2FA and passkey messages from the server and the browser; a failed passkey prompt on login and password confirmation reads in Polish too (`security-and-phone-copy-fixes`).
+- The phone menu no longer shows keyboard hints: no view digits, no `Ctrl+K` and no "Skróty: …" line (`security-and-phone-copy-fixes`).
+- Long Budget table headers such as "Plan początkowy" and "Pozostały limit" wrap to a second line instead of running into the neighbouring column (`security-and-phone-copy-fixes`).
+- "Usuń konto" is now "Usuń konto logowania" (delete the login account), and its description and dialog list the data that goes with it, so it no longer reads as deleting a bank Account (`security-and-phone-copy-fixes`).
+
 ## [1.6.0] — 2026-11-20
 
 Milestone M-5: "Pierwszy pełny cykl na produkcji" (first full cycle on production). The first year turn on real data (2026→2027) is prepared to pass without manual fixes: one App Day in Europe/Warsaw for the server, the year menu and the dialogs (ADR-0103), and the session year, "Wymaga uwagi", Import and "Lata" now handle the turn, as the rehearsal on a copy of the production data showed they had to. The app also gets a quality net: E2E gates in CI, production errors in a self-hosted Bugsink on `errors.kostecki.dev` behind Cloudflare Access (ADR-0112), image tags with a rollback that needs no build (ADR-0107), a refreshed test plan and a glossary that describes only what the code has (ADR-0104). Claude can read the budget and record cash operations through an MCP server (ADR-0110). The milestone is closed; the January 2027 Month Plan approved without manual fixes and the list of frictions from December and January stay to be confirmed in use.

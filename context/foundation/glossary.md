@@ -5,7 +5,7 @@ A single-user household budget and liquidity tracker: annual category plans vers
 ## Language
 
 **User**:
-The person who signs in. Owns an isolated data space. Not shared with household members in MVP.
+The person who signs in. Owns an isolated data space. Not shared with household members in MVP. Polish UI copy: „konto logowania”.
 _Avoid_: Account (for the login identity), Customer, Member
 
 **Account**:

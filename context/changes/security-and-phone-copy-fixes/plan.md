@@ -397,9 +397,9 @@ The danger zone names the login account and the data that goes with it. The glos
 
 #### Automated
 
-- [x] 2.1 Phone menu E2E passes
-- [x] 2.2 check:ui passes
-- [x] 2.3 Build passes
+- [x] 2.1 Phone menu E2E passes — 646eded6
+- [x] 2.2 check:ui passes — 646eded6
+- [x] 2.3 Build passes — 646eded6
 
 #### Manual
 
@@ -411,10 +411,10 @@ The danger zone names the login account and the data that goes with it. The glos
 
 #### Automated
 
-- [ ] 3.1 SettingsHardcodedUiTest still passes
-- [ ] 3.2 composer ci:check passes
-- [ ] 3.3 sloppy ci passes
-- [ ] 3.4 Pint leaves PHP clean
+- [x] 3.1 SettingsHardcodedUiTest still passes
+- [x] 3.2 composer ci:check passes
+- [x] 3.3 sloppy ci passes
+- [x] 3.4 Pint leaves PHP clean
 
 #### Manual
 
