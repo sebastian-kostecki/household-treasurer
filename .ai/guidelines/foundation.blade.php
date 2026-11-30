@@ -17,11 +17,15 @@ Application purpose: {!! config('boost.purpose') !!}
 
 @if($assist->hasSkillsEnabled())
 ## Skills Activation
-This project has domain-specific skills available in `**/skills/**`. You MUST activate the relevant skill whenever you work in that domain—don't wait until you're stuck.
+Activate the skill for the area before you edit it, not after you get stuck:
+- PHP in `app/**` → `laravel-best-practices`; tests → `testing-best-practices`
+- `resources/js/pages/**` and Inertia props → `inertia-vue-development`; Wayfinder imports → `wayfinder-development`
+- Tailwind classes → `tailwindcss-development`; a restyle, tokens or dark mode → `openship-ui-development` (Atrament tokens win over Tailwind defaults)
+- `app/Mcp/**`, `routes/ai.php` → `mcp-development`; OAuth and Passport → `passport-development`; login, 2FA, passkeys → `fortify-development`
 @endif
 
 ## Conventions
-- You must follow all existing code conventions used in this application. When creating or editing a file, check sibling files for the correct structure, approach, and naming.
+- Domain names come from `context/foundation/glossary.md`; never use a term it marks _Avoid_. Structure, approach and naming of a new file follow its sibling files and the matching `.ai/rules/*.md`.
 - Use descriptive names for variables and methods. For example, `isRegisteredForDiscounts`, not `discount()`.
 - Check for existing components to reuse before writing a new one.
 

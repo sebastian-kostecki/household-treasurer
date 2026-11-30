@@ -61,11 +61,16 @@ Before relying on a package's API, confirm its installed version:
 
 ## Skills Activation
 
-This project has domain-specific skills available in `**/skills/**`. You MUST activate the relevant skill whenever you work in that domain—don't wait until you're stuck.
+Activate the skill for the area before you edit it, not after you get stuck:
+
+- PHP in `app/**` → `laravel-best-practices`; tests → `testing-best-practices`
+- `resources/js/pages/**` and Inertia props → `inertia-vue-development`; Wayfinder imports → `wayfinder-development`
+- Tailwind classes → `tailwindcss-development`; a restyle, tokens or dark mode → `openship-ui-development` (Atrament tokens win over Tailwind defaults)
+- `app/Mcp/**`, `routes/ai.php` → `mcp-development`; OAuth and Passport → `passport-development`; login, 2FA, passkeys → `fortify-development`
 
 ## Conventions
 
-- You must follow all existing code conventions used in this application. When creating or editing a file, check sibling files for the correct structure, approach, and naming.
+- Domain names come from `context/foundation/glossary.md`; never use a term it marks _Avoid_. Structure, approach and naming of a new file follow its sibling files and the matching `.ai/rules/*.md`.
 - Use descriptive names for variables and methods. For example, `isRegisteredForDiscounts`, not `discount()`.
 - Check for existing components to reuse before writing a new one.
 
@@ -136,7 +141,7 @@ This project has domain-specific skills available in `**/skills/**`. You MUST ac
 - Use PHP 8 constructor property promotion: `public function __construct(public GitHub $github) { }`. Do not leave empty zero-parameter `__construct()` methods unless the constructor is private.
 - Use explicit return type declarations and type hints for all method parameters: `function isAccessible(User $user, ?string $path = null): bool`
 - Use TitleCase for Enum keys: `FavoritePerson`, `BestLake`, `Monthly`.
-- Prefer PHPDoc blocks over inline comments. Only add inline comments for exceptionally complex logic.
+- Prefer PHPDoc blocks over inline comments. A comment explains a domain rule the code cannot show and names its source, as the code already does: an ADR (`(ADR-0089)`) or a glossary term.
 - Use array shape type definitions in PHPDoc blocks.
 
 === sail rules ===
@@ -151,10 +156,10 @@ This project has domain-specific skills available in `**/skills/**`. You MUST ac
 
 # Test Enforcement
 
-- Add or update tests for behavior and logic changes when a test provides meaningful regression coverage.
+- A behavior change in `app/Actions`, `app/Support`, `app/Http`, `app/Mcp` or `resources/js/lib` ships with a Pest test (`tests/Feature`, `tests/Unit`) or a `*.test.ts` next to the file. A bug fix starts with a test that fails before the fix.
 - Pure copy, styling, and layout-only changes do not require new or updated tests.
-- When test coverage applies, run the affected tests and ensure they pass.
-- Test the changed behavior and its important failure modes, but do not add tests beyond them.
+- Run the affected tests and make them pass; tests that touch migrations, raw SQL, dates, JSON or constraints run on PostgreSQL (see "Commands" at the top of this file).
+- Cover the changed behavior and the failure paths the code handles explicitly (validation errors, policy denials, thrown domain exceptions), and no more.
 - Read the `testing-best-practices` skill before writing tests.
 
 === inertia-laravel/core rules ===
@@ -168,7 +173,7 @@ This project has domain-specific skills available in `**/skills/**`. You MUST ac
 
 # Inertia v3
 
-- Use all Inertia features from v1, v2, and v3. Check the documentation before making changes to ensure the correct approach.
+- Before using an Inertia API that no file in `resources/js/pages` or `app/Http/Controllers` uses yet, run `search-docs` with `packages: ["inertiajs/inertia-laravel"]` and follow the v3 docs.
 - New v3 features: standalone HTTP requests (`useHttp` hook), optimistic updates with automatic rollback, layout props (`useLayoutProps` hook), instant visits, simplified SSR via `@inertiajs/vite` plugin, custom exception handling for error pages.
 - Carried over from v2: deferred props, infinite scroll, merging props, polling, prefetching, once props, flash data.
 - When using deferred props, add an empty state with a pulsing or animated skeleton.
