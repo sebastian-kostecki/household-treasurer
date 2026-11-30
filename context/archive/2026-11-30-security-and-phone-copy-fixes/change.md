@@ -1,9 +1,10 @@
 ---
 change_id: security-and-phone-copy-fixes
 title: Security and phone copy fixes
-status: impl_reviewed
+status: archived
 created: 2026-11-30
 updated: 2026-11-30
+archived_at: 2026-11-30T14:18:36Z
 ---
 
 ## Notes
