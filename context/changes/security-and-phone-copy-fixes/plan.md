@@ -380,11 +380,11 @@ The danger zone names the login account and the data that goes with it. The glos
 
 #### Automated
 
-- [x] 1.1 auth-passkey-error.test.ts passes for every error name
-- [x] 1.2 SecurityTest passes with Polish created_at_diff and Polish wrong-code message
-- [x] 1.3 SettingsHardcodedUiTest passes with the six components listed
-- [x] 1.4 check:ui, ui-contract.test.ts and types:check pass
-- [x] 1.5 No English literal left in the six components and useTwoFactorAuth.ts
+- [x] 1.1 auth-passkey-error.test.ts passes for every error name — 0df9f6de
+- [x] 1.2 SecurityTest passes with Polish created_at_diff and Polish wrong-code message — 0df9f6de
+- [x] 1.3 SettingsHardcodedUiTest passes with the six components listed — 0df9f6de
+- [x] 1.4 check:ui, ui-contract.test.ts and types:check pass — 0df9f6de
+- [x] 1.5 No English literal left in the six components and useTwoFactorAuth.ts — 0df9f6de
 
 #### Manual
 
@@ -397,9 +397,9 @@ The danger zone names the login account and the data that goes with it. The glos
 
 #### Automated
 
-- [ ] 2.1 Phone menu E2E passes
-- [ ] 2.2 check:ui passes
-- [ ] 2.3 Build passes
+- [x] 2.1 Phone menu E2E passes
+- [x] 2.2 check:ui passes
+- [x] 2.3 Build passes
 
 #### Manual
 

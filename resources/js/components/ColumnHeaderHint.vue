@@ -14,7 +14,7 @@ defineProps<{
 </script>
 
 <template>
-    <span class="inline-flex items-center justify-end gap-1">
+    <span class="inline-flex items-end justify-end gap-1">
         <span>{{ label }}</span>
         <TooltipProvider :delay-duration="200">
             <Tooltip>
