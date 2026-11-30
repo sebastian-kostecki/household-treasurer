@@ -20,6 +20,7 @@ import {
     selectBudgetYear,
 } from './support/budget-year';
 import { assignCategoryToGroup } from './support/categories';
+import { TOAST_GONE_TIMEOUT } from './support/timeouts';
 
 // Wayfinder orders the query keys itself, so the URL is checked by its params.
 async function expectReportsQuery(
@@ -309,7 +310,9 @@ test('in the Grupy mode a group starts collapsed, expands to its Categories and 
     } finally {
         await page.goto('/categories');
         await page.mouse.move(0, 0);
-        await expect(page.locator('[data-sonner-toast]')).toHaveCount(0);
+        await expect(page.locator('[data-sonner-toast]')).toHaveCount(0, {
+            timeout: TOAST_GONE_TIMEOUT,
+        });
         await groupBlock(page, group)
             .getByRole('button', { name: `Więcej działań grupy ${group}` })
             .click();
@@ -463,7 +466,9 @@ test('Trend groups start collapsed and expand to their Categories', async ({
     } finally {
         await page.goto('/categories');
         await page.mouse.move(0, 0);
-        await expect(page.locator('[data-sonner-toast]')).toHaveCount(0);
+        await expect(page.locator('[data-sonner-toast]')).toHaveCount(0, {
+            timeout: TOAST_GONE_TIMEOUT,
+        });
         await groupBlock(page, group)
             .getByRole('button', { name: `Więcej działań grupy ${group}` })
             .click();

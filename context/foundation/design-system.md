@@ -175,7 +175,7 @@ Jasny jest domyślny. Ciemny używa tych samych nazw tokenów z wartościami z `
 
 ## Ruch
 
-Przy ustawieniu systemu „ogranicz ruch” (`prefers-reduced-motion: reduce`) aplikacja nie odtwarza animacji ani przejść CSS: dialog, arkusz, menu, select i podpowiedź pojawiają się i znikają od razu, miernik realizacji i szkielety stoją, kursor w polu kodu 2FA nie miga, a przeciągane wiersze zamieniają się miejscami bez płynnego ruchu. Jedyny wyjątek to obracający się `Spinner` (`animate-spin`), bo mówi, że zapis trwa. Robi to jedna reguła w `@layer base` w `resources/css/app.css`, więc nowa animacja nie potrzebuje wariantu `motion-reduce:`. Ruch sterowany z JavaScriptu (wykres w Raportach, płynne przewijanie `scrollIntoView`) nie jest objęty. Pilnuje tego `tests/e2e/reduced-motion.spec.ts` (ADR-0115).
+Przy ustawieniu systemu „ogranicz ruch” (`prefers-reduced-motion: reduce`) aplikacja nie odtwarza animacji ani przejść CSS: dialog, arkusz, menu, select i podpowiedź pojawiają się i znikają od razu, miernik realizacji i szkielety stoją, kursor w polu kodu 2FA nie miga, a przeciągane wiersze zamieniają się miejscami bez płynnego ruchu. Jedyny wyjątek to obracający się `Spinner` (`animate-spin`), bo mówi, że wczytywanie lub zapis jeszcze trwa. Robi to jedna reguła w `@layer base` w `resources/css/app.css`, więc nowa animacja nie potrzebuje wariantu `motion-reduce:`. Ruch sterowany z JavaScriptu (wykres w Raportach, płynne przewijanie `scrollIntoView`) nie jest objęty. Pilnuje tego `tests/e2e/reduced-motion.spec.ts` (ADR-0115).
 
 ## Zmiana systemu
 

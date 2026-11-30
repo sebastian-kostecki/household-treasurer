@@ -1,4 +1,5 @@
 import { expect, type Locator, type Page } from '@playwright/test';
+import { SERVER_RESPONSE_TIMEOUT } from './timeouts';
 
 // The sidebar year menu (ADR-0087): a trigger named „Rok budżetu <rok>”, years
 // as `menuitemradio` newest first, „Dodaj rok N” under a separator.
@@ -99,7 +100,10 @@ export async function expectSelectedBudgetYear(
     page: Page,
     year: number,
 ): Promise<void> {
-    await expect(yearTrigger(page)).toHaveAccessibleName(`Rok budżetu ${year}`);
+    await expect(yearTrigger(page)).toHaveAccessibleName(
+        `Rok budżetu ${year}`,
+        { timeout: SERVER_RESPONSE_TIMEOUT },
+    );
 }
 
 export async function expectBudgetYearInMenu(

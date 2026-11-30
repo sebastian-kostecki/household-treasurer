@@ -12,6 +12,7 @@ import {
     assignCategoryToGroup,
     openCategoryOperations,
 } from './support/categories';
+import { TOAST_GONE_TIMEOUT } from './support/timeouts';
 
 const currentYear = String(new Date().getFullYear());
 
@@ -222,7 +223,9 @@ async function deleteGroup(page: Page, name: string) {
     // and hovering it keeps it open, so the pointer leaves the toasts and the
     // test waits until they are gone before clicking.
     await page.mouse.move(0, 0);
-    await expect(page.locator('[data-sonner-toast]')).toHaveCount(0);
+    await expect(page.locator('[data-sonner-toast]')).toHaveCount(0, {
+        timeout: TOAST_GONE_TIMEOUT,
+    });
 
     await groupBlock(page, name)
         .getByRole('button', { name: `Więcej działań grupy ${name}` })
@@ -285,7 +288,9 @@ test('the group dialog shows the current group and "Bez grupy" takes the Categor
         ).toContainText('Rozrywka');
 
         await page.mouse.move(0, 0);
-        await expect(page.locator('[data-sonner-toast]')).toHaveCount(0);
+        await expect(page.locator('[data-sonner-toast]')).toHaveCount(0, {
+            timeout: TOAST_GONE_TIMEOUT,
+        });
 
         await row
             .getByRole('button', { name: 'Więcej działań kategorii Rozrywka' })
@@ -327,7 +332,9 @@ test('an order rejected by the server shows an error and the saved order', async
 
     try {
         await page.mouse.move(0, 0);
-        await expect(page.locator('[data-sonner-toast]')).toHaveCount(0);
+        await expect(page.locator('[data-sonner-toast]')).toHaveCount(0, {
+            timeout: TOAST_GONE_TIMEOUT,
+        });
 
         const reorderRejected = page.waitForResponse(
             (response) =>
@@ -381,7 +388,9 @@ test('a group move does not start while the previous save is running', async ({
 
     try {
         await page.mouse.move(0, 0);
-        await expect(page.locator('[data-sonner-toast]')).toHaveCount(0);
+        await expect(page.locator('[data-sonner-toast]')).toHaveCount(0, {
+            timeout: TOAST_GONE_TIMEOUT,
+        });
 
         const menuButton = groupBlock(page, group).getByRole('button', {
             name: `Więcej działań grupy ${group}`,
@@ -559,7 +568,9 @@ test('a phrase hides the drag handles and keeps over tabs, and after clearing th
         // order, and it is still there after a reload. SortableJS needs several
         // dragover events, so the pointer travels in steps.
         await page.mouse.move(0, 0);
-        await expect(page.locator('[data-sonner-toast]')).toHaveCount(0);
+        await expect(page.locator('[data-sonner-toast]')).toHaveCount(0, {
+            timeout: TOAST_GONE_TIMEOUT,
+        });
         const namesBefore = await allRows.allInnerTexts();
         const indexBefore = namesBefore.findIndex((text) =>
             text.includes(name),

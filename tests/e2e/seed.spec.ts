@@ -4,6 +4,7 @@
 // The test user (E2E_USERNAME) has demo data: a 2026 budget, accounts and
 // expense categories (demo:seed-household).
 import { test, expect } from '@playwright/test';
+import { SERVER_RESPONSE_TIMEOUT } from './support/timeouts';
 
 test(
     'expense added through the operation dialog shows on the list, survives a reload and deletes without JS errors',
@@ -28,7 +29,7 @@ test(
         await page.getByRole('option', { name: 'Żywność' }).click();
         await dialog.getByRole('textbox', { name: 'Opis' }).fill(description);
         await dialog.getByRole('button', { name: 'Zapisz' }).click();
-        await expect(dialog).toBeHidden();
+        await expect(dialog).toBeHidden({ timeout: SERVER_RESPONSE_TIMEOUT });
 
         // Assertion: the row is on the list and still there after a reload
         // (saved on the server, not only in client state). The row has no role,
@@ -51,7 +52,9 @@ test(
             .getByRole('dialog', { name: 'Usunąć wydatek?' })
             .getByRole('button', { name: 'Usuń' })
             .click();
-        await expect(page.getByText(description, { exact: true })).toBeHidden();
+        await expect(page.getByText(description, { exact: true })).toBeHidden({
+            timeout: SERVER_RESPONSE_TIMEOUT,
+        });
 
         expect(pageErrors).toEqual([]);
     },

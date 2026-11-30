@@ -80,7 +80,7 @@ Foundations below assume these are present and do NOT re-scaffold them.
 - **Backend / API:** present — the Month Plan Proposal from Rhythms (`app/Support/MonthPlanProposal.php`), To Spend with a Fixed Charge at plan until its first positive operation (`app/Support/ToSpendCalculator.php:84`), Collected (`app/Support/CollectedCalculator.php`), Dashboard notices.
 - **Data:** present — PostgreSQL, snapshot version 13 (`app/Actions/BackupUserData.php:20`); no record of a planned purchase.
 - **Auth:** present — Fortify, 2FA, passkeys, policies in `app/Policies`; Passport for the MCP connector.
-- **Deploy / infra:** partial — manual `scripts/deploy.sh` with a database copy; CI runs `composer ci:check` on PostgreSQL, Sloppy and the E2E gate (S-44); `playwright.config.ts:34` keeps the global `expect.timeout` workaround (#277).
+- **Deploy / infra:** partial — manual `scripts/deploy.sh` with a database copy; CI runs `composer ci:check` on PostgreSQL, Sloppy and the E2E gate (S-44); Playwright runs with `reducedMotion: 'reduce'` and the default assertion timeout since S-60 (ADR-0115, #277).
 - **Observability:** present — Bugsink through `sentry/sentry-laravel` (S-45).
 
 ## Foundations

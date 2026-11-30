@@ -6,7 +6,7 @@ Rule. One block `@media (prefers-reduced-motion: reduce)` in `@layer base` of `r
 
 - `animation-name: none`, not a near-zero duration, because `Presence` then unmounts at once; a 0.01 ms animation would still wait for `animationend`.
 - `!important` because a utility such as `data-[state=closed]:animate-out` has a higher specificity than a plain override. In cascade layers `!important` in the earlier layer `base` beats the declarations of `utilities`, so the block wins over every `animate-*` and `transition-*` utility.
-- The one exception is the rotating `Spinner` (and the `animate-spin` loader of the toasts): it is the only motion that carries information, that a write is still running.
+- The one exception is the rotating `Spinner` (and the `animate-spin` loader of the toasts): it is the only motion that carries information, that something is still loading or saving.
 
 The rule is global, so `components/ui/*` stays as shadcn-vue ships it and a new component needs no `motion-reduce:` variant. It is a media query, not a value, so it adds no token.
 
@@ -22,5 +22,5 @@ We rejected:
 
 - switching off only dialogs and overlays through `[data-state]`: menus, tooltips, the meter and every later component would still move;
 - `motion-reduce:` variants per component in `components/ui`: a plain `motion-reduce:animate-none` loses on specificity to the `data-[state=*]` utilities, the files would diverge from shadcn-vue on update, and a new component would be missed;
-- stopping the `Spinner` too: a still icon does not say that the write is running;
+- stopping the `Spinner` too: a still icon does not say that the loading or saving is still running;
 - keeping the skeleton pulse: it is decoration, the skeleton shows the loading state without it.

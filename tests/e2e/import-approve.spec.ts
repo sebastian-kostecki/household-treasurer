@@ -8,6 +8,7 @@
 import { test, expect, type Page } from '@playwright/test';
 import { newestExecutionBudgetYear } from './support/budget-year';
 import { withCleanup } from './support/cleanup';
+import { SERVER_RESPONSE_TIMEOUT } from './support/timeouts';
 
 // The row has no role, so it is the innermost element holding both the
 // description and its "Więcej akcji" button.
@@ -86,7 +87,9 @@ test(
 
                 // Assertion: back on the list with the toast, both rows saved on the
                 // server (still there after a reload).
-                await expect(page).toHaveURL(/\/operations(\?|$)/);
+                await expect(page).toHaveURL(/\/operations(\?|$)/, {
+                    timeout: SERVER_RESPONSE_TIMEOUT,
+                });
                 await expect(
                     page.getByText('2 operacje zaimportowane.'),
                 ).toBeVisible();
@@ -124,7 +127,9 @@ test(
                         .getByRole('dialog', { name: 'Usunąć wydatek?' })
                         .getByRole('button', { name: 'Usuń' })
                         .click();
-                    await expect(text).toBeHidden();
+                    await expect(text).toBeHidden({
+                        timeout: SERVER_RESPONSE_TIMEOUT,
+                    });
                 }
             },
         );

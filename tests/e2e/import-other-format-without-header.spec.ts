@@ -6,6 +6,7 @@
 // The test only previews: nothing is written to the database.
 import { test, expect } from '@playwright/test';
 import { newestExecutionBudgetYear } from './support/budget-year';
+import { SERVER_RESPONSE_TIMEOUT } from './support/timeouts';
 
 test(
     'format Inny stays after choosing a csv file, the header checkbox drives the column labels and the preview keeps the first line',
@@ -68,7 +69,9 @@ test(
 
         // Step 2 shows both lines: the first one was not eaten as a header.
         await page.getByRole('button', { name: 'Pokaż podgląd' }).click();
-        await expect(page.getByText(first, { exact: true })).toBeVisible();
+        await expect(page.getByText(first, { exact: true })).toBeVisible({
+            timeout: SERVER_RESPONSE_TIMEOUT,
+        });
         await expect(page.getByText(second, { exact: true })).toBeVisible();
 
         expect(pageErrors).toEqual([]);

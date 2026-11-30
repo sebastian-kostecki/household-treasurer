@@ -16,6 +16,7 @@ import {
     selectBudgetYear,
 } from './support/budget-year';
 import { withCleanup } from './support/cleanup';
+import { SERVER_RESPONSE_TIMEOUT } from './support/timeouts';
 
 async function addExpense(
     page: Page,
@@ -34,7 +35,7 @@ async function addExpense(
     await page.getByRole('option', { name: category }).click();
     await dialog.getByRole('textbox', { name: 'Opis' }).fill(description);
     await dialog.getByRole('button', { name: 'Zapisz' }).click();
-    await expect(dialog).toBeHidden();
+    await expect(dialog).toBeHidden({ timeout: SERVER_RESPONSE_TIMEOUT });
 }
 
 async function deleteExpense(page: Page, description: string) {
@@ -50,7 +51,9 @@ async function deleteExpense(page: Page, description: string) {
         .getByRole('dialog', { name: 'Usunąć wydatek?' })
         .getByRole('button', { name: 'Usuń' })
         .click();
-    await expect(page.getByText(description, { exact: true })).toBeHidden();
+    await expect(page.getByText(description, { exact: true })).toBeHidden({
+        timeout: SERVER_RESPONSE_TIMEOUT,
+    });
 }
 
 // The month plan opens the selected budget year (the oldest one by default);
@@ -97,7 +100,9 @@ test(
         );
         await dialog.getByLabel('Zebrane startowe').fill('500,00');
         await dialog.getByRole('button', { name: 'Zapisz' }).click();
-        await expect(dialog).toHaveCount(0);
+        await expect(dialog).toHaveCount(0, {
+            timeout: SERVER_RESPONSE_TIMEOUT,
+        });
 
         await withCleanup(
             async () => {
@@ -148,7 +153,9 @@ test(
                     .getByRole('dialog')
                     .getByRole('button', { name: 'Archiwizuj' })
                     .click();
-                await expect(page.getByRole('dialog')).toHaveCount(0);
+                await expect(page.getByRole('dialog')).toHaveCount(0, {
+                    timeout: SERVER_RESPONSE_TIMEOUT,
+                });
                 await expect(
                     page
                         .locator('[data-tab="expense"]')
