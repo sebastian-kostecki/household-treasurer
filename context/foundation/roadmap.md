@@ -1,286 +1,328 @@
 ---
 project: 'Household Treasurer'
-version: 5
+version: 6
 status: draft
 created: 2026-11-02
-updated: 2026-11-20
-prd_version: —
+updated: 2026-11-30
+prd_version: 4
 main_goal: quality
-top_blocker: none
-milestone_id: first-full-cycle-on-production
-milestone_seq: 5
-milestone_status: done
+top_blocker: decisions
+milestone_id: agenda-and-views-at-a-glance
+milestone_seq: 6
+milestone_status: open
 ---
 
 # Roadmap: Household Treasurer
 
-> Derived from `context/foundation/development-directions.md` (sekcja „Na już”, wiersze 2–6, i rekomendacja agenta) and `context/archive/2026-11-18-year-turn-rehearsal/rehearsal.md` (luki 1–5 i kandydaci), + codebase baseline re-checked in the repo.
+> Derived from `context/foundation/prd-v4.md` (v4, 2026-11-30) + codebase baseline re-checked in the repo on 2026-11-30.
 > Edit-in-place; the next milestone continues this file. Archive only when an independent roadmap replaces it.
 > Slices below are listed in dependency order. The "At a glance" table is the index.
-> Identyfikatory kontynuują numerację: M-1 to F-01 i S-01…S-10, porzucony M-2 to F-02 i S-11…S-17, M-3 to F-03…F-06 i S-18…S-33, M-4 to F-07 i S-34…S-38 (w `## Done` i `## Milestone History`), więc M-5 zaczyna od F-08 i S-39.
+> IDs continue the numbering: M-1 is F-01 and S-01…S-10, the abandoned M-2 F-02 and S-11…S-17, M-3 F-03…F-06 and S-18…S-33, M-4 F-07 and S-34…S-38, M-5 F-08, F-09 and S-39…S-48 (in `## Done` and `## Milestone History`). F-10, F-11 and S-49…S-59 were reserved on 2026-11-21 by the GitHub milestone „M-6: Views read at a glance” (issues #308–#320); this milestone keeps those IDs for the UX fixes it takes and starts the new items at F-12 and S-60.
 
 ## Milestone
 
-**M-5: Pierwszy pełny cykl na produkcji** — Status: done
+**M-6: Agenda and views read at a glance** — Status: open
 
-- **Intent:** Pierwszy przełom roku na prawdziwych danych (2026→2027) przechodzi na produkcji bez ręcznych poprawek, a aplikacja ma siatkę jakości, która łapie błędy, zanim zrobi to użytkownik: E2E w CI, śledzenie błędów na produkcji, aktualny plan testów i dokumenty zgodne z kodem. Funkcja na następny kamień wynika z listy tarć zebranej w tym cyklu, nie z domysłu.
-- **Source materials:** `context/foundation/development-directions.md` (wiersze 2–6 „Na już”, rekomendacja „kamień jakości”, decyzja użytkownika z 2026-11-18 „A. Kamień jakości”) i `context/archive/2026-11-18-year-turn-rehearsal/rehearsal.md` (luki 1–5, obserwacje faz 1 i 3). Bez PRD.
-- **Done when:** każdy element F-NN i S-NN poniżej ma status `done`, plan stycznia 2027 jest zatwierdzony na produkcji bez ręcznych poprawek po przełomie roku, a lista tarć z grudnia i stycznia (MS-10) jest zapisana.
-- **Scope anchors:**
-  - MS-01: Serwer, menu roku i domyślne daty dialogów zgadzają się, który dzień i rok jest „dziś”, także między 00:00 a 01:00 czasu polskiego 1 stycznia (luka 4; dziś serwer liczy w UTC, menu roku bierze rok lokalny przeglądarki, dialogi datę UTC przeglądarki).
-  - MS-02: Rok w sesji przechodzi po przełomie na nowy rok, zamiast zostawać na 2026, gdy Dashboard jest już w 2027 (luka 3, `SelectedBudgetYearTest::…_known_gap`).
-  - MS-03: Przed przełomem aplikacja mówi, co czeka: niezatwierdzony plan grudnia (po północy nie ma już „Zatwierdź”), szkic następnego roku albo uruchomiony Budżet czekający na rok kalendarzowy, oraz że Import nie przyjmie wierszy roku-szkicu (luki 1 i 2, kandydat z fazy 3 o menu roku i Dashboardzie po T1).
-  - MS-04: Import wyciągu z przełomu przy szkicu nowego roku nie odrzuca całego zapisu, a komunikat mówi, że trzeba rozpocząć realizację Budżetu tego roku (obserwacja fazy 1, `CsvImportTest::…_known_gap`, kandydat z fazy 3).
-  - MS-05: „Lata” w trybie „do tego samego dnia” i raport rok do roku dają w pierwszych dniach stycznia odczyt, który ma sens, a nie jeden dzień poprzednich lat (luka 5, pominięty T3).
-  - MS-06: Plan testów odpowiada stanowi repo (wiersz 2).
-  - MS-07: CI uruchamia testy E2E (wiersz 3).
-  - MS-08: Błędy na produkcji trafiają do śledzenia błędów, nie tylko do logu plikowego (wiersz 4).
-  - MS-09: Dokumenty bez pułapek: zdublowany numer ADR 0008 i terminy słownika, których nie ma w kodzie (wiersz 5).
-  - MS-10: Użytkownik zapisuje przez grudzień i styczeń, co go spowalnia; z tej listy powstaje wybór następnej funkcji (wiersz 6). Bez wycinka: to praca użytkownika, sprawdzana w „Done when”.
-  - MS-11: Użytkownik pyta Claude'a o stan budżetu (salda, „do wydania”, plan kontra wykonanie, ostatnie operacje) na danych z produkcji, a z telefonu dopisuje wydatek gotówkowy (dopisane 2026-11-19 decyzją użytkownika; `context/changes/mcp-read-only-server/change.md`, ADR-0110).
-  - MS-12: Po wdrożeniu zmian M-5 użytkownik sprawdza na produkcji, na własnych danych, że działają, i zapisuje wynik (dopisane 2026-11-19 razem z MS-11).
+- **Intent:** The user sees in one place what is still to pay this month and keeps a list of planned purchases that the Month Plan Proposal reads, while every amount without a purchase stays equal to the grosz; eight UX fixes recorded on 2026-11-21 ship alongside, so the Month Plan, the Dashboard and the names read at a glance.
+- **Source materials:** `context/foundation/prd-v4.md` (v4), with `context/foundation/shape-notes.md` (`## Forward: technical roadmap`) for implementation notes.
+- **Releases (PRD v4 §Scope of Change):** 1.6.1 patch = S-59, S-60; 1.7.0, hard date 2026-12-31 = F-11, F-12, S-61, S-50; 1.8.0 = F-13, S-62…S-65, S-53; 1.9.0 = F-10, S-49, S-51.
+- **Done when:** every F-NN and S-NN below is `done`, release 1.7.0 is on production before 2026-12-31, and the user has walked both steps of the PRD v4 Primary success criterion on production with their own data.
+- **Scope anchors:** FR-001…FR-020 (FR-011 removed in the PRD), US-01, US-02.
 
 ## Vision recap
 
-Cztery kamienie milowe powstały w dwa tygodnie, a aplikacja nie przeszła jeszcze ani jednego przełomu roku na prawdziwych danych. Próba na kopii produkcji (2026-11-18) nie znalazła luk blokujących, ale potwierdziła pięć miejsc, w których 1 stycznia aplikacja zachowa się nieoczywiście, głównie dlatego, że serwer, menu roku i dialogi mają trzy różne „dzisiaj”. Ten kamień usuwa te pułapki przed przełomem, dokłada siatkę jakości (E2E w CI, śledzenie błędów) i zbiera listę tarć, z której w styczniu wynika następna funkcja.
+The user cannot see in one place what is still to pay this month, and has no place for purchases planned for a later month with an approximate amount. The Month Plan already carries most bills, so Agenda adds what it lacks: which Fixed Charges are paid or still waiting (a reading of existing data, no new entry), and planned purchases that the Proposal of their month adds to their Category, or, on an Irregular Category, shows as an expected bill against Collected. The UX fixes make the Month Plan row, the Dashboard and the Polish names read without explanation.
 
 ## North star
 
-**S-39: użytkownik o 00:30 1 stycznia widzi w menu roku, na Dashboardzie i jako domyślną datę w dialogach ten sam dzień i rok** — trzy zegary w kodzie to wspólna przyczyna luk 2, 3, 4 i 5, więc przy celu „jakość” ten wycinek stoi zaraz po decyzji, który dzień jest „dziś”.
+**S-61: user opens „Agenda” and sees which Fixed Charges of the month are paid and which are waiting, with the „waiting” total, also on a Dashboard tile** — the first step of the PRD's Primary criterion and the user's first pain („nie widzę co mam jeszcze do zapłacenia w jednym miejscu”), needs no new data and must be on production before the year turn.
 
-> Gwiazda przewodnia (north star) to najmniejszy wycinek od początku do końca, którego dostarczenie dowodzi, że kamień milowy działa. Stoi tak wcześnie, jak pozwalają warunki wstępne, bo reszta ma sens tylko wtedy, gdy on działa.
+> The north star is the smallest end-to-end slice whose delivery proves the milestone works; it stands as early as its prerequisites allow, because the rest only matters if it does.
 
 ## At a glance
 
-| ID   | Change ID                       | Outcome (user can …)                                                                                          | Prerequisites | PRD refs | Status   |
-| ---- | ------------------------------- | ------------------------------------------------------------------------------------------------------------- | ------------- | -------- | -------- |
-| F-08 | app-day-decision                | (foundation) ADR i słownik ustalają jeden „dzień aplikacji” dla serwera i przeglądarki w miejsce „dziś w UTC”  | —             | MS-01    | done     |
-| F-09 | test-plan-refresh               | (foundation) plan testów odpowiada stanowi repo i wskazuje przepływy E2E, które są bramką CI                   | —             | MS-06    | done     |
-| S-39 | one-app-day                     | użytkownik widzi ten sam dzień i rok w menu roku, na Dashboardzie i w domyślnej dacie dialogów wokół północy   | F-08          | MS-01    | done |
-| S-40 | session-year-follows-year-turn  | użytkownik po przełomie otwiera aplikację w nowym roku bez ręcznej zmiany roku                                 | F-08, S-39    | MS-02    | done |
-| S-41 | year-turn-notices               | użytkownik widzi przed przełomem, co czeka: plan grudnia, Budżet następnego roku i Import przy szkicu          | F-08, S-39    | MS-03    | done     |
-| S-42 | import-across-draft-year        | użytkownik importuje wyciąg z przełomu przy szkicu nowego roku i wie, co zrobić z wierszami nowego roku        | —             | MS-04    | done     |
-| S-43 | years-report-in-early-january   | użytkownik widzi w „Latach” i w roku do roku sensowny odczyt w pierwszych dniach stycznia                     | F-08, S-39    | MS-05    | done     |
-| S-44 | e2e-in-ci                       | użytkownik (właściciel repo) widzi czerwone CI, gdy zmiana psuje przepływ w przeglądarce                       | F-09          | MS-07    | done     |
-| S-45 | production-error-tracking       | użytkownik (właściciel) dostaje zgłoszenie wyjątku z produkcji ze stosem wywołań i kontekstem żądania          | —             | MS-08    | done |
-| S-46 | docs-match-code                 | użytkownik i agent czytają słownik i ADR bez zdublowanych numerów i terminów, których nie ma w kodzie          | —             | MS-09    | done     |
-| S-47 | mcp-read-only-server            | użytkownik pyta Claude'a o stan budżetu i dopisuje gotówkę z telefonu                                          | F-08          | MS-11    | done |
-| S-48 | production-smoke-tests          | użytkownik (właściciel) sprawdza na produkcji, że wdrożone zmiany M-5 działają na jego prawdziwych danych      | S-47          | MS-12    | done |
+| ID   | Change ID                       | Outcome (user can …)                                                                                                   | Prerequisites          | PRD refs                                | Status   |
+| ---- | ------------------------------- | ---------------------------------------------------------------------------------------------------------------------- | ---------------------- | --------------------------------------- | -------- |
+| F-11 | one-ui-name-per-concept         | (foundation) the glossary records one Polish UI name per concept (F-11, #309)                                          | —                      | FR-012                                  | ready    |
+| F-12 | agenda-to-pay-decision          | (foundation) a glossary entry and a new ADR define Agenda and the paid / waiting reading of a Fixed Charge (10% rule)   | —                      | FR-001, Business Logic Changes          | ready    |
+| F-13 | planned-purchase-decision       | (foundation) a glossary entry and a new ADR define the planned purchase and its effect on the Proposal and on Irregular | F-12                   | FR-005, FR-006, Business Logic Changes  | proposed |
+| F-10 | month-plan-row-decision         | (foundation) a new ADR changing ADR-0060 decides what a Month Plan row shows, purchases included (F-10, #308)          | F-13                   | FR-017                                  | proposed |
+| S-61 | agenda-to-pay                   | see in „Agenda” and on a Dashboard tile which Fixed Charges are paid and which wait, with the „waiting” total          | F-12                   | US-01, FR-001, FR-002, FR-018           | proposed |
+| S-59 | security-and-phone-copy-fixes   | read Polish security sections, a phone menu without key hints, readable Budget headers and a clear „Usuń konto”        | —                      | FR-014                                  | ready    |
+| S-60 | reduced-motion-dialogs          | close dialogs without animation when reduced motion is set; browser tests stop waiting for animations (#277)           | —                      | FR-015                                  | ready    |
+| S-50 | month-plan-proposal-entry       | fill a Proposal with Enter between fields, see where amounts come from, approve only in a sticky bar with To Spend     | —                      | FR-013                                  | ready    |
+| S-62 | planned-purchase-list           | add, edit and delete planned purchases, see them by month and on the month's „to pay” list with two totals            | F-13, S-61             | US-02, FR-003, FR-004, FR-007, FR-010, FR-020 | proposed |
+| S-63 | purchase-in-month-plan-proposal | see a month's purchases in its Proposal on their Category, or against Collected on an Irregular Category               | S-62                   | US-02, FR-005, FR-013, FR-017, FR-018   | proposed |
+| S-64 | purchase-in-approved-plan       | answer „Dodać do planu?” / „Zdjąć z planu?” for a purchase in a month whose plan is approved                            | S-63                   | FR-006, FR-018                          | proposed |
+| S-65 | purchase-bought-and-overdue     | mark a purchase „Kupione” with an optional operation, and handle purchases left overdue                                | S-62                   | US-02, FR-008, FR-009, FR-019           | proposed |
+| S-53 | dashboard-month-first           | see the month first on the Dashboard with full notice labels and one month tile for To Spend and „waiting”             | S-61, S-62             | FR-016                                  | proposed |
+| S-49 | month-plan-row-at-a-glance      | read a Month Plan row with „Zostało”, fewer columns, section totals and the To Spend formula (S-49, #310)               | F-10, S-63             | FR-017                                  | proposed |
+| S-51 | one-name-everywhere             | meet one Polish name per concept in every view and message, Agenda and the Import preview included (S-51, #312)        | F-11, S-49, S-53, S-65 | FR-012                                  | proposed |
 
 ## Streams
 
 Navigation aid — groups items that share a Prerequisites chain. Canonical ordering still lives in the dependency graph below; this table is the proposed reading order across parallel tracks.
 
-| Stream | Theme                 | Chain                                                   | Note                                                                                                                         |
-| ------ | --------------------- | ------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------- |
-| A      | Przełom roku          | `F-08` → `S-39` → `S-40` · `S-41` · `S-43`; `S-42`       | Przy celu „jakość” najpierw decyzja o dniu; `S-40`, `S-41`, `S-43` idą równolegle po `S-39`, który wprowadza `AppDay` (ADR-0103); `S-42` nie czeka na nic. |
-| B      | Siatka testów         | `F-09` → `S-44`                                         | Odświeżony plan wybiera przepływy-bramki; E2E w CI chroni wdrożenia poprawek strumienia A.                                    |
-| C      | Porządek produkcji    | `S-45` · `S-46`                                         | Dwa samodzielne wycinki; `S-45` ma dostawcę (Bugsink, `error-tracking.md`), `S-46` może iść od razu.                          |
-| D      | Claude i budżet       | `F-08` → `S-47` → `S-48`                                | Serwer MCP (ADR-0110); po fazie 1 (wspólne czytniki) idzie równolegle z `S-40` i `S-41`; na produkcję przed ok. 15 grudnia 2026; `S-48` zamyka milestone testami na produkcji. |
+| Stream | Theme                    | Chain                                                   | Note                                                                                                                              |
+| ------ | ------------------------ | ------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------- |
+| A      | To pay (1.7.0)           | `F-12` → `S-61`                                         | The north star; with the quality goal the ADR comes first, and the hard date 2026-12-31 applies here.                             |
+| B      | Planned purchases (1.8.0) | `F-13` → `S-62` → `S-63` → `S-64` · `S-65` → `S-53`    | Joins Stream A at `F-12` (the Agenda term) and `S-61` (the „to pay” list); `S-64` and `S-65` run in parallel after their parents. |
+| C      | Month Plan row (1.9.0)   | `F-10` → `S-49`                                         | Joins Stream B at `F-13` and `S-63`, so the row is rebuilt once with purchases in it.                                             |
+| D      | Names                    | `F-11` → `S-51`                                         | `F-11` can start now; `S-51` closes the milestone after `S-49`, `S-53` and `S-65`, so every view is renamed once.                 |
+| E      | Fixes now                | `S-59` · `S-60` · `S-50`                                | No prerequisites: `S-59` and `S-60` are patch 1.6.1, `S-50` protects the December and January plan approvals.                     |
 
 ## Baseline
 
-What's already in place in the codebase as of `2026-11-18` (re-checked in the repo, user-confirmed; zastępuje stan z 2026-11-14 z M-4).
+What's already in place in the codebase as of `2026-11-30` (re-checked in the repo, user-confirmed; replaces the 2026-11-18 state from M-5).
 Foundations below assume these are present and do NOT re-scaffold them.
 
-- **Frontend:** present — strony Inertia/Vue, menu roku `BudgetYearSwitcher.vue` (stan roku z S-38), dialogi operacji, rachunku, lokaty, ruchu kapitału i uzgodnienia salda. Rok w menu bierze lokalny zegar przeglądarki (`BudgetYearSwitcher.vue:82`), domyślne daty dialogów datę UTC przeglądarki (`IncomeFormDialog.vue:332` i cztery inne dialogi).
-- **Backend / API:** present — „dziś” liczone w UTC (`config/app.php:68`, `SelectedBudgetYear.php:36`; ADR-0074, ADR-0075, ADR-0077, ADR-0081, ADR-0097); zegar próby `app:rehearsal-clock` z year-turn-rehearsal.
-- **Data:** present — budżety 2019–2027 (2027 szkic, 43 pozycje), lata 2019–2025 wczytane z arkuszy, snapshot v13.
-- **Auth:** present — Fortify, 2FA, passkeys, polityki w `app/Policies`.
-- **Deploy / infra:** partial — ręczne `scripts/deploy.sh` z kopią bazy; `.github/workflows/tests.yml` uruchamia `composer ci:check` na PostgreSQL i Sloppy, ale nie Playwrighta; 15 plików `tests/e2e/*.spec.ts` i `playwright.config.ts` działają tylko lokalnie.
-- **Observability:** partial — log plikowy (`LOG_STACK=single`), `/up`, e-mail z `backup:monitor`; brak pakietu śledzenia błędów i powiadomień aplikacji.
-- **Testy (poza tabelą warstw):** partial — `test-plan.md` ma datę 2026-11-17, ale faza 1 ma status „change opened”, choć jest w archiwum (`2026-11-17-testing-import-integrity`), a fazy 2–5 odwołują się do S-11 i S-14 z porzuconego M-2.
+- **Frontend:** present — Inertia/Vue pages, Dashboard with tiles and notices, Month Plan with groups; no Agenda page and no purchase UI; `resources/css/app.css` has no reduced-motion rule (#277).
+- **Backend / API:** present — the Month Plan Proposal from Rhythms (`app/Support/MonthPlanProposal.php`), To Spend with a Fixed Charge at plan until its first positive operation (`app/Support/ToSpendCalculator.php:84`), Collected (`app/Support/CollectedCalculator.php`), Dashboard notices.
+- **Data:** present — PostgreSQL, snapshot version 13 (`app/Actions/BackupUserData.php:20`); no record of a planned purchase.
+- **Auth:** present — Fortify, 2FA, passkeys, policies in `app/Policies`; Passport for the MCP connector.
+- **Deploy / infra:** partial — manual `scripts/deploy.sh` with a database copy; CI runs `composer ci:check` on PostgreSQL, Sloppy and the E2E gate (S-44); `playwright.config.ts:34` keeps the global `expect.timeout` workaround (#277).
+- **Observability:** present — Bugsink through `sentry/sentry-laravel` (S-45).
 
 ## Foundations
 
-### F-08: Jeden dzień aplikacji
+### F-11: One Polish UI name per concept
 
-- **Outcome:** (foundation) nowy ADR ustala, który dzień kalendarzowy jest „dziś” dla aplikacji (dzień w Polsce albo UTC) i że przeglądarka bierze ten sam dzień co serwer, a słownik i ADR-0074, ADR-0075, ADR-0077, ADR-0081, ADR-0097 przestają mówić „dziś w UTC” na własną rękę.
-- **Change ID:** app-day-decision
-- **PRD refs:** MS-01
-- **Unlocks:** S-39, S-40, S-41, S-43; rozstrzyga, gdzie wypada północ dla luki 2 (dziś 00:00 UTC to 01:00 w Polsce).
+- **Outcome:** (foundation) the glossary records one Polish UI name for each concept on the F-11 list (executed amount, remainder, plan, income, budget phase, Own Transfer, Capital Movement, Spendable Liquidity, Total funds caption, Set-aside, Fixed Charge, Counterparty, going to the Budget), including „Faktycznie” or „Wydane” for the actual amount of the month.
+- **Change ID:** one-ui-name-per-concept
+- **PRD refs:** FR-012
+- **Unlocks:** S-51; names for every new Agenda label after S-51.
 - **Prerequisites:** —
-- **Parallel with:** F-09, S-42, S-45, S-46
+- **Parallel with:** F-12, F-13, F-10, S-61, S-59, S-60, S-50, S-62, S-63, S-64, S-65, S-53, S-49
 - **Blockers:** —
 - **Unknowns:**
-  - Czy „dzień aplikacji” to dzień w Polsce, czy zostaje UTC, a tylko przeglądarka dopasowuje się do serwera? — Owner: user. Block: no (to jest treść tej decyzji).
-- **Risk:** Stoi przed kodem, bo AGENTS.md wymaga wpisu w słowniku i ADR przed zmianą reguły, a cztery wycinki strumienia A zależą od tej samej odpowiedzi; bez niej dwa równoległe plany rozstrzygnęłyby północ inaczej. Tylko dokumenty.
-- **Status:** done
+  - „Faktycznie” or „Wydane” for the actual amount of the month, and the other names on the list (PRD Open Question 1). — Owner: user. Block: no (this is the content of the decision).
+- **Risk:** Documents only; it ships in 1.7.0 but changes no view, because Agenda is built on today's names and S-51 renames everything at once (FR-012).
+- **Status:** ready
 
-### F-09: Odświeżony plan testów
+### F-12: Agenda and paid / waiting
 
-- **Outcome:** (foundation) `test-plan.md` odpowiada stanowi repo: faza 1 zamknięta z odnośnikiem do archiwum, fazy 2–5 bez odwołań do porzuconego M-2, z miejscem na testy przełomu roku i z listą przepływów E2E, które są bramką CI.
-- **Change ID:** test-plan-refresh
-- **PRD refs:** MS-06
-- **Unlocks:** S-44 (które spece blokują CI); ścieżka weryfikacji dla S-39…S-43 (wzór testu przełomu roku w §6 planu).
+- **Outcome:** (foundation) a new glossary entry and a new ADR define Agenda and the paid / waiting reading of a Fixed Charge: waiting while the operations of the month have paid less than its plan by more than 10% of the plan, as a reading separate from the To Spend rule; ADR 0017–0022 stay superseded.
+- **Change ID:** agenda-to-pay-decision
+- **PRD refs:** FR-001, Business Logic Changes
+- **Unlocks:** S-61; F-13 (the Agenda term it extends).
 - **Prerequisites:** —
-- **Parallel with:** F-08, S-42, S-45, S-46
+- **Parallel with:** F-11, S-59, S-60, S-50
 - **Blockers:** —
-- **Unknowns:** —
-- **Risk:** Biegnie przez `/10x-test-plan --refresh`, nie `/10x-plan`; jeśli zostanie pominięty, E2E w CI wybierze bramki bez strategii i każdy flaky spec zablokuje wdrożenia poprawek przełomu.
-- **Status:** done
+- **Unknowns:**
+  - The glossary name of paid / waiting under the _Avoid_ list („due date”, „Schedule”) (PRD Open Question 5). — Owner: user. Block: no (this is the content of the decision).
+- **Risk:** AGENTS.md requires the glossary entry and ADR before code because ADR-0104 removed Agenda; a rule written straight into code would also let the two readings of a partly paid Fixed Charge (Agenda vs To Spend) drift apart unnoticed.
+- **Status:** ready
+
+### F-13: Planned purchase
+
+- **Outcome:** (foundation) a new glossary entry and a new ADR define the planned purchase (month, description, expense Category, amount exact or „ok.”), how the Proposal adds it to a Fixed Charge, Running or Even Annual Category, how it shows as an expected bill against Collected on an Irregular Category, the „Dodać do planu?” / „Zdjąć z planu?” rule for an approved month, „Kupione” and overdue.
+- **Change ID:** planned-purchase-decision
+- **PRD refs:** FR-005, FR-006, Business Logic Changes
+- **Unlocks:** S-62, S-63, S-64, S-65; F-10 (how a purchase shows in the row).
+- **Prerequisites:** F-12
+- **Parallel with:** F-11, S-61, S-59, S-60, S-50
+- **Blockers:** —
+- **Unknowns:**
+  - The glossary name of a planned purchase („zakup”, „planowany zakup”) (PRD Open Question 5). — Owner: user. Block: no (this is the content of the decision).
+  - Should the Even Annual year signal („W roku … z …”) also expect a purchase the Proposal adds to the month (PRD Open Question 4)? — Owner: user, in this ADR. Block: no.
+- **Risk:** It changes the Proposal rule that every Month Plan reads; deciding the Irregular case and the approved-plan question here keeps S-63 and S-64 from settling them differently in two plans.
+- **Status:** proposed
+
+### F-10: What a Month Plan row shows
+
+- **Outcome:** (foundation) a new ADR changing ADR-0060 decides what a Month Plan row shows: „Zostało” for Running and Even Annual („ponad o X” over plan), how an Even Annual month overrun shows, the year caption as the Budget's Available Limit, whether Year after the Month stays anywhere, the approved amount as a marker at „Plan”, a new Polish name for Month Remaining, and how a purchase shows in the row.
+- **Change ID:** month-plan-row-decision
+- **PRD refs:** FR-017
+- **Unlocks:** S-49
+- **Prerequisites:** F-13
+- **Parallel with:** F-11, S-61, S-59, S-60, S-50, S-62, S-63, S-64, S-65, S-53
+- **Blockers:** —
+- **Unknowns:**
+  - The new Polish name for Month Remaining, how an Even Annual month overrun shows, whether Year after the Month stays (PRD Open Question 2). — Owner: user. Block: no (this is the content of the decision).
+- **Risk:** Waits for F-13 so the row is decided once with purchases in it (FR-017 Socratic); decided earlier, S-49 would rebuild a row that the January ⓘ already changed.
+- **Status:** proposed
 
 ## Slices
 
-### S-39: Ten sam dzień w menu, na Dashboardzie i w dialogach
+### S-61: To pay this month
 
-- **Outcome:** użytkownik o 00:30 1 stycznia (i o każdej porze wokół północy) widzi w menu roku, na Dashboardzie i jako domyślną datę w dialogach operacji, rachunku, lokaty, ruchu kapitału i uzgodnienia salda ten sam dzień i rok
-- **Change ID:** one-app-day
-- **PRD refs:** MS-01
-- **Prerequisites:** F-08
-- **Parallel with:** S-42, F-09, S-44, S-45, S-46
+- **Outcome:** user opens „Agenda” from the menu and the ⌘K palette and sees for the current month which Fixed Charges are paid and which are waiting („zapłacone X · czeka Y” for a shortfall over 10%), with the „waiting” total, and the same total on a simple Dashboard tile that leads to Agenda; every other amount and the MCP connector stay as today
+- **Change ID:** agenda-to-pay
+- **PRD refs:** US-01, FR-001, FR-002, FR-018
+- **Prerequisites:** F-12
+- **Parallel with:** F-11, F-13, F-10, S-59, S-60, S-50
 - **Blockers:** —
 - **Unknowns:** —
-- **Risk:** Dotyka każdego dialogu z domyślną datą i współdzielonego props sidebara; poprawka sprawdzona tylko w jednym dialogu zostawi resztę na zegarze przeglądarki, więc dowód wymaga zegara próby po stronie serwera i przeglądarki jak w year-turn-rehearsal.
-- **Status:** done
+- **Risk:** The north star and the hard date of 1.7.0 (2026-12-31); the tile is minimal on purpose because S-53 replaces it in 1.8.0, and the „waiting” total must equal the sum of waiting amounts to the grosz on both surfaces (NFR).
+- **Status:** proposed
 
-### S-40: Rok w sesji po przełomie
+### S-59: Security sections, phone menu, Budget headers, „Usuń konto”
 
-- **Outcome:** użytkownik, który w grudniu pracował w roku 2026, po przełomie otwiera aplikację w roku 2027 bez ręcznej zmiany roku, a test `_known_gap` luki 3 przechodzi jako zwykły test
-- **Change ID:** session-year-follows-year-turn
-- **PRD refs:** MS-02
-- **Prerequisites:** F-08, S-39 (`AppDay` z ADR-0103)
-- **Parallel with:** S-41, S-42, S-43, F-09, S-44, S-45, S-46
-- **Blockers:** —
-- **Unknowns:**
-  - Czy przeskakuje tylko rok, który był bieżący przed przełomem, czy także rok wybrany ręcznie do przeglądania (np. 2023)? — Owner: user. Block: no.
-- **Risk:** Zmienia ADR-0075 (rok z sesji ma pierwszeństwo); za szeroka reguła wyrzuci użytkownika z roku, który świadomie przegląda.
-- **Status:** done
-
-### S-41: Przypomnienia przed przełomem
-
-- **Outcome:** użytkownik widzi w grudniu w „Wymaga uwagi”, że plan grudnia czeka na zatwierdzenie i po północy nie da się go już zatwierdzić, czy Budżet następnego roku jest szkicem (Import nie przyjmie jego wierszy), a po uruchomieniu menu roku i Dashboard mówią, że Budżet czeka na rok kalendarzowy
-- **Change ID:** year-turn-notices
-- **PRD refs:** MS-03
-- **Prerequisites:** F-08, S-39 (`AppDay` z ADR-0103, te same widoki: menu roku i Dashboard)
-- **Parallel with:** S-40, S-42, S-43, F-09, S-44, S-45, S-46
-- **Blockers:** —
-- **Unknowns:**
-  - ~~Czy miniony miesiąc bez zatwierdzonego planu ma dać się zatwierdzić po północy (zmiana reguły), czy wystarczy ostrzeżenie przed nią?~~ Answered: the warning only, no rule change (ADR-0109).
-- **Risk:** Powiadomienia Dashboardu mają własne reguły wagi i progów (F-01); trzy nowe powiadomienia naraz w grudniu nie mogą zasłonić istniejących ostrzeżeń planu miesiąca.
-- **Status:** done
-
-### S-42: Import wyciągu z przełomu przy szkicu roku
-
-- **Outcome:** użytkownik importuje wyciąg z 29.12–02.01, gdy 2027 jest szkicem, zapisuje wiersze grudnia, a przy wierszach stycznia widzi, że trzeba rozpocząć realizację Budżetu 2027; test `_known_gap` z `CsvImportTest` przechodzi jako zwykły test
-- **Change ID:** import-across-draft-year
-- **PRD refs:** MS-04
+- **Outcome:** user reads the two-factor and passkey sections in Polish, a phone menu without keyboard hints, Budget table headers that do not run into each other, and a „Usuń konto” that says it deletes the login account and all its data, not a bank Account
+- **Change ID:** security-and-phone-copy-fixes
+- **PRD refs:** FR-014
 - **Prerequisites:** —
-- **Parallel with:** F-08, F-09, S-39, S-40, S-41, S-43, S-44, S-45, S-46
-- **Blockers:** —
-- **Unknowns:**
-  - Zapis częściowy (wiersze starego roku przechodzą, nowego czekają) czy tylko lepszy komunikat z odznaczeniem wierszy stycznia? — Owner: user. Block: no.
-- **Risk:** Zapis częściowy podważa zasadę z fazy 1 planu testów („Import nie zostawia połowicznych zestawów”), więc wybór musi zapaść z nią w ręku, a nie przy kodzie.
-- **Status:** done
-
-### S-43: „Lata” i rok do roku w pierwszych dniach stycznia
-
-- **Outcome:** użytkownik 1–N stycznia widzi w „Latach” i w raporcie rok do roku odczyt, który porównuje coś więcej niż jeden dzień poprzednich lat, a wynik rok do roku na 1 stycznia jest sprawdzony
-- **Change ID:** years-report-in-early-january
-- **PRD refs:** MS-05
-- **Prerequisites:** F-08, S-39 (`AppDay` z ADR-0103)
-- **Parallel with:** S-40, S-41, S-42, F-09, S-44, S-45, S-46
-- **Blockers:** —
-- **Unknowns:** — (rozstrzygnięte w ADR-0108: domyślnie „Pełne lata” przez cały styczeń, poza pierwszym rokiem z budżetem; rok do roku bez zmian, tylko testy)
-- **Risk:** Zmienia ADR-0097 (Same-day Cut) i może dotknąć ADR-0074; sumy w „Latach” muszą dalej równać się raportowi Rok.
-- **Status:** done
-
-### S-44: E2E w CI
-
-- **Outcome:** użytkownik (właściciel repo) widzi czerwone CI na pushu i PR do `development`, gdy zmiana psuje przepływ, który odświeżony plan testów wskazał jako bramkę
-- **Change ID:** e2e-in-ci
-- **PRD refs:** MS-07
-- **Prerequisites:** F-09
-- **Parallel with:** F-08, S-39, S-40, S-41, S-42, S-43, S-45, S-46
-- **Blockers:** —
-- **Unknowns:**
-  - Skąd CI bierze konto testowe dla `auth.setup.ts` (lokalnie dane logowania są w `.env`)? — Owner: user. Block: no.
-- **Risk:** Flaky spec w bramce zatrzyma wdrożenia poprawek przełomu w grudniu; bramka obejmuje najpierw tylko stabilne przepływy, reszta zostaje lokalna.
-- **Status:** done
-
-### S-45: Śledzenie błędów na produkcji
-
-- **Outcome:** użytkownik (właściciel) dostaje zgłoszenie wyjątku z produkcji ze stosem wywołań i kontekstem żądania, bez szukania go w pliku logu, także dla błędów, które dziś kod zamienia w przekierowanie albo cichy `catch`
-- **Change ID:** production-error-tracking
-- **PRD refs:** MS-08
-- **Prerequisites:** —
-- **Parallel with:** F-08, F-09, S-39, S-40, S-41, S-42, S-43, S-44, S-46
-- **Blockers:** —
-- **Unknowns:** — (rozstrzygnięte 2026-11-20 w `context/foundation/error-tracking.md`: Bugsink na halina175 z własnym Postgresem, SDK Sentry `sentry/sentry-laravel` ^4.31 i `@sentry/vue` ^11, alerty na ntfy tylko z tytułem, klasą wyjątku i linkiem; dane zostają na serwerze, 0 zł. Plan zaczyna od zgody na te zależności i pomiaru RAM na halina175, który decyduje o Bugsinku albo o wariancie bez dostawcy.)
-- **Risk:** Bez audytu najpierw tracker złapie tylko wyjątki, które dziś i tak lądują w logu; audyt pokazuje, gdzie kod je połyka. Wdrożony przed przełomem łapie błędy 1 stycznia, a nie tydzień później. Domyślne ustawienia SDK wysyłają treść żądania i propsy stron z kwotami, więc plan musi je wyłączyć (rejestr ryzyk w `error-tracking.md`).
-- **Status:** done
-
-### S-46: Dokumenty zgodne z kodem
-
-- **Outcome:** użytkownik i agent czytają słownik i ADR bez pułapek: dwa ADR 0008 mają osobne numery z poprawionymi odnośnikami, a Year Close, Reserve, Earmark, Agenda i Cash Expectation są w słowniku oznaczone jako „nie w kodzie” albo usunięte
-- **Change ID:** docs-match-code
-- **PRD refs:** MS-09
-- **Prerequisites:** —
-- **Parallel with:** F-08, F-09, S-39, S-40, S-41, S-42, S-43, S-44, S-45
-- **Blockers:** —
-- **Unknowns:**
-  - Oznaczyć terminy jako „nie w kodzie”, czy usunąć? Year Close łączy się z „podsumowaniem roku” z `development-directions.md` (sekcja „Rok 2027”). — Owner: user. Block: no.
-- **Risk:** Zmiana numeru ADR psuje odnośniki w dokumentach i komentarzach kodu; usunięcie terminu z reguł Konta i Kategorii (Cash Expectation) zmienia treść tych reguł, więc to też zmiana słownika według AGENTS.md.
-- **Status:** done
-
-### S-47: Serwer MCP dla budżetu
-
-- **Outcome:** użytkownik pyta Claude'a (Claude Code, claude.ai, Desktop, telefon) o To Spend, plan i wykonanie, salda i ostatnie operacje oraz dopisuje wydatek gotówkowy z telefonu
-- **Change ID:** mcp-read-only-server
-- **PRD refs:** MS-11
-- **Prerequisites:** F-08
-- **Parallel with:** S-40, S-41 po fazie 1 (wspólne czytniki w `app/Support`), S-43, S-44, S-45, S-46
+- **Parallel with:** every other item in M-6
 - **Blockers:** —
 - **Unknowns:** —
-- **Risk:** Publiczny `/mcp` z OAuth to nowa powierzchnia ataku na produkcji (Cloudflare, klucze Passport w `.env.prod`); faza 1 dotyka `DashboardController` i `BudgetController`, które mogą zmieniać S-40 i S-41; narzędzie zapisu wdrażane osobno od zmian w `ManageFinancialOperation`.
-- **Status:** done
+- **Risk:** Fixes only, so it ships as patch 1.6.1 under the versioning rules; it must not wait for an Agenda decision.
+- **Status:** ready
 
-### S-48: Testy na produkcji
+### S-60: Dialogs respect reduced motion
 
-- **Outcome:** użytkownik (właściciel) po wdrożeniu zmian M-5 przechodzi na produkcji, na własnych danych, listę sprawdzeń: konektor MCP z telefonu i z claude.ai (To Spend równy Dashboardowi, wpis gotówki, przełącznik `MCP_WRITE_ENABLED`) oraz zmiany przełomu roku (S-40, S-41, S-43), i zapisuje wynik
-- **Change ID:** production-smoke-tests
-- **PRD refs:** MS-12
-- **Prerequisites:** S-47 wdrożone na produkcję
-- **Parallel with:** —
-- **Blockers:** — (S-47 wdrożone 2026-11-19; sprawdzenia konektora z telefonu i claude.ai, wpis gotówki i `MCP_WRITE_ENABLED` potwierdzone na produkcji w planie S-47, kroki 4.4–4.6 i 6.3–6.5)
-- **Unknowns:** rozstrzygnięte w `context/archive/2026-11-20-production-smoke-tests/plan.md`: zakres S-39–S-43; kopia danych teraz plus żywe daty (3–5.12, 30–31.12, 1–2.01); MCP tylko odczyt po wdrożeniu; wyniki w `context/archive/2026-11-20-production-smoke-tests/checks.md`
-- **Risk:** testy na żywych danych zostawiają ślad w budżecie (wpis gotówkowy z `request_id`); sprawdzenia wykonuje człowiek, bo produkcji dotyka tylko on (`infrastructure.md`, „Approval”)
-- **Status:** done
+- **Outcome:** user with reduced motion set sees dialogs (and likely sheets and notifications) close without animation per Atrament, and the browser tests run with reduced motion without the extra wait for animations
+- **Change ID:** reduced-motion-dialogs
+- **PRD refs:** FR-015
+- **Prerequisites:** —
+- **Parallel with:** every other item in M-6
+- **Blockers:** —
+- **Unknowns:** —
+- **Risk:** Patch 1.6.1; removing the extra wait first would make the E2E gate flaky, so the motion rule lands before the wait comes off (issue #277).
+- **Status:** ready
+
+### S-50: Proposal entry and the approval bar
+
+- **Outcome:** user fills a Month Plan Proposal with Enter moving to the next field, sees where each proposed amount comes from and the deadline „zatwierdź do 31.12, 23:59”, and approves only by clicking „Zatwierdź” in a sticky bar that shows the live To Spend
+- **Change ID:** month-plan-proposal-entry
+- **PRD refs:** FR-013
+- **Prerequisites:** —
+- **Parallel with:** every other item in M-6 except S-63 (which extends its „where from” hint)
+- **Blockers:** —
+- **Unknowns:**
+  - Does Enter in a Proposal amount field approve the plan today (PRD Open Question 3)? — Owner: plan (reproduce with a test first). Block: no.
+- **Risk:** In 1.7.0 because it protects the December and January approvals around the year turn; the „where from” hint learns purchases only in S-63.
+- **Status:** ready
+
+### S-62: Planned purchase list
+
+- **Outcome:** user adds, edits and deletes a planned purchase (month, description, expense Category, amount exact or „ok.”), sees on Agenda the list for later months with no horizon limit („brak budżetu RRRR” in a year without a Budget), and sees a month's purchases on its „to pay” list with two totals („rachunki czekają X · zakupy ok. Y”); backups carry purchases, older snapshots still restore, and rolling back the release refuses while any purchase exists
+- **Change ID:** planned-purchase-list
+- **PRD refs:** US-02, FR-003, FR-004, FR-007, FR-010, FR-020
+- **Prerequisites:** F-13, S-61
+- **Parallel with:** F-11, F-10, S-59, S-60, S-50
+- **Blockers:** —
+- **Unknowns:** —
+- **Risk:** The first slice that writes new records, so backup, restore and the refusing rollback come with it rather than later; otherwise a production purchase list could exist that no backup carries.
+- **Status:** proposed
+
+### S-63: Purchases in the Month Plan Proposal
+
+- **Outcome:** user sees a month's purchases in its Proposal: added to a Fixed Charge, Running or Even Annual Category with the purchase as a source in the „where from” hint, or on an Irregular Category as an expected bill against Collected („zebrane 1 200 · nadwyżka ok. 1 300”) with the plan unchanged; the Month Plan shows purchases as an ⓘ at the Category amount; with no purchase every amount stays equal to the grosz
+- **Change ID:** purchase-in-month-plan-proposal
+- **PRD refs:** US-02, FR-005, FR-013, FR-017, FR-018
+- **Prerequisites:** S-62
+- **Parallel with:** F-11, F-10, S-65, S-53, S-59, S-60
+- **Blockers:** —
+- **Unknowns:**
+  - If F-13 decides the Even Annual year signal expects the purchase, which readings change with it (PRD Open Question 4)? — Owner: plan of this slice. Block: no.
+- **Risk:** The only modified domain rule in the milestone: a purchase counted on the plan and again against Collected would double the Irregular case, so the amount invariants run on PostgreSQL with and without purchases.
+- **Status:** proposed
+
+### S-64: Purchase in a month with an approved plan
+
+- **Outcome:** user adding a purchase to a month whose plan is approved answers „Dodać do planu?”; yes raises the Current Month Plan of the Category (the Approved Month Plan stays) and To Spend falls; moving or deleting that purchase later asks „Zdjąć z planu?”; not asked on an Irregular Category
+- **Change ID:** purchase-in-approved-plan
+- **PRD refs:** FR-006, FR-018
+- **Prerequisites:** S-63
+- **Parallel with:** F-11, F-10, S-65, S-53, S-49, S-59, S-60, S-50
+- **Blockers:** —
+- **Unknowns:** —
+- **Risk:** The guardrail „an Approved Month Plan never changes” sits here; a „yes” that writes to the approved amount instead of the current one breaks the comparison the Month Plan already shows.
+- **Status:** proposed
+
+### S-65: Bought and overdue
+
+- **Outcome:** user marks a purchase „Kupione”, optionally linking one operation of that Category and month from a list that suggests close amounts (deleting the operation later only drops the link); a purchase not bought in its month shows as overdue at the top of Agenda until moved, bought or deleted; Import and the operation dialogs stay silent about purchases
+- **Change ID:** purchase-bought-and-overdue
+- **PRD refs:** US-02, FR-008, FR-009, FR-019
+- **Prerequisites:** S-62
+- **Parallel with:** F-11, F-10, S-63, S-64, S-53, S-49, S-59, S-60, S-50
+- **Blockers:** —
+- **Unknowns:** —
+- **Risk:** The link touches operations, which Import and the dialogs own; keeping „Kupione” on Agenda only is what keeps FR-019 (Import unchanged) true.
+- **Status:** proposed
+
+### S-53: Dashboard with the month first
+
+- **Outcome:** user sees the month first on the Dashboard: planned income / expenses / balance as one line, Accounts and Term Deposits above the budget block on a phone, notice cards with full labels, „as of” stated once, and one month tile with „Do wydania X” (to the Month Plan) and „Czeka: rachunki Y, zakupy ok. Z” (to Agenda) replacing the S-61 tile; every notice keeps its link to its filtered place (ADR-0050)
+- **Change ID:** dashboard-month-first
+- **PRD refs:** FR-016
+- **Prerequisites:** S-61, S-62
+- **Parallel with:** F-11, F-10, S-63, S-64, S-65, S-49, S-59, S-60, S-50
+- **Blockers:** —
+- **Unknowns:** —
+- **Risk:** Rebuilds the most-visited view; the tile's „waiting” total must stay equal to Agenda's, and a notice that loses its link breaks ADR-0050.
+- **Status:** proposed
+
+### S-49: A Month Plan row that reads at a glance
+
+- **Outcome:** user reads a Month Plan row as decided in F-10 („Artykuły spożywcze” reads „Zostało 1 388,57” instead of a green −1 388,57), with no „zostało 0,00” on a Fixed Charge, how much of a bill Collected covered on an Irregular row, purchases in the row, no separate „Zatwierdzony” column, section totals for plan and actual, the To Spend formula with its amounts, and column meaning by click or tap; every amount equals today's reading to the grosz
+- **Change ID:** month-plan-row-at-a-glance
+- **PRD refs:** FR-017
+- **Prerequisites:** F-10, S-63
+- **Parallel with:** F-11, S-64, S-65, S-53, S-59, S-60, S-50
+- **Blockers:** —
+- **Unknowns:** —
+- **Risk:** Rebuilds the row once, after the January ⓘ (S-63); a layout change must not change a single amount.
+- **Status:** proposed
+
+### S-51: One name everywhere
+
+- **Outcome:** user meets the F-11 name for each concept in every view and confirmation message, Agenda and the Import preview included, while Import behaves as today and the MCP connector keeps returning the same fields
+- **Change ID:** one-name-everywhere
+- **PRD refs:** FR-012
+- **Prerequisites:** F-11, S-49, S-53, S-65
+- **Parallel with:** S-59, S-60, S-50
+- **Blockers:** —
+- **Unknowns:** —
+- **Risk:** Last on purpose: renaming before S-49 and S-53 rebuild their views would mean renaming twice; copy in tests and E2E selectors changes with it.
+- **Status:** proposed
 
 ## Backlog Handoff
 
-| Roadmap ID | Change ID                      | Suggested issue title                                                    | Ready for `/10x-plan` | Notes                                                                 |
-| ---------- | ------------------------------ | ------------------------------------------------------------------------ | --------------------- | --------------------------------------------------------------------- |
-| F-08       | app-day-decision               | ADR i słownik: jeden dzień aplikacji zamiast „dziś w UTC”                 | no | Zrobione (ADR-0103)  |
-| F-09       | test-plan-refresh              | Plan testów: odświeżenie po M-4 i próbie przełomu                         | no | Zrobione |
-| S-39       | one-app-day                    | Przełom roku: ten sam dzień w menu, na Dashboardzie i w dialogach         | no | Zrobione |
-| S-40       | session-year-follows-year-turn | Przełom roku: rok w sesji przechodzi na nowy rok                          | no | Zrobione |
-| S-41       | year-turn-notices              | Przełom roku: przypomnienia w „Wymaga uwagi” i w menu roku                | no | Zrobione |
-| S-42       | import-across-draft-year       | Import: wyciąg z przełomu przy szkicu nowego roku                         | no | Zrobione |
-| S-43       | years-report-in-early-january  | Raporty: „Lata” i rok do roku na początku stycznia                        | no | Zrobione |
-| S-44       | e2e-in-ci                      | CI: testy Playwright na pushu i PR                                        | no | Zrobione |
-| S-45       | production-error-tracking      | Produkcja: śledzenie błędów                                               | no | Zrobione |
-| S-46       | docs-match-code                | Dokumenty: numer ADR 0008 i terminy słownika bez kodu                     | no | Zrobione |
-| S-47       | mcp-read-only-server           | Claude i budżet: serwer MCP z odczytem i wpisem gotówki                   | no | Zrobione: wdrożone 2026-11-19, archiwum `context/archive/2026-11-19-mcp-read-only-server/` |
-| S-48       | production-smoke-tests         | Produkcja: sprawdzenia zmian M-5 na własnych danych                       | no | Zrobione |
+| Roadmap ID | Change ID                       | Suggested issue title                                                    | Ready for `/10x-plan` | Notes                                              |
+| ---------- | ------------------------------- | ------------------------------------------------------------------------ | --------------------- | -------------------------------------------------- |
+| F-11       | one-ui-name-per-concept         | Glossary: one Polish name per concept                                    | yes                   | Issue #309; the names are the user's decision      |
+| F-12       | agenda-to-pay-decision          | Glossary + ADR: Agenda and paid / waiting of a Fixed Charge              | yes                   | Run `/10x-plan agenda-to-pay-decision`             |
+| F-13       | planned-purchase-decision       | Glossary + ADR: planned purchase and its effect on the Proposal          | no                    | After F-12; issue #347                             |
+| F-10       | month-plan-row-decision         | Glossary + ADR: what a Month Plan row shows                              | no                    | After F-13; issue #308                             |
+| S-61       | agenda-to-pay                   | Agenda: Fixed Charges paid and waiting, with a Dashboard tile            | no                    | After F-12; closes issue #299                      |
+| S-59       | security-and-phone-copy-fixes   | Polish security sections, phone menu, Budget headers, „Usuń konto”       | yes                   | Issue #320; patch 1.6.1                            |
+| S-60       | reduced-motion-dialogs          | Dialogs respect reduced motion; E2E drops the animation wait             | yes                   | Issue #277; patch 1.6.1                            |
+| S-50       | month-plan-proposal-entry       | Month Plan proposal: Enter between fields, sticky approval bar           | yes                   | Issue #311; release 1.7.0                          |
+| S-62       | planned-purchase-list           | Agenda: planned purchase list with backup and restore                    | no                    | After F-13 and S-61; issue #347                    |
+| S-63       | purchase-in-month-plan-proposal | Month Plan Proposal reads planned purchases                              | no                    | After S-62; issue #347                             |
+| S-64       | purchase-in-approved-plan       | Agenda: „Dodać do planu?” / „Zdjąć z planu?” in an approved month        | no                    | After S-63; issue #347                             |
+| S-65       | purchase-bought-and-overdue     | Agenda: „Kupione” with an operation link, overdue purchases              | no                    | After S-62; issue #347                             |
+| S-53       | dashboard-month-first           | Dashboard: the month first, full notice labels, one month tile           | no                    | After S-61 and S-62; issue #314                    |
+| S-49       | month-plan-row-at-a-glance      | Month Plan: „Zostało”, fewer numbers, section totals                     | no                    | After F-10 and S-63; issue #310                    |
+| S-51       | one-name-everywhere             | One name per concept in every view and message                           | no                    | Last; issue #312                                   |
 
 This table is the clean handoff to Jira/Linear or any MCP-backed backlog. Include one row for every `F-NN` and `S-NN`. It should be compact enough to copy into issues, but it must not duplicate the detailed roadmap body.
 
 ## Open Roadmap Questions
 
-1. **Gdzie zapisujesz listę tarć (MS-10)?** Plik w repo, issue na GitHubie z etykietą czy notatka poza repo; od tego zależy, jak w styczniu z niej wybrać funkcję. — Owner: user. Block: roadmap-wide (warunek „Done when”), żaden wycinek.
-2. **Ostatnie wdrożenie przed przełomem.** Do kiedy wdrażać poprawki strumienia A, żeby 31 grudnia produkcja stała na sprawdzonej wersji, i czy powtórzyć próbę przełomu na kopii po tych poprawkach? — Owner: user. Block: no; dotyczy S-39, S-40, S-41, S-42, S-43.
-3. ~~**Snapshot na VPS po próbie.**~~ Rozstrzygnięte 2026-11-20: snapshot z próby usunięty (S-48, wiersz 2.6), sprawdzone na VPS.
-4. **Snapshoty z deployów bez retencji.** `scripts/deploy.sh` przed każdym wdrożeniem zapisuje `user:backup` każdego użytkownika w `storage/app/private/user-snapshots/` (pełne dane, około 3,5 MB na plik), a nic ich nie usuwa: 2026-11-20 było ich 5. Ile trzymać i czy przycinać je w `deploy.sh`? — Owner: user. Block: no; żaden wycinek.
+1. **F-11: „Faktycznie” or „Wydane” for the actual amount of the month, and the other names of the consistency list?** — Owner: user. Block: F-11, then S-51 (PRD Open Question 1).
+2. **F-10: the new Polish name for Month Remaining, how an Even Annual month overrun shows, whether Year after the Month stays?** — Owner: user. Block: F-10, then S-49 (PRD Open Question 2).
+3. **S-50: does Enter in a Proposal amount field approve the plan today?** — Owner: plan (reproduce with a test first). Block: no; S-50 (PRD Open Question 3).
+4. **Even Annual purchase: the Proposal adds the purchase to the month; should the year signal („W roku … z …”) also expect it?** — Owner: plan of release 1.8.0. Block: no; F-13, S-63 (PRD Open Question 4).
+5. **The glossary name of a planned purchase („zakup”, „planowany zakup”) and of paid / waiting, under the _Avoid_ list („due date”, „Schedule”)?** — Owner: user, in the ADRs of steps 1 and 2. Block: F-12, F-13 (PRD Open Question 5).
+6. **The GitHub milestone, renamed on 2026-11-30 to „M-6: Agenda and views read at a glance”,** still holds S-52 and S-54…S-58 (#313, #315–#319), which this milestone leaves for later, and lacks #277, #299 and #347. Move the six issues to a later milestone and add the three? — Owner: user. Block: no; roadmap-wide.
+7. **Last deploy before the year turn.** Release 1.7.0 has the hard date 2026-12-31; up to which day to deploy so that production stands on a checked version on 31 December? — Owner: user. Block: no; F-12, S-61, S-50, F-11.
+8. **Deploy snapshots without retention** (carried from M-5). `scripts/deploy.sh` writes a `user:backup` of every user before each deploy and nothing deletes them; S-62 makes each snapshot carry purchases too. How many to keep, and prune them in `deploy.sh`? — Owner: user. Block: no; no slice.
 
 ## Parked
 
-- **Nowe funkcje z `development-directions.md`** (wiersze 7–15 „Na już” i etapy „Potem”: Majątek z walutą, szybsze wprowadzanie, płynność w czasie, analityka) — Why parked: decyzja użytkownika 2026-11-18, funkcja w styczniu z listy tarć (MS-10). Wyjątek: S-47 (decyzja użytkownika 2026-11-19).
-- **Automatyczne wdrożenie** — Why parked: poza zakresem; M-5 dokłada E2E do CI, wdrożenie zostaje ręczne (`scripts/deploy.sh`).
-- **Year Close i Reserve w kodzie** — Why parked: nigdy niezbudowane; ADR-0104 (S-46) usunął je ze słownika, więc powrót zaczyna się od nowego wpisu w słowniku i nowego ADR.
-- **Pozostałe fazy planu testów** (niezmienniki kwot, backup i restore, `arch()`) — Why parked: F-09 ustawia ich kolejność; w M-5 wchodzi tylko E2E w CI (S-44).
-- **Pozostałe karty Atramentu czekające na `/10x-ui`** — Why parked: kamień jakości nie zmienia widoków poza tym, czego wymagają luki przełomu.
-- **Plan na grupie, liczniki mediów, nazwane cele oszczędnościowe** — Why parked: PRD v3 §Non-Goals.
+- **Receivables and expected income** — Why parked: PRD v4 §Non-Goals; Agenda holds spending only (issue #343 stays separate).
+- **Recurring purchases** — Why parked: PRD v4 §Non-Goals; anything that returns every month or year is a Category's Rhythm.
+- **New Fixed Charge fields (payment day, Account) or a new To Spend rule for a Fixed Charge** — Why parked: PRD v4 §Non-Goals; paid / waiting is a reading of existing data.
+- **Irregular Categories on Agenda without a purchase** — Why parked: PRD v4 §Non-Goals (FR-011 removed; a purchase in the Irregular Category does the same).
+- **Agenda in the MCP connector** — Why parked: PRD v4 §Non-Goals; the connector keeps its tools and fields (FR-018).
+- **Purchases in Import** (settling or mentioning them) — Why parked: PRD v4 §Non-Goals (FR-019).
+- **Rest of the GitHub milestone „M-6: Views read at a glance”**: S-52 #313, S-54 #315, S-55 #316, S-56 #317, S-57 #318, S-58 #319 — Why parked: PRD v4 §Non-Goals; for a later milestone.
+- **Liquidity over time (#342) and a Term Deposit maturity calendar (#307)** — Why parked: outside the PRD v4 FRs; not ruled out as non-goals by the user.
+- **Automatic deployment, remaining test plan phases** (#340, #341) — Why parked: carried from M-5; deployment stays manual.
+- **Year Close and Reserve in code** — Why parked: carried from M-5; never built, a return starts with a new glossary entry and ADR (ADR-0104).
 
 ## Milestone History
 

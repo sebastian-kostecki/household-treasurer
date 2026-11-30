@@ -56,6 +56,10 @@ Wcześniejsze wypowiedzi użytkownika, które zawężają wybór:
 
 After the app-wide UX review of 2026-11-21 the user decided that the next version is about UX fixes („poprawki ux - to będziemy robic na następną wersję”) and that the look of the sidebar is settled later. The review itself (eleven themes, a recommended scope, the decisions they touch and the questions for the shape session) was never committed and was removed on 2026-11-28, when `development` was aligned with `main`, together with the draft PRD v4 built on it. The shape session for the version starts again from the app, not from that review. The scope is not chosen yet: it is set in `/10x-shape`.
 
+## User decision (2026-11-30): Agenda with the UX fixes
+
+In `/10x-shape` the user asked for one bigger action and chose Agenda, replacing the 2026-11-22 decision that the next version is UX fixes only. Agenda is shaped anew (ADR-0104), not restored from ADR 0017–0022: a page with what is still to pay this month (Fixed Charges paid / waiting, issue #299) and a list of planned purchases that enter the Month Plan Proposal (issue #347). Eight UX fixes join the same milestone (#309, #311, #320, #277, #314, #308, #310, #312); #313 and #315–#319 stay for later. Details: `shape-notes.md`, `prd-v4.md`. Opened as roadmap milestone M-6 (`agenda-and-views-at-a-glance`) on 2026-11-30; statuses below point to it.
+
 ## Rekomendacja agenta
 
 Nie otwierać teraz kamienia z nową funkcją. Następny kamień powinien być kamieniem jakości („pierwszy pełny cykl na produkcji”): próba i prawdziwy przełom roku, odświeżona siatka testów, śledzenie błędów, lista tarć z grudnia i stycznia. Zamknięty, gdy plan stycznia 2027 jest zatwierdzony na produkcji bez ręcznych poprawek po przełomie roku. Funkcję wybrać w styczniu z listy tarć.
@@ -77,7 +81,7 @@ Kolejność to rekomendacja agenta. Wiersze 1–6 to terminy i zabezpieczenia; z
 | 5   | Porządek w dokumentach                           | terminy bez kodu w słowniku, zdublowany numer ADR 0008                                     | mały             | zrobione (M-5, S-46): ADR-0104, ADR-0105 |
 | 6   | Lista tarć                                       | użytkownik zapisuje przez grudzień i styczeń, co go spowalnia; podstawa wyboru etapu       | zerowy           | w roadmapie (M-5, MS-10) |
 | 7   | Plan roczny 2027 z historii                      | propozycja kwot ze średniej i trendu lat 2019–2026, „co jeśli”; przydaje się tylko przy układaniu roku | średni           | otwarte |
-| 8   | „Zapłacone / czeka” dla stałych opłat            | lista rachunków miesiąca z sumą „czeka” obok salda; bez nowych pól                          | mały             | otwarte |
+| 8   | „Zapłacone / czeka” dla stałych opłat            | lista rachunków miesiąca z sumą „czeka” obok salda; bez nowych pól                          | mały             | w roadmapie (M-6, F-12, S-61) |
 | 9   | „Pokryj przekroczenie”                           | jedna akcja „pokryj z kategorii X” zamiast ręcznej zmiany dwóch kwot planu                  | mały             | otwarte |
 | 10  | Zbiorcza zmiana kategorii w Operacjach           | zaznacz kilka, zmień kategorię                                                             | mały do średniego | otwarte |
 | 11  | Klawiatura w Podglądzie Importu i ściąga `?`     | strzałki po wierszach, litery kategorii, Enter; najwięcej powtarzalnej pracy               | mały do średniego | otwarte |
@@ -121,7 +125,7 @@ An agent's review of further directions, written down at the user's request befo
 | #   | Candidate                                                                                              | Why                                                        | Source            | Status   |
 | --- | ------------------------------------------------------------------------------------------------------ | ---------------------------------------------------------- | ----------------- | -------- |
 | 1   | Guard against approving January before 1 January                                                       | due before the year turn                                   | K16               | issue #298 |
-| 2   | „Zapłacone / czeka” for Fixed Charges                                                                  | see the bills of the month still to pay                    | K8                | issue #299 |
+| 2   | „Zapłacone / czeka” for Fixed Charges                                                                  | see the bills of the month still to pay                    | K8                | issue #299; roadmap M-6 (F-12, S-61) |
 | 3   | „Pokryj przekroczenie z kategorii X” as one action                                                     | instead of editing two plan amounts                        | K9                | issue #328 |
 | 4   | Bulk Category change in Operations                                                                     | fix several rows after an Import                           | K10               | issue #322 |
 | 5   | „Zapas w dniach” under Spendable Liquidity                                                             | YNAB's „Age of Money” in this app's terms                  | K12               | issue #329 |
@@ -167,7 +171,7 @@ An agent's review of further directions, written down at the user's request befo
 | 30  | Quick entry from a phone (PWA, home-screen shortcut)                                                                                                      | E5, T5 | issue #344 |
 | 31  | Read access for a second person                                                                                                                           | E5     | issue #345 |
 | 32  | Attachments: receipt, invoice, warranty with its end date                                                                                                 | new    | issue #346 |
-| 38  | Planned purchases: what to buy, from which Category and by when; worth building only when the date acts on the Month Plan Proposal of that month or on an „is there room for it” reading (details: „Planowane zakupy” below) | new    | issue #347 |
+| 38  | Planned purchases: what to buy, from which Category and by when; worth building only when the date acts on the Month Plan Proposal of that month or on an „is there room for it” reading (details: „Planowane zakupy” below) | new    | issue #347; roadmap M-6 (F-13, S-62…S-65) |
 
 ### E. Engineering and quality
 
