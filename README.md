@@ -215,7 +215,7 @@ The glossary is the source of names: avoid the synonyms it rules out.
 
 ## Project status
 
-Version **1.6.0** runs in production at [budget.kostecki.dev](https://budget.kostecki.dev). Changes are listed in [`CHANGELOG.md`](CHANGELOG.md); every version is a tag on `main` and a GitHub release.
+Version **1.6.1** runs in production at [budget.kostecki.dev](https://budget.kostecki.dev). Changes are listed in [`CHANGELOG.md`](CHANGELOG.md); every version is a tag on `main` and a GitHub release.
 
 ## License
 
