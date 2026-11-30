@@ -185,10 +185,10 @@ The product documents use the decided name for the bills' amount and record that
 
 State of 2026-11-30 (`development`, f88d99f2). S-61 checks it again before its plan.
 
-- Reading inputs: `app/Support/MonthPlanProposal.php:151-204` (plan), `app/Support/MonthCategoryActuals.php:152-196` (actual, `positive_count` at `:177,229-232`), `app/Support/MonthToSpend.php:36-55,112-124` (items and per-row amounts), `app/Support/CategoryRhythms.php:104-128` (Rhythm of the month), `app/Support/CurrentMonthReading.php:21-30` (current month of the current Budget).
+- Reading inputs: `app/Support/MonthPlanProposal.php:151-204` (plan), `app/Support/MonthCategoryActuals.php:16-60,88-96` (actual and `hasPositiveAmount`, `positive_count` at `:41,56`), `app/Support/MonthToSpend.php:36-55,112-124` (items and per-row amounts), `app/Support/CategoryRhythms.php:104-128` (Rhythm of the month), `app/Support/CurrentMonthReading.php:21-30` (current month of the current Budget).
 - Badge: `app/Support/MonthItemDeviation.php:42-49` (`isSettled`; `deviationMinorUnits` at `:30-37` stays on `hasPositiveAmount`), `app/Support/MonthPlanItemRow.php:86`, `app/Support/MonthPlanJoinCandidates.php:89`, `resources/js/lib/month-plan-status.ts:33-66`, `resources/js/types/month-plan.ts:39`, fixtures `resources/js/lib/month-plan-fixtures.ts:26,68,89`, labels `lang/pl/ui.php:560-564`.
 - Badge while editing: `resources/js/pages/MonthPlan.vue:97-102,470-484` (live edit, `rowState` passes `is_settled`), `resources/js/components/MonthPlanItemRow.vue:286-288`, `resources/js/lib/month-plan-match-actual.ts:47-71` („Ustaw plan na wydatki”, ADR-0062), kitchen sink `resources/js/pages/dev/MonthPlanSink.vue:385-390`.
-- Badge tests: `tests/Feature/MonthPlanPageTest.php:1045-1129,1566` (the only `is_settled` assertions), `tests/Unit/MonthItemDeviationTest.php:27-55`, `resources/js/lib/month-plan-status.test.ts`, `resources/js/lib/month-plan-match-actual.test.ts:26`.
+- Badge tests: `tests/Feature/MonthPlanPageTest.php:1045-1129,1566` (the only `is_settled` assertions), `tests/Unit/MonthItemDeviationTest.php:7-55`, `resources/js/lib/month-plan-status.test.ts`, `resources/js/lib/month-plan-match-actual.test.ts:26`.
 - Page and tile: `resources/js/composables/useAppViews.ts:22-40` (sidebar, palette and shortcuts read it), `app/Http/Controllers/DashboardController.php:98-127` (pattern of `month_to_spend`), `resources/js/components/DashboardStatPanel.vue:70-114`, `resources/js/types/dashboard.ts:125-128`.
 - Unchanged: `app/Support/ToSpendCalculator.php:84-86`, `resources/js/lib/to-spend-calculator.ts`, `app/Mcp/**`.
 
@@ -236,13 +236,13 @@ The change has no code, so it has no tests. The phase checks are `grep` on docum
 
 #### Automated
 
-- [x] 1.1 Exactly one ADR 0114
-- [x] 1.2 The glossary has both entries
-- [x] 1.3 To Spend avoids To Pay
-- [x] 1.4 ADR-0114 names its relations
-- [x] 1.5 ADR-0114 carries the worked examples
-- [x] 1.6 The older ADRs and AGENTS.md point at 0114
-- [x] 1.7 Only documents changed
+- [x] 1.1 Exactly one ADR 0114 — c823c0e3
+- [x] 1.2 The glossary has both entries — c823c0e3
+- [x] 1.3 To Spend avoids To Pay — c823c0e3
+- [x] 1.4 ADR-0114 names its relations — c823c0e3
+- [x] 1.5 ADR-0114 carries the worked examples — c823c0e3
+- [x] 1.6 The older ADRs and AGENTS.md point at 0114 — c823c0e3
+- [x] 1.7 Only documents changed — c823c0e3
 
 #### Manual
 
@@ -252,11 +252,11 @@ The change has no code, so it has no tests. The phase checks are `grep` on docum
 
 #### Automated
 
-- [ ] 2.1 No „czeka” / „waiting” left for bills in the PRD outside quotes
-- [ ] 2.2 The roadmap uses the new name
-- [ ] 2.3 Both product documents cite ADR-0114
-- [ ] 2.4 The code map is current
-- [ ] 2.5 Only documents changed
+- [x] 2.1 No „czeka” / „waiting” left for bills in the PRD outside quotes
+- [x] 2.2 The roadmap uses the new name
+- [x] 2.3 Both product documents cite ADR-0114
+- [x] 2.4 The code map is current
+- [x] 2.5 Only documents changed
 
 #### Manual
 

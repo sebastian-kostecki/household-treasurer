@@ -25,16 +25,16 @@ Household Treasurer is a responsive web app for one household budget (glossary: 
 - **Users:** accounts are created by the administrator, each User sees only their own data; one person uses it.
 - **What exists that Agenda touches:**
   - Category: one list across years, with a Rhythm for expenses (Fixed Charge, Running, Even Annual, Irregular) and an optional description.
-  - Month Plan: a Proposal per month written by the Rhythm rules, approved by the User; To Spend read from it. A Fixed Charge counts its plan until the first operation with a positive amount in the month, then the actual amount, so „paid / waiting” is readable from existing data (issue #299) but no view shows it as a list.
+  - Month Plan: a Proposal per month written by the Rhythm rules, approved by the User; To Spend read from it. A Fixed Charge counts its plan until the first operation with a positive amount in the month, then the actual amount, so „paid / do zapłaty” is readable from existing data (issue #299) but no view shows it as a list.
   - Irregular Categories: a monthly Irregular Rate builds Collected, and a bill is paid from Collected.
   - Dashboard notices, Month report, Budget (year plan vs Execution), Operations, Import, MCP connector, `user:backup` / `user:restore`.
 - **What does not exist:** no record of a future purchase or of any dated, not-yet-booked spending; the old Agenda / Cash Expectation design (ADR 0017–0022, `context/archive/2026-09-10-agenda-cash-expectations/spec.md`) was never built and was removed from the glossary (ADR-0104).
 - **Production November 2026** (read on 2026-11-30): Fixed Charges Kredyt 1 559,66, Czynsz 923,07, Czesne 367,20, Ubezpieczenia na życie 135,14 (paid 56,95), Zajęcia pozalekcyjne 133,70, Telefony 70,00, Internet 60,97, Streaming 14,99; To Spend −1 695,57 zł (Eksploatacja auta 2 212 zł against a 150 zł Irregular Rate, Apteka 2 058 zł); Spendable Liquidity 11 879,24 zł, three Term Deposits 16 332,37 zł.
-- **Open issues in this area:** #299 (Fixed Charges paid and waiting on the Month Plan, due before the year turn), #347 (planned purchases), #342 (liquidity over time), #343 (receivables), #307 (Term Deposit maturity calendar).
+- **Open issues in this area:** #299 (Fixed Charges paid and to pay on the Month Plan, due before the year turn), #347 (planned purchases), #342 (liquidity over time), #343 (receivables), #307 (Term Deposit maturity calendar).
 
 ## Problem Statement & Motivation
 
-Change: a new „Agenda” page that shows in one place what is still to pay in the current month (Fixed Charges paid and waiting, and the month's planned purchases) and keeps a purchase list for later months; a planned purchase (approximate month, what to buy, Category, exact or approximate amount) enters the Month Plan Proposal of its month on its Category. Eight UX fixes recorded earlier (GitHub milestone „M-6: Views read at a glance”) join the same milestone.
+Change: a new „Agenda” page that shows in one place what is still to pay in the current month (Fixed Charges paid and to pay, and the month's planned purchases) and keeps a purchase list for later months; a planned purchase (approximate month, what to buy, Category, exact or approximate amount) enters the Month Plan Proposal of its month on its Category. Eight UX fixes recorded earlier (GitHub milestone „M-6: Views read at a glance”) join the same milestone.
 
 Pain / gap (user's words, condensed):
 1. „nie widzę co mam jeszcze do zapłacenia w jednym miejscu”,
@@ -57,11 +57,11 @@ One person runs the household budget: logs in, enters everything including the o
 ## Success Criteria
 
 ### Primary
-- Step 1 (release 1.7.0, before 2026-12-31): the user opens „Agenda” and sees for the current month which Fixed Charges are paid and which are waiting (a payment short of the plan by more than 10% leaves the rest waiting), with the „waiting” total; the same total is on a Dashboard tile. No new data entry is needed.
+- Step 1 (release 1.7.0, before 2026-12-31): the user opens „Agenda” and sees for the current month which Fixed Charges are paid and which are „do zapłaty” (a payment short of the plan by more than 10% leaves the rest to pay), with the To Pay total; the same total is on a Dashboard tile. No new data entry is needed.
 - Step 2 (release 1.8.0, January 2027), in order:
   1. the user adds a planned purchase: approximate month, what to buy, Category, exact or approximate amount;
   2. a purchase in a future month enters the Month Plan Proposal of that month on its Category; a purchase in a month whose plan is approved asks „Dodać do planu?” and on yes raises the Current Month Plan of the Category;
-  3. the month's purchases appear on its „to pay” list next to the Fixed Charges, with two totals („rachunki czekają X · zakupy ok. Y”); on an Irregular Category the purchase shows against Collected instead of raising the plan;
+  3. the month's purchases appear on its „to pay” list next to the Fixed Charges, with two totals („rachunki do zapłaty X · zakupy ok. Y”); on an Irregular Category the purchase shows against Collected instead of raising the plan;
   4. after buying, „Kupione” takes the purchase off the list, optionally linked to one operation of that Category and month;
   5. a purchase not bought in its month stays as overdue at the top of Agenda until moved, marked bought or deleted.
 
@@ -81,9 +81,9 @@ One person runs the household budget: logs in, enters everything including the o
 
 - **Given** the December 2026 plan is approved and Kredyt (1 559,66) and Czesne (367,20) are paid while Czynsz (923,07), Ubezpieczenia na życie (135,14), Zajęcia pozalekcyjne (133,70), Telefony, Internet and Streaming are not
 - **When** the user opens „Agenda”
-- **Then** the paid Fixed Charges are marked paid, the others waiting, the „waiting” total equals the sum of the waiting plans, and the Dashboard tile shows the same total
+- **Then** the paid Fixed Charges are marked paid, the others „do zapłaty”, the To Pay total equals the sum of the plans of the unpaid charges, and the Dashboard tile shows the same total
 
-Before: no view lists paid and waiting Fixed Charges; the user reads them off the Month Plan and Operations.
+Before: no view lists paid and unpaid Fixed Charges; the user reads them off the Month Plan and Operations.
 
 ### US-02: A washing machine in June
 
@@ -106,9 +106,9 @@ Three releases and a patch under one PRD, about 9 weeks after hours from 2026-12
 
 ### Agenda: to pay (release 1.7.0) and planned purchases (release 1.8.0)
 
-- [new] FR-001: User can open „Agenda” from the menu and the ⌘K palette and see, for the current month, which Fixed Charges are paid and which are waiting, with the „waiting” total; a Fixed Charge paid below its plan by more than a threshold percentage shows „zapłacone X · czeka Y” and Y counts in the total, a smaller shortfall counts as paid. Priority: must-have
+- [new] FR-001: User can open „Agenda” from the menu and the ⌘K palette and see, for the current month, which Fixed Charges are paid and which are „do zapłaty”, with the To Pay total; a Fixed Charge paid below its plan by more than a threshold percentage shows „zapłacone X · do zapłaty Y” and Y counts in the total, a smaller shortfall counts as paid. The Month Plan badge of a Fixed Charge follows the same reading (ADR-0114); To Spend is unchanged. Priority: must-have
   > Socrates: Counter-argument considered: „Ubezpieczenia na życie (plan 135,14, paid 56,95 for one of two people) would show paid under the To Spend rule while the second payment waits.” Resolution: partial payment shows the rest as waiting; To Spend is unchanged. Follow-up: „Internet 60,97 against 61,00 would show czeka 0,03.” Resolution: a percentage threshold; its value is open (Business Logic).
-- [new] FR-002: User can see the „waiting” total on a simple Dashboard tile that leads to Agenda. Priority: must-have
+- [new] FR-002: User can see the To Pay total on a simple Dashboard tile that leads to Agenda. Priority: must-have
   > Socrates: Counter-argument considered: „S-53 rebuilds the Dashboard in January, so a December tile is reworked a month later.” Resolution: kept as a minimal tile in today's layout; S-53 absorbs it (FR-016).
 - [new] FR-003: User can add, edit and delete a planned purchase with a month, a description, an expense Category and one amount marked exact or approximate („ok.”). Priority: must-have
   > Socrates: Counter-argument considered: „the Proposal takes one number anyway, so »ok.« computes nothing.” Resolution: kept as a label shown on Agenda and at „Kupione” (plan vs actual); no ranges.
@@ -118,7 +118,7 @@ Three releases and a patch under one PRD, about 9 weeks after hours from 2026-12
   > Socrates: Counter-argument considered: „Elektronika i AGD is Irregular; adding 2 500 to its plan would count the purchase twice with Collected.” Resolution: on Irregular the purchase is an expected bill against Collected, the plan does not change.
 - [modified] FR-006: User can, when adding a purchase to a month with an approved plan, answer „Dodać do planu?”; yes raises the Current Month Plan of the Category (the Approved Month Plan stays); when that purchase is later moved or deleted, Agenda asks „Zdjąć z planu?”. Not asked for an Irregular Category (FR-005). Priority: must-have
   > Socrates: Counter-argument considered: „after adding 600 to the plan and deleting or moving the purchase, the plan stays 600 higher.” Resolution: Agenda asks „Zdjąć z planu?”.
-- [new] FR-007: User can see the month's purchases on its „to pay” list next to the Fixed Charges, with two totals: „rachunki czekają X · zakupy ok. Y”. Priority: must-have
+- [new] FR-007: User can see the month's purchases on its „to pay” list next to the Fixed Charges, with two totals: „rachunki do zapłaty X · zakupy ok. Y”. Priority: must-have
   > Socrates: Counter-argument considered: „one total mixing exact bills and approximate purchases fakes precision.” Resolution: two totals, on Agenda and on the tile.
 - [new] FR-008: User can mark a purchase „Kupione”, optionally linking one operation of that Category and month, chosen from a list that suggests close amounts; if the operation is later deleted the purchase stays bought and only loses the link, and a Category change keeps the link. Priority: must-have
   > Socrates: Counter-argument considered: „the linked operation is later deleted or recategorised after Import.” Resolution: the purchase stays bought; the link drops only on deletion.
@@ -150,7 +150,7 @@ Restated from GitHub issues on 2026-11-30: their source, the UX review of 2026-1
   > Socrates: Counter-argument considered: „these are fixes, not features; by the versioning rules they can ship now as a patch.” Resolution: patch 1.6.1, still part of this milestone.
 - [modified] FR-015: User with reduced motion set sees dialogs close without animation, and the browser tests no longer wait extra for animations (#277). Shipped as patch 1.6.1. Priority: must-have
   > Socrates: Counter-argument considered: as FR-014. Resolution: patch 1.6.1.
-- [modified] FR-016: User sees the month first on the Dashboard with full notice labels and one month tile: „Do wydania X” (to the Month Plan) and „Czeka: rachunki Y, zakupy ok. Z” (to Agenda), replacing the FR-002 tile (S-53, release 1.8.0). Priority: must-have
+- [modified] FR-016: User sees the month first on the Dashboard with full notice labels and one month tile: „Do wydania X” (to the Month Plan) and „Rachunki do zapłaty Y, zakupy ok. Z” (to Agenda), replacing the FR-002 tile (S-53, release 1.8.0). Priority: must-have
   > Socrates: Counter-argument considered: „Agenda's »waiting« tile and S-53's To Spend tile are two tiles about the same month.” Resolution: one month tile.
 - [modified] FR-017: User reads a Month Plan row with „Zostało”, without extra columns, with section totals and the To Spend formula (F-10, S-49, release 1.9.0); in 1.8.0 the Month Plan shows purchases only as an ⓘ at the Category amount, without changing the row layout. Priority: must-have
   > Socrates: Counter-argument considered: „from January the row also shows purchases, so rebuilding it in February is double work.” Resolution: January shows purchases minimally (ⓘ); February rebuilds the row once, purchases included.
@@ -168,7 +168,7 @@ Left out of this milestone, for later: S-52 #313 (explanations by one rule on Bu
 
 ## Constraints & Compatibility
 
-- **Glossary first.** ADR-0104 removed Agenda, Cash Expectation and Settlement candidate; „Forecast”, „Schedule”, „due date” and „a Category with a due month” are _Avoid_. Step 1 starts with a new glossary entry (Agenda, paid / waiting) and a new ADR; step 2 with an entry for the planned purchase and an ADR for its effect on the Proposal and on Irregular Categories. The old ADRs 0017–0022 stay superseded.
+- **Glossary first.** ADR-0104 removed Agenda, Cash Expectation and Settlement candidate; „Forecast”, „Schedule”, „due date” and „a Category with a due month” are _Avoid_. Step 1 starts with a new glossary entry (Agenda, To Pay) and a new ADR; step 2 with an entry for the planned purchase and an ADR for its effect on the Proposal and on Irregular Categories. The old ADRs 0017–0022 stay superseded.
 - **Data.** Existing data does not change; purchases are new records. Rolling back release 1.8.0 refuses while any purchase exists (FR-010).
 - **Snapshots.** `user:backup` gets a new snapshot version carrying purchases, restored with their Category and optional operation; older versions restore with no purchases; a newer snapshot is refused by older code with a clear message.
 - **MCP connector.** Same tools, fields and amounts; Agenda in MCP is not part of this change.
@@ -180,18 +180,18 @@ Left out of this milestone, for later: S-52 #313 (explanations by one rule on Bu
 
 ### Non-functional requirements
 
-- The „waiting” totals on Agenda and on the Dashboard tile are equal to the grosz to the sum of the waiting amounts by the rule above, in every place they appear.
+- The To Pay totals on Agenda and on the Dashboard tile are equal to the grosz to the sum of the To Pay amounts by the rule above, in every place they appear.
 - With no planned purchase, every amount the app shows today (To Spend, balances, Execution, year plan, Month report, MCP answers) is unchanged to the grosz.
 - Adding, editing and moving a purchase and „Kupione” can be done by keyboard alone with a visible focus; with „reduce motion” set, nothing animates on closing.
 - Agenda meets the app's existing speed and phone thresholds; no new targets.
 
 ## Business Logic Changes
 
-A Fixed Charge waits while the operations of the month have paid less than its plan by more than 10% of the plan; a planned purchase waits in its month, and the Month Plan Proposal adds it to its Category, except on an Irregular Category, where it becomes an expected bill against Collected.
+A Fixed Charge is „do zapłaty” while the operations of the month have paid less than its plan by more than 10% of the plan; a planned purchase waits in its month, and the Month Plan Proposal adds it to its Category, except on an Irregular Category, where it becomes an expected bill against Collected.
 
-- **Paid / waiting (new rule).** Inputs the user sees: the Fixed Charge's plan for the month (Current Month Plan, or the Proposal before approval) and the operations of that Category dated in the month. Output: paid, or „zapłacone X · czeka Y” where Y = plan − paid when the shortfall is more than 10% of the plan; a smaller shortfall counts as paid. It is a reading on Agenda and its tile; To Spend keeps its own rule (a Fixed Charge counts the actual amount after the first positive operation), so the two readings differ on purpose for a partly paid charge.
+- **Paid / To Pay (new rule).** Inputs the user sees: the Fixed Charge's plan for the month (Current Month Plan, or the Proposal before approval) and the operations of that Category dated in the month. Output: paid, or „zapłacone X · do zapłaty Y” where Y = plan − paid when the shortfall is more than 10% of the plan; a smaller shortfall counts as paid (formula and edge cases: ADR-0114). It is a reading on Agenda and its tile, and the Month Plan badge of a Fixed Charge follows the same reading (ADR-0114); To Spend is unchanged and keeps its own rule (a Fixed Charge counts the actual amount after the first positive operation), so the two readings differ on purpose for a partly paid charge.
 - **Purchase in the Proposal (modified rule).** Current rule: the Month Plan Proposal is written per Category from its Rhythm. Change: the amounts of the month's planned purchases are added to their Fixed Charge, Running or Even Annual Category in that Proposal. On an Irregular Category the Proposal stays the Irregular Rate and the purchase is shown as an expected bill: Collected, the purchase amount and the surplus over Collected; To Spend feels the surplus only when the bill is paid, as today. In a month whose plan is approved nothing changes without the user's „Dodać do planu?”; moving or deleting such a purchase asks „Zdjąć z planu?”.
-- **Totals.** The „to pay” list shows two totals: waiting bills (exact) and the month's purchases not yet bought („ok.” when any is approximate).
+- **Totals.** The „to pay” list shows two totals: To Pay of the bills (exact) and the month's purchases not yet bought („ok.” when any is approximate).
 - **Overdue.** A purchase not marked bought after its month ends is overdue until moved, bought or deleted; the next month's Proposal ignores it until it is moved.
 
 ## Access Control Changes
@@ -202,7 +202,7 @@ No access control changes — current model preserved. Accounts are created by t
 
 - **No receivables or expected income.** Agenda holds spending only: no „someone will pay me back”, no expected inflows (issue #343 stays separate).
 - **No recurring purchases.** A planned purchase is one-off; anything that returns every month or year is a Category's Rhythm.
-- **No change to Fixed Charges.** Agenda adds no field to a Category (payment day, Account) and does not change the To Spend rule for a Fixed Charge; paid / waiting is a reading of existing data.
+- **No change to Fixed Charges.** Agenda adds no field to a Category (payment day, Account) and does not change the To Spend rule for a Fixed Charge; To Pay is a reading of existing data.
 - **No Irregular Categories on Agenda without a purchase** (FR-011 removed in the Socratic round).
 - **No Agenda in the MCP connector** in this change; the connector keeps its tools and fields (FR-018).
 - **No change to Import** for purchases: Import does not settle or mention them (FR-019).
@@ -216,4 +216,4 @@ Not ticked by the user as non-goals, though outside the FRs: dates and a balance
 2. **F-10: the new Polish name for Month Remaining, how an Even Annual month overrun shows, whether Year after the Month stays?** — Owner: user. By: release 1.9.0 (February 2027).
 3. **S-50: does Enter in a Proposal amount field approve the plan today?** — Owner: plan (reproduce with a test first). By: release 1.7.0.
 4. **Even Annual purchase: the Proposal adds the purchase to the month; should the year signal („W roku … z …”) also expect it?** — Owner: plan of release 1.8.0.
-5. **The glossary name of a planned purchase (Polish UI „zakup”, „planowany zakup”) and of paid / waiting, under the _Avoid_ list („due date”, „Schedule”)?** — Owner: user, in the ADRs of steps 1 and 2.
+5. **The glossary name of a planned purchase (Polish UI „zakup”, „planowany zakup”), under the _Avoid_ list („due date”, „Schedule”)?** — Owner: user, in the ADR of step 2. Resolved for bills on 2026-11-30: To Pay, „do zapłaty” (ADR-0114); the purchase name stays open for F-13.

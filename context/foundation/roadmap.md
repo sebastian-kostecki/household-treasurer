@@ -31,11 +31,11 @@ milestone_status: open
 
 ## Vision recap
 
-The user cannot see in one place what is still to pay this month, and has no place for purchases planned for a later month with an approximate amount. The Month Plan already carries most bills, so Agenda adds what it lacks: which Fixed Charges are paid or still waiting (a reading of existing data, no new entry), and planned purchases that the Proposal of their month adds to their Category, or, on an Irregular Category, shows as an expected bill against Collected. The UX fixes make the Month Plan row, the Dashboard and the Polish names read without explanation.
+The user cannot see in one place what is still to pay this month, and has no place for purchases planned for a later month with an approximate amount. The Month Plan already carries most bills, so Agenda adds what it lacks: which Fixed Charges are paid or still to pay (a reading of existing data, no new entry), and planned purchases that the Proposal of their month adds to their Category, or, on an Irregular Category, shows as an expected bill against Collected. The UX fixes make the Month Plan row, the Dashboard and the Polish names read without explanation.
 
 ## North star
 
-**S-61: user opens „Agenda” and sees which Fixed Charges of the month are paid and which are waiting, with the „waiting” total, also on a Dashboard tile** — the first step of the PRD's Primary criterion and the user's first pain („nie widzę co mam jeszcze do zapłacenia w jednym miejscu”), needs no new data and must be on production before the year turn.
+**S-61: user opens „Agenda” and sees which Fixed Charges of the month are paid and which are „do zapłaty”, with the To Pay total, also on a Dashboard tile** — the first step of the PRD's Primary criterion and the user's first pain („nie widzę co mam jeszcze do zapłacenia w jednym miejscu”), needs no new data and must be on production before the year turn.
 
 > The north star is the smallest end-to-end slice whose delivery proves the milestone works; it stands as early as its prerequisites allow, because the rest only matters if it does.
 
@@ -44,10 +44,10 @@ The user cannot see in one place what is still to pay this month, and has no pla
 | ID   | Change ID                       | Outcome (user can …)                                                                                                   | Prerequisites          | PRD refs                                | Status   |
 | ---- | ------------------------------- | ---------------------------------------------------------------------------------------------------------------------- | ---------------------- | --------------------------------------- | -------- |
 | F-11 | one-ui-name-per-concept         | (foundation) the glossary records one Polish UI name per concept (F-11, #309)                                          | —                      | FR-012                                  | ready    |
-| F-12 | agenda-to-pay-decision          | (foundation) a glossary entry and a new ADR define Agenda and the paid / waiting reading of a Fixed Charge (10% rule)   | —                      | FR-001, Business Logic Changes          | ready    |
+| F-12 | agenda-to-pay-decision          | (foundation) a glossary entry and a new ADR define Agenda and the To Pay reading of a Fixed Charge (10% rule)         | —                      | FR-001, Business Logic Changes          | in-progress |
 | F-13 | planned-purchase-decision       | (foundation) a glossary entry and a new ADR define the planned purchase and its effect on the Proposal and on Irregular | F-12                   | FR-005, FR-006, Business Logic Changes  | proposed |
 | F-10 | month-plan-row-decision         | (foundation) a new ADR changing ADR-0060 decides what a Month Plan row shows, purchases included (F-10, #308)          | F-13                   | FR-017                                  | proposed |
-| S-61 | agenda-to-pay                   | see in „Agenda” and on a Dashboard tile which Fixed Charges are paid and which wait, with the „waiting” total          | F-12                   | US-01, FR-001, FR-002, FR-018           | proposed |
+| S-61 | agenda-to-pay                   | see in „Agenda” and on a Dashboard tile which Fixed Charges are paid and which are „do zapłaty”, with the total        | F-12                   | US-01, FR-001, FR-002, FR-018           | proposed |
 | S-59 | security-and-phone-copy-fixes   | read Polish security sections, a phone menu without key hints, readable Budget headers and a clear „Usuń konto”        | —                      | FR-014                                  | ready    |
 | S-60 | reduced-motion-dialogs          | close dialogs without animation when reduced motion is set; browser tests stop waiting for animations (#277)           | —                      | FR-015                                  | ready    |
 | S-50 | month-plan-proposal-entry       | fill a Proposal with Enter between fields, see where amounts come from, approve only in a sticky bar with To Spend     | —                      | FR-013                                  | ready    |
@@ -55,7 +55,7 @@ The user cannot see in one place what is still to pay this month, and has no pla
 | S-63 | purchase-in-month-plan-proposal | see a month's purchases in its Proposal on their Category, or against Collected on an Irregular Category               | S-62                   | US-02, FR-005, FR-013, FR-017, FR-018   | proposed |
 | S-64 | purchase-in-approved-plan       | answer „Dodać do planu?” / „Zdjąć z planu?” for a purchase in a month whose plan is approved                            | S-63                   | FR-006, FR-018                          | proposed |
 | S-65 | purchase-bought-and-overdue     | mark a purchase „Kupione” with an optional operation, and handle purchases left overdue                                | S-62                   | US-02, FR-008, FR-009, FR-019           | proposed |
-| S-53 | dashboard-month-first           | see the month first on the Dashboard with full notice labels and one month tile for To Spend and „waiting”             | S-61, S-62             | FR-016                                  | proposed |
+| S-53 | dashboard-month-first           | see the month first on the Dashboard with full notice labels and one month tile for To Spend and To Pay                | S-61, S-62             | FR-016                                  | proposed |
 | S-49 | month-plan-row-at-a-glance      | read a Month Plan row with „Zostało”, fewer columns, section totals and the To Spend formula (S-49, #310)               | F-10, S-63             | FR-017                                  | proposed |
 | S-51 | one-name-everywhere             | meet one Polish name per concept in every view and message, Agenda and the Import preview included (S-51, #312)        | F-11, S-49, S-53, S-65 | FR-012                                  | proposed |
 
@@ -99,9 +99,9 @@ Foundations below assume these are present and do NOT re-scaffold them.
 - **Risk:** Documents only; it ships in 1.7.0 but changes no view, because Agenda is built on today's names and S-51 renames everything at once (FR-012).
 - **Status:** ready
 
-### F-12: Agenda and paid / waiting
+### F-12: Agenda and To Pay
 
-- **Outcome:** (foundation) a new glossary entry and a new ADR define Agenda and the paid / waiting reading of a Fixed Charge: waiting while the operations of the month have paid less than its plan by more than 10% of the plan, as a reading separate from the To Spend rule; ADR 0017–0022 stay superseded.
+- **Outcome:** (foundation) a new glossary entry and a new ADR define Agenda and the To Pay reading of a Fixed Charge (ADR-0114): „do zapłaty” while the operations of the month have paid less than its plan by more than 10% of the plan, as a reading separate from the To Spend rule, which the Month Plan badge of a Fixed Charge follows too; ADR 0017–0022 stay superseded.
 - **Change ID:** agenda-to-pay-decision
 - **PRD refs:** FR-001, Business Logic Changes
 - **Unlocks:** S-61; F-13 (the Agenda term it extends).
@@ -109,9 +109,9 @@ Foundations below assume these are present and do NOT re-scaffold them.
 - **Parallel with:** F-11, S-59, S-60, S-50
 - **Blockers:** —
 - **Unknowns:**
-  - The glossary name of paid / waiting under the _Avoid_ list („due date”, „Schedule”) (PRD Open Question 5). — Owner: user. Block: no (this is the content of the decision).
+  - Resolved 2026-11-30: the glossary name is To Pay, „do zapłaty” (ADR-0114; PRD Open Question 5).
 - **Risk:** AGENTS.md requires the glossary entry and ADR before code because ADR-0104 removed Agenda; a rule written straight into code would also let the two readings of a partly paid Fixed Charge (Agenda vs To Spend) drift apart unnoticed.
-- **Status:** ready
+- **Status:** in-progress
 
 ### F-13: Planned purchase
 
@@ -146,14 +146,14 @@ Foundations below assume these are present and do NOT re-scaffold them.
 
 ### S-61: To pay this month
 
-- **Outcome:** user opens „Agenda” from the menu and the ⌘K palette and sees for the current month which Fixed Charges are paid and which are waiting („zapłacone X · czeka Y” for a shortfall over 10%), with the „waiting” total, and the same total on a simple Dashboard tile that leads to Agenda; every other amount and the MCP connector stay as today
+- **Outcome:** user opens „Agenda” from the menu and the ⌘K palette and sees for the current month which Fixed Charges are paid and which are „do zapłaty” („zapłacone X · do zapłaty Y” for a shortfall over 10%), with the To Pay total, and the same total on a simple Dashboard tile that leads to Agenda; the Month Plan badge of a Fixed Charge follows To Pay (ADR-0114), with To Spend unchanged; every other amount and the MCP connector stay as today
 - **Change ID:** agenda-to-pay
 - **PRD refs:** US-01, FR-001, FR-002, FR-018
 - **Prerequisites:** F-12
 - **Parallel with:** F-11, F-13, F-10, S-59, S-60, S-50
 - **Blockers:** —
 - **Unknowns:** —
-- **Risk:** The north star and the hard date of 1.7.0 (2026-12-31); the tile is minimal on purpose because S-53 replaces it in 1.8.0, and the „waiting” total must equal the sum of waiting amounts to the grosz on both surfaces (NFR).
+- **Risk:** The north star and the hard date of 1.7.0 (2026-12-31); the tile is minimal on purpose because S-53 replaces it in 1.8.0, and the To Pay total must equal the sum of To Pay amounts to the grosz on both surfaces (NFR).
 - **Status:** proposed
 
 ### S-59: Security sections, phone menu, Budget headers, „Usuń konto”
@@ -195,7 +195,7 @@ Foundations below assume these are present and do NOT re-scaffold them.
 
 ### S-62: Planned purchase list
 
-- **Outcome:** user adds, edits and deletes a planned purchase (month, description, expense Category, amount exact or „ok.”), sees on Agenda the list for later months with no horizon limit („brak budżetu RRRR” in a year without a Budget), and sees a month's purchases on its „to pay” list with two totals („rachunki czekają X · zakupy ok. Y”); backups carry purchases, older snapshots still restore, and rolling back the release refuses while any purchase exists
+- **Outcome:** user adds, edits and deletes a planned purchase (month, description, expense Category, amount exact or „ok.”), sees on Agenda the list for later months with no horizon limit („brak budżetu RRRR” in a year without a Budget), and sees a month's purchases on its „to pay” list with two totals („rachunki do zapłaty X · zakupy ok. Y”); backups carry purchases, older snapshots still restore, and rolling back the release refuses while any purchase exists
 - **Change ID:** planned-purchase-list
 - **PRD refs:** US-02, FR-003, FR-004, FR-007, FR-010, FR-020
 - **Prerequisites:** F-13, S-61
@@ -244,14 +244,14 @@ Foundations below assume these are present and do NOT re-scaffold them.
 
 ### S-53: Dashboard with the month first
 
-- **Outcome:** user sees the month first on the Dashboard: planned income / expenses / balance as one line, Accounts and Term Deposits above the budget block on a phone, notice cards with full labels, „as of” stated once, and one month tile with „Do wydania X” (to the Month Plan) and „Czeka: rachunki Y, zakupy ok. Z” (to Agenda) replacing the S-61 tile; every notice keeps its link to its filtered place (ADR-0050)
+- **Outcome:** user sees the month first on the Dashboard: planned income / expenses / balance as one line, Accounts and Term Deposits above the budget block on a phone, notice cards with full labels, „as of” stated once, and one month tile with „Do wydania X” (to the Month Plan) and „Rachunki do zapłaty Y, zakupy ok. Z” (to Agenda) replacing the S-61 tile; every notice keeps its link to its filtered place (ADR-0050)
 - **Change ID:** dashboard-month-first
 - **PRD refs:** FR-016
 - **Prerequisites:** S-61, S-62
 - **Parallel with:** F-11, F-10, S-63, S-64, S-65, S-49, S-59, S-60, S-50
 - **Blockers:** —
 - **Unknowns:** —
-- **Risk:** Rebuilds the most-visited view; the tile's „waiting” total must stay equal to Agenda's, and a notice that loses its link breaks ADR-0050.
+- **Risk:** Rebuilds the most-visited view; the tile's To Pay total must stay equal to Agenda's, and a notice that loses its link breaks ADR-0050.
 - **Status:** proposed
 
 ### S-49: A Month Plan row that reads at a glance
@@ -283,10 +283,10 @@ Foundations below assume these are present and do NOT re-scaffold them.
 | Roadmap ID | Change ID                       | Suggested issue title                                                    | Ready for `/10x-plan` | Notes                                              |
 | ---------- | ------------------------------- | ------------------------------------------------------------------------ | --------------------- | -------------------------------------------------- |
 | F-11       | one-ui-name-per-concept         | Glossary: one Polish name per concept                                    | yes                   | Issue #309; the names are the user's decision      |
-| F-12       | agenda-to-pay-decision          | Glossary + ADR: Agenda and paid / waiting of a Fixed Charge              | yes                   | Run `/10x-plan agenda-to-pay-decision`             |
+| F-12       | agenda-to-pay-decision          | Glossary + ADR: Agenda and To Pay of a Fixed Charge                      | yes                   | Run `/10x-plan agenda-to-pay-decision`             |
 | F-13       | planned-purchase-decision       | Glossary + ADR: planned purchase and its effect on the Proposal          | no                    | After F-12; issue #347                             |
 | F-10       | month-plan-row-decision         | Glossary + ADR: what a Month Plan row shows                              | no                    | After F-13; issue #308                             |
-| S-61       | agenda-to-pay                   | Agenda: Fixed Charges paid and waiting, with a Dashboard tile            | no                    | After F-12; closes issue #299                      |
+| S-61       | agenda-to-pay                   | Agenda: Fixed Charges paid and to pay, with a Dashboard tile             | no                    | After F-12; closes issue #299                      |
 | S-59       | security-and-phone-copy-fixes   | Polish security sections, phone menu, Budget headers, „Usuń konto”       | yes                   | Issue #320; patch 1.6.1                            |
 | S-60       | reduced-motion-dialogs          | Dialogs respect reduced motion; E2E drops the animation wait             | yes                   | Issue #277; patch 1.6.1                            |
 | S-50       | month-plan-proposal-entry       | Month Plan proposal: Enter between fields, sticky approval bar           | yes                   | Issue #311; release 1.7.0                          |
@@ -306,7 +306,7 @@ This table is the clean handoff to Jira/Linear or any MCP-backed backlog. Includ
 2. **F-10: the new Polish name for Month Remaining, how an Even Annual month overrun shows, whether Year after the Month stays?** — Owner: user. Block: F-10, then S-49 (PRD Open Question 2).
 3. **S-50: does Enter in a Proposal amount field approve the plan today?** — Owner: plan (reproduce with a test first). Block: no; S-50 (PRD Open Question 3).
 4. **Even Annual purchase: the Proposal adds the purchase to the month; should the year signal („W roku … z …”) also expect it?** — Owner: plan of release 1.8.0. Block: no; F-13, S-63 (PRD Open Question 4).
-5. **The glossary name of a planned purchase („zakup”, „planowany zakup”) and of paid / waiting, under the _Avoid_ list („due date”, „Schedule”)?** — Owner: user, in the ADRs of steps 1 and 2. Block: F-12, F-13 (PRD Open Question 5).
+5. **The glossary name of a planned purchase („zakup”, „planowany zakup”), under the _Avoid_ list („due date”, „Schedule”)?** — Owner: user, in the ADR of step 2. Block: F-13 (PRD Open Question 5). Resolved for bills on 2026-11-30: To Pay, „do zapłaty” (ADR-0114).
 6. ~~**The GitHub milestone „M-6: Views read at a glance”.**~~ Resolved 2026-11-30: renamed to „M-6: Agenda and views read at a glance” with #277, #299 and #347 added; S-52 and S-54…S-58 (#313, #315–#319) moved to the new GitHub milestone „Views read at a glance (later)”.
 7. **Last deploy before the year turn.** Release 1.7.0 has the hard date 2026-12-31; up to which day to deploy so that production stands on a checked version on 31 December? — Owner: user. Block: no; F-12, S-61, S-50, F-11.
 8. **Deploy snapshots without retention** (carried from M-5). `scripts/deploy.sh` writes a `user:backup` of every user before each deploy and nothing deletes them; S-62 makes each snapshot carry purchases too. How many to keep, and prune them in `deploy.sh`? — Owner: user. Block: no; no slice.
@@ -315,7 +315,7 @@ This table is the clean handoff to Jira/Linear or any MCP-backed backlog. Includ
 
 - **Receivables and expected income** — Why parked: PRD v4 §Non-Goals; Agenda holds spending only (issue #343 stays separate).
 - **Recurring purchases** — Why parked: PRD v4 §Non-Goals; anything that returns every month or year is a Category's Rhythm.
-- **New Fixed Charge fields (payment day, Account) or a new To Spend rule for a Fixed Charge** — Why parked: PRD v4 §Non-Goals; paid / waiting is a reading of existing data.
+- **New Fixed Charge fields (payment day, Account) or a new To Spend rule for a Fixed Charge** — Why parked: PRD v4 §Non-Goals; To Pay is a reading of existing data.
 - **Irregular Categories on Agenda without a purchase** — Why parked: PRD v4 §Non-Goals (FR-011 removed; a purchase in the Irregular Category does the same).
 - **Agenda in the MCP connector** — Why parked: PRD v4 §Non-Goals; the connector keeps its tools and fields (FR-018).
 - **Purchases in Import** (settling or mentioning them) — Why parked: PRD v4 §Non-Goals (FR-019).
