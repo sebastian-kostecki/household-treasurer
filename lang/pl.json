@@ -121,5 +121,15 @@
     "This row must pair with the existing own transfer.": "Ten wiersz musi utworzyć parę z istniejącym przelewem własnym.",
     "This term deposit cannot be deleted because it has capital movements.": "Tej lokaty nie można usunąć, bo ma ruchy kapitałowe.",
     "Two selected rows cannot pair with the same first leg.": "Dwa wybrane wiersze nie mogą tworzyć pary z tą samą pierwszą nogą.",
-    "XLSX files can contain at most :max rows.": "Plik XLSX może mieć najwyżej :max wierszy."
+    "XLSX files can contain at most :max rows.": "Plik XLSX może mieć najwyżej :max wierszy.",
+    "The provided two factor authentication code was invalid.": "Podany kod uwierzytelniania dwuskładnikowego jest nieprawidłowy.",
+    "The provided two factor recovery code was invalid.": "Podany kod odzyskiwania jest nieprawidłowy.",
+    "Invalid credential format.": "Nieprawidłowy format klucza dostępu.",
+    "Passkey registration session expired. Please try again.": "Czas na dodanie klucza dostępu minął. Spróbuj ponownie.",
+    "Passkey verification session expired. Please try again.": "Czas na weryfikację klucza dostępu minął. Spróbuj ponownie.",
+    "Unable to register passkey. Please try again.": "Nie udało się dodać klucza dostępu. Spróbuj ponownie.",
+    "Unable to register this passkey.": "Nie można dodać tego klucza dostępu.",
+    "Unable to verify passkey. Please try again.": "Nie udało się zweryfikować klucza dostępu. Spróbuj ponownie.",
+    "Passkey not recognized. It may have been removed from your account.": "Nie rozpoznano klucza dostępu. Mógł zostać usunięty.",
+    "Unable to sign in with this account.": "Nie można zalogować się na to konto."
 }

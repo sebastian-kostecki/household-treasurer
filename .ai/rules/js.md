@@ -41,7 +41,7 @@ The Dashboard (ADR-0043, ADR-0045) follows the same rule: the block "Budżet <ye
 
 ## Settings pages follow ADR-0049
 
-A settings section is `SettingsPanel` with its fields in `FormField`; the `Form` wraps the whole panel and the action sits in the panel footer. The danger zone is `<Alert variant="danger">` plus a `Button` `outline-destructive` that opens a `ConfirmActionDialog`. Texts come from `t.settings.*` (`lang/pl/ui.php`), no English literals. `Heading` stays only in the two-factor and passkeys sections until their own change. The theme choice is `SegmentedControl` with `tone="neutral"`. The settings layout owns the visible `h1` (`page-title`); settings pages have none.
+A settings section is `SettingsPanel` with its fields in `FormField`; the `Form` wraps the whole panel and the action sits in the panel footer. The danger zone is `<Alert variant="danger">` plus a `Button` `outline-destructive` that opens a `ConfirmActionDialog`. Texts come from `t.settings.*` (`lang/pl/ui.php`), no English literals. The theme choice is `SegmentedControl` with `tone="neutral"`. The settings layout owns the visible `h1` (`page-title`); settings pages have none.
 
 ## Tokens and shared components come first; the UI literal check guards cleaned views
 

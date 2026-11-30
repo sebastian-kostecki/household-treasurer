@@ -9,6 +9,7 @@ import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { Spinner } from '@/components/ui/spinner';
 import { useTranslations } from '@/composables/useTranslations';
+import { useTwoFactorAuth } from '@/composables/useTwoFactorAuth';
 import SettingsLayout from '@/layouts/settings/Layout.vue';
 
 const Profile = defineAsyncComponent(
@@ -28,6 +29,32 @@ const MonthPlanSettings = defineAsyncComponent(
 const t = useTranslations();
 
 const passwordRules = 'minlength: 8;';
+
+// With an empty list the recovery codes are fetched from a password.confirm
+// route, which this page does not confirm.
+useTwoFactorAuth().recoveryCodesList.value = [
+    'przyklad01-kodzik0001',
+    'przyklad02-kodzik0002',
+    'przyklad03-kodzik0003',
+    'przyklad04-kodzik0004',
+];
+
+const samplePasskeys = [
+    {
+        id: 1,
+        name: 'MacBook Pro',
+        authenticator: 'iCloud Keychain',
+        created_at_diff: '2 miesiące temu',
+        last_used_at_diff: '3 dni temu',
+    },
+    {
+        id: 2,
+        name: 'iPhone',
+        authenticator: null,
+        created_at_diff: '5 dni temu',
+        last_used_at_diff: null,
+    },
+];
 
 const dialogStates = ['delete-account-saving', 'delete-account-error'] as const;
 type DialogState = (typeof dialogStates)[number];
@@ -58,7 +85,7 @@ function setOpen(state: DialogState, value: boolean): void {
 const stateMatrix = [
     {
         state: 'default',
-        where: 'Sekcje poniżej: Profil, Bezpieczeństwo (bez panelu 2FA i kluczy dostępu, potem z nimi), Wygląd i Plan miesiąca (pusty i 10 %), osadzone w układzie ustawień.',
+        where: 'Sekcje poniżej: Profil, Bezpieczeństwo (bez panelu 2FA i kluczy dostępu, z nimi, z włączonym 2FA i z listą kluczy), Wygląd i Plan miesiąca (pusty i 10 %), osadzone w układzie ustawień.',
     },
     {
         state: 'hover',
@@ -167,6 +194,36 @@ const stateMatrix = [
                     :two-factor-enabled="false"
                     :can-manage-passkeys="true"
                     :passkeys="[]"
+                />
+            </section>
+
+            <section class="space-y-3" data-section="security-two-factor-on">
+                <h2
+                    class="text-muted-foreground border-b pb-1 font-mono text-sm font-semibold"
+                >
+                    default: Bezpieczeństwo z włączonym 2FA i kodami
+                    odzyskiwania
+                </h2>
+                <Security
+                    :password-rules="passwordRules"
+                    :can-manage-two-factor="true"
+                    :requires-confirmation="true"
+                    :two-factor-enabled="true"
+                    :can-manage-passkeys="false"
+                />
+            </section>
+
+            <section class="space-y-3" data-section="security-passkeys">
+                <h2
+                    class="text-muted-foreground border-b pb-1 font-mono text-sm font-semibold"
+                >
+                    default: Bezpieczeństwo z listą kluczy dostępu
+                </h2>
+                <Security
+                    :password-rules="passwordRules"
+                    :can-manage-two-factor="false"
+                    :can-manage-passkeys="true"
+                    :passkeys="samplePasskeys"
                 />
             </section>
 

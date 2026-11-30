@@ -20,6 +20,7 @@ import {
 } from '@/components/ui/input-otp';
 import { Spinner } from '@/components/ui/spinner';
 import { useAppearance } from '@/composables/useAppearance';
+import { useTranslations } from '@/composables/useTranslations';
 import { useTwoFactorAuth } from '@/composables/useTwoFactorAuth';
 import { confirm } from '@/routes/two-factor';
 import type { TwoFactorConfigContent } from '@/types';
@@ -32,6 +33,7 @@ type Props = {
 const { resolvedAppearance } = useAppearance();
 
 const props = defineProps<Props>();
+const t = useTranslations();
 const isOpen = defineModel<boolean>('isOpen');
 
 const { copy, copied } = useClipboard();
@@ -46,26 +48,24 @@ const pinInputContainerRef = useTemplateRef('pinInputContainerRef');
 const modalConfig = computed<TwoFactorConfigContent>(() => {
     if (props.twoFactorEnabled) {
         return {
-            title: 'Two-factor authentication enabled',
-            description:
-                'Two-factor authentication is now enabled. Scan the QR code or enter the setup key in your authenticator app.',
-            buttonText: 'Close',
+            title: t.settings.two_factor_enabled_title,
+            description: t.settings.two_factor_enabled_description,
+            buttonText: t.settings.two_factor_close,
         };
     }
 
     if (showVerificationStep.value) {
         return {
-            title: 'Verify authentication code',
-            description: 'Enter the 6-digit code from your authenticator app',
-            buttonText: 'Continue',
+            title: t.settings.two_factor_verify_title,
+            description: t.settings.two_factor_verify_description,
+            buttonText: t.settings.two_factor_next,
         };
     }
 
     return {
-        title: 'Enable two-factor authentication',
-        description:
-            'To finish enabling two-factor authentication, scan the QR code or enter the setup key in your authenticator app',
-        buttonText: 'Continue',
+        title: t.settings.two_factor_setup_title,
+        description: t.settings.two_factor_setup_description,
+        buttonText: t.settings.two_factor_next,
     };
 });
 
@@ -119,22 +119,18 @@ watch(
                     <div
                         class="border-border bg-muted relative overflow-hidden rounded-full border p-2.5"
                     >
-                        <div
-                            class="absolute inset-0 grid grid-cols-5 opacity-50"
-                        >
+                        <div class="absolute inset-0 grid grid-cols-5">
                             <div
                                 v-for="i in 5"
                                 :key="`col-${i}`"
-                                class="border-border border-r last:border-r-0"
+                                class="border-border-soft border-r last:border-r-0"
                             />
                         </div>
-                        <div
-                            class="absolute inset-0 grid grid-rows-5 opacity-50"
-                        >
+                        <div class="absolute inset-0 grid grid-rows-5">
                             <div
                                 v-for="i in 5"
                                 :key="`row-${i}`"
-                                class="border-border border-b last:border-b-0"
+                                class="border-border-soft border-b last:border-b-0"
                             />
                         </div>
                         <ScanLine
@@ -152,7 +148,11 @@ watch(
                 class="relative flex w-auto flex-col items-center justify-center space-y-5"
             >
                 <template v-if="!showVerificationStep">
-                    <AlertError v-if="errors?.length" :errors="errors" />
+                    <AlertError
+                        v-if="errors?.length"
+                        :errors="errors"
+                        :title="t.settings.two_factor_error_title"
+                    />
                     <template v-else>
                         <div
                             class="relative mx-auto flex max-w-md items-center overflow-hidden"
@@ -196,16 +196,16 @@ watch(
                             <div
                                 class="bg-border absolute inset-0 top-1/2 h-px w-full"
                             />
-                            <span class="bg-card relative px-2 py-1"
-                                >or, enter the code manually</span
-                            >
+                            <span class="bg-card relative px-2 py-1">{{
+                                t.settings.two_factor_manual_entry
+                            }}</span>
                         </div>
 
                         <div
                             class="flex w-full items-center justify-center space-x-2"
                         >
                             <div
-                                class="border-border flex w-full items-stretch overflow-hidden rounded-xl border"
+                                class="border-border flex w-full items-stretch overflow-hidden rounded-lg border"
                             >
                                 <div
                                     v-if="!manualSetupKey"
@@ -279,14 +279,14 @@ watch(
                                     @click="showVerificationStep = false"
                                     :disabled="processing"
                                 >
-                                    Back
+                                    {{ t.settings.two_factor_back }}
                                 </Button>
                                 <Button
                                     type="submit"
                                     class="w-auto flex-1"
                                     :disabled="processing || code.length < 6"
                                 >
-                                    Confirm
+                                    {{ t.settings.two_factor_confirm }}
                                 </Button>
                             </div>
                         </div>

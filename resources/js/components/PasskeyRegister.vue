@@ -1,10 +1,12 @@
 <script setup lang="ts">
 import { usePasskeyRegister } from '@laravel/passkeys/vue';
-import { ref } from 'vue';
+import { computed, onMounted, ref } from 'vue';
+import FormField from '@/components/FormField.vue';
 import InputError from '@/components/InputError.vue';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
-import { Label } from '@/components/ui/label';
+import { useTranslations } from '@/composables/useTranslations';
+import { passkeyErrorMessage } from '@/lib/auth-passkey-error';
 import { reportClientError } from '@/lib/error-tracking';
 
 const emit = defineEmits<{
@@ -30,13 +32,15 @@ const getDefaultPasskeyName = () => {
         { pattern: /Windows/, name: 'Windows' },
     ].find(({ pattern }) => pattern.test(ua))?.name;
 
-    return [browser, os].filter(Boolean).join(' on ') || '';
+    return [browser, os].filter(Boolean).join(' · ');
 };
 
 const name = ref(getDefaultPasskeyName());
 const showForm = ref(false);
 
-const { register, isLoading, error, isSupported } = usePasskeyRegister({
+const t = useTranslations();
+
+const { register, isLoading, errorInstance, isSupported } = usePasskeyRegister({
     onSuccess: () => {
         name.value = '';
         showForm.value = false;
@@ -44,6 +48,16 @@ const { register, isLoading, error, isSupported } = usePasskeyRegister({
     },
     // The component shows the message; the tracker gets the failure too.
     onError: reportClientError,
+});
+
+const errorMessage = computed(
+    () => passkeyErrorMessage(errorInstance.value, t.auth.passkey) ?? undefined,
+);
+
+// `isSupported` stays false until the composable's onMounted has run.
+const isMounted = ref(false);
+onMounted(() => {
+    isMounted.value = true;
 });
 
 const handleSubmit = async (event: Event) => {
@@ -63,43 +77,54 @@ const handleCancel = () => {
 </script>
 
 <template>
-    <div v-if="!isSupported" class="text-muted-foreground text-sm">
-        Passkeys are not supported in this browser.
-    </div>
-
-    <Button v-else-if="!showForm" variant="outline" @click="showForm = true">
-        Add passkey
+    <Button
+        v-if="isSupported && !showForm"
+        variant="outline"
+        class="self-start"
+        @click="showForm = true"
+    >
+        {{ t.settings.passkeys_add }}
     </Button>
 
     <form
-        v-else
+        v-else-if="isSupported"
         @submit="handleSubmit"
         class="border-border bg-muted/50 space-y-4 rounded-lg border p-4"
     >
-        <div class="grid gap-2">
-            <Label for="passkey-name">Passkey name</Label>
+        <FormField
+            id="passkey-name"
+            :label="t.settings.passkeys_name"
+            :hint="t.settings.passkeys_name_help"
+            v-slot="{ id, describedBy, controlClass }"
+        >
             <Input
-                id="passkey-name"
+                :id="id"
                 type="text"
                 v-model="name"
-                placeholder="e.g., MacBook Pro, iPhone"
-                class="border-foreground/20 mt-1 block w-full"
+                :class="controlClass"
+                :aria-describedby="describedBy"
+                :placeholder="t.settings.passkeys_name_placeholder"
                 autofocus
             />
-            <p class="text-muted-foreground text-xs">
-                A name helps you identify this passkey later.
-            </p>
-        </div>
+        </FormField>
 
-        <InputError v-if="error" :message="error" />
+        <InputError :message="errorMessage" />
 
         <div class="flex gap-2">
             <Button type="submit" :disabled="isLoading || !name.trim()">
-                {{ isLoading ? 'Registering...' : 'Register passkey' }}
+                {{
+                    isLoading
+                        ? t.settings.passkeys_registering
+                        : t.settings.passkeys_register
+                }}
             </Button>
             <Button type="button" variant="ghost" @click="handleCancel">
-                Cancel
+                {{ t.settings.cancel }}
             </Button>
         </div>
     </form>
+
+    <p v-else-if="isMounted" class="text-muted-foreground text-sm">
+        {{ t.auth.passkey.unsupported }}
+    </p>
 </template>

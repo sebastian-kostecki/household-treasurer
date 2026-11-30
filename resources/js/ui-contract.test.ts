@@ -51,11 +51,9 @@ const DEAD_CHECKBOX_BINDING_EXCEPTIONS: string[] = [];
 
 const DEAD_CHECKBOX_BINDING = /:checked=|@update:checked|v-model:checked/;
 
-// A Button that closes a dialog is ghost (ADR-0045). The list only shrinks:
-// PasskeyItem keeps its own variant (ADR-0049).
-const DIALOG_CANCEL_VARIANT_EXCEPTIONS: string[] = [
-    'components/PasskeyItem.vue',
-];
+// A Button that closes a dialog is ghost (ADR-0045). The list only shrinks
+// and must stay empty: fix the file instead of adding it here.
+const DIALOG_CANCEL_VARIANT_EXCEPTIONS: string[] = [];
 
 const DIALOG_CLOSE_BUTTON = /<DialogClose\b[^>]*>\s*<Button\b([^>]*)>/g;
 

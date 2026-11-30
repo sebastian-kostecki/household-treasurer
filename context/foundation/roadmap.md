@@ -48,7 +48,7 @@ The user cannot see in one place what is still to pay this month, and has no pla
 | F-13 | planned-purchase-decision       | (foundation) a glossary entry and a new ADR define the planned purchase and its effect on the Proposal and on Irregular | F-12                   | FR-005, FR-006, Business Logic Changes  | proposed |
 | F-10 | month-plan-row-decision         | (foundation) a new ADR changing ADR-0060 decides what a Month Plan row shows, purchases included (F-10, #308)          | F-13                   | FR-017                                  | proposed |
 | S-61 | agenda-to-pay                   | see in „Agenda” and on a Dashboard tile which Fixed Charges are paid and which are „do zapłaty”, with the total        | F-12                   | US-01, FR-001, FR-002, FR-018           | proposed |
-| S-59 | security-and-phone-copy-fixes   | read Polish security sections, a phone menu without key hints, readable Budget headers and a clear „Usuń konto”        | —                      | FR-014                                  | ready    |
+| S-59 | security-and-phone-copy-fixes   | read Polish security sections, a phone menu without key hints, readable Budget headers and a clear „Usuń konto”        | —                      | FR-014                                  | in-progress |
 | S-60 | reduced-motion-dialogs          | close dialogs without animation when reduced motion is set; browser tests stop waiting for animations (#277)           | —                      | FR-015                                  | ready    |
 | S-50 | month-plan-proposal-entry       | fill a Proposal with Enter between fields, see where amounts come from, approve only in a sticky bar with To Spend     | —                      | FR-013                                  | ready    |
 | S-62 | planned-purchase-list           | add, edit and delete planned purchases, see them by month and on the month's „to pay” list with two totals            | F-13, S-61             | US-02, FR-003, FR-004, FR-007, FR-010, FR-020 | proposed |
@@ -166,7 +166,7 @@ Foundations below assume these are present and do NOT re-scaffold them.
 - **Blockers:** —
 - **Unknowns:** —
 - **Risk:** Fixes only, so it ships as patch 1.6.1 under the versioning rules; it must not wait for an Agenda decision.
-- **Status:** ready
+- **Status:** in-progress
 
 ### S-60: Dialogs respect reduced motion
 

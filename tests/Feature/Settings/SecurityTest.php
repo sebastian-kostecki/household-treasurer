@@ -116,4 +116,44 @@ class SecurityTest extends TestCase
             ->assertSessionHasErrors(['current_password' => 'Podane hasło jest nieprawidłowe.'])
             ->assertRedirect(route('security.edit'));
     }
+
+    public function test_passkey_dates_read_in_polish()
+    {
+        $user = User::factory()->create();
+        $passkey = $user->passkeys()->create([
+            'name' => 'Laptop',
+            'credential_id' => 'credential-id',
+            'credential' => [],
+        ]);
+        $passkey->forceFill([
+            'created_at' => now()->subDays(2),
+            'last_used_at' => now()->subHour(),
+        ])->save();
+
+        $this->actingAs($user)
+            ->withSession(['auth.password_confirmed_at' => time()])
+            ->get(route('security.edit'))
+            ->assertInertia(fn (Assert $page) => $page
+                ->component('settings/Security')
+                ->where('passkeys.0.created_at_diff', '2 dni temu')
+                ->where('passkeys.0.last_used_at_diff', '1 godzina temu'),
+            );
+    }
+
+    public function test_wrong_two_factor_confirmation_code_error_is_polish()
+    {
+        $this->skipUnlessFortifyHas(Features::twoFactorAuthentication());
+
+        $user = User::factory()->withTwoFactor()->create([
+            'two_factor_confirmed_at' => null,
+        ]);
+
+        $this->actingAs($user)
+            ->withSession(['auth.password_confirmed_at' => time()])
+            ->from(route('security.edit'))
+            ->post(route('two-factor.confirm'), ['code' => ''])
+            ->assertSessionHasErrorsIn('confirmTwoFactorAuthentication', [
+                'code' => 'Podany kod uwierzytelniania dwuskładnikowego jest nieprawidłowy.',
+            ]);
+    }
 }
