@@ -455,22 +455,32 @@ test('dragging a Category onto an empty group saves the membership', async ({
             { steps: 20 },
         );
 
-        // The swap animates for 150 ms; measuring during it gives a stale box.
+        // The swap animates for 150 ms unless motion is reduced (ADR-0115);
+        // measuring during it gives a stale box.
         await page.waitForTimeout(300);
-        const secondLeg = await body.boundingBox();
-        if (!secondLeg) {
-            throw new Error('The group body disappeared during the drag.');
-        }
-        const centerX = secondLeg.x + secondLeg.width / 2;
-        const centerY = secondLeg.y + secondLeg.height / 2;
-        await page.mouse.move(centerX, centerY, { steps: 10 });
-        // A few small moves inside the empty list send the dragover events
-        // SortableJS needs to take the row into it.
-        await page.mouse.move(centerX + 12, centerY, { steps: 4 });
-        await page.mouse.move(centerX - 12, centerY, { steps: 4 });
-        await expect(
-            groupBlock(page, group).locator('.categories-ghost'),
-        ).toBeVisible();
+        // Moves inside the empty list send the dragover events SortableJS needs
+        // to take the row into it. How many it takes depends on when the rows
+        // swap, so the pointer keeps moving until the ghost is there. One move
+        // a round, to the body measured again (a swap shifts it), then a pause
+        // longer than the swap: moves in a row make the whole group jump back
+        // and forth when the swap is instant.
+        let round = 0;
+        await expect(async () => {
+            const target = await body.boundingBox();
+            if (!target) {
+                throw new Error('The group body disappeared during the drag.');
+            }
+            round += 1;
+            await page.mouse.move(
+                target.x + target.width / 2 + (round % 2 ? 20 : -20),
+                target.y + target.height / 2 + (round % 3) * 3 - 3,
+                { steps: 6 },
+            );
+            await page.waitForTimeout(200);
+            await expect(
+                groupBlock(page, group).locator('.categories-ghost'),
+            ).toBeVisible({ timeout: 200 });
+        }).toPass({ timeout: 10_000 });
         await page.mouse.up();
         expect((await reorderSaved).status()).toBe(204);
 

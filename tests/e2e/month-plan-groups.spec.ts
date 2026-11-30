@@ -35,7 +35,10 @@ async function addExpense(
     await page.getByRole('option', { name: category }).click();
     await dialog.getByRole('textbox', { name: 'Opis' }).fill(description);
     await dialog.getByRole('button', { name: 'Zapisz' }).click();
-    await expect(dialog).toBeHidden();
+    // The dialog closes when the server has answered the write and the list
+    // after it, which on a loaded machine can take longer than the default 5 s
+    // (7.5 s seen in the 20-round trial of S-60).
+    await expect(dialog).toBeHidden({ timeout: 10_000 });
 }
 
 async function deleteExpense(page: Page, description: string) {

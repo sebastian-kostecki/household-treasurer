@@ -133,6 +133,19 @@ All Playwright projects run with reduced motion, the 10 s assertion timeout come
 
 **Contract**: In `test-stack.md`, in the "E2E w CI" list, replace `expect.timeout: 10_000` and the workaround clause with `reducedMotion: 'reduce'` (ADR-0115). Add `reduced-motion` to the list of gate specs. Update the `updated:` line. In `test-plan.md:214` (the dated E2E-in-CI note that ends "po poprawce limitów w configu 100/100"), keep the history and add one Polish sentence: since S-60 the slow dialog exit is gone under `reducedMotion: 'reduce'` (ADR-0115) and the global 10 s assertion timeout is removed.
 
+#### 3. Specs that relied on the animations
+
+**Added**: 2026-11-30, after the first `chromium` run of this phase failed two specs under `reducedMotion: 'reduce'` (both pass with `no-preference`). The user chose to fix the specs and keep reduced motion on for them.
+
+**Files**: `tests/e2e/categories.spec.ts`, `tests/e2e/support/budget-year.ts`, `tests/e2e/month-plan-groups.spec.ts`
+
+**Intent**: Make both specs wait for the outcome instead of for the time an animation happened to take. Assertions stay as strong as before.
+
+**Contract**:
+- Drag onto an empty group: with the swap instant, the scripted pointer path ends before SortableJS takes the row into the group (a few more moves do it, so the app works). In `categories.spec.ts` keep moving inside the group body, measured again on each round, until the ghost is in it (`expect(...).toPass` with a bounded timeout). The ghost, the 204 and the check after reload stay.
+- Year switch: `selectBudgetYear` returned when the menu closed, before `POST /budget/year` had finished. In `reports-category-panel.spec.ts` „(d)” the next `page.goto` then ran beside it, and, as sessions have no locking, the slower `GET /operations` saved the session with the old year, so „(f)” started in the previous year. `selectBudgetYear` now ends with `expectSelectedBudgetYear`, which covers every caller.
+- Slow server in the 20-round trial: one run of 120 failed in `month-plan-groups.spec.ts`, where the expense dialog waited for `POST /expenses` and `GET /operations` (about 7.5 s together), not for an animation. As planned for such a spec (plan brief, Open Risks), that one assertion gets its own `timeout: 10_000`; the global timeout stays at the default, and the trial runs again from a fresh database.
+
 ### Success Criteria:
 
 #### Automated Verification:
@@ -192,10 +205,10 @@ None. CSS and test config only. Revert by removing the block and restoring the c
 
 #### Automated
 
-- [x] 1.1 The new spec fails before the CSS block lands (`animation-name` reads `enter`) and passes after it
-- [x] 1.2 The whole gate passes: `npm run e2e:gate`
-- [x] 1.3 Frontend checks pass: `npm run check` and `npm run check:ui`
-- [x] 1.4 The build passes: `npm run build`
+- [x] 1.1 The new spec fails before the CSS block lands (`animation-name` reads `enter`) and passes after it — 59fe2c64
+- [x] 1.2 The whole gate passes: `npm run e2e:gate` — 59fe2c64
+- [x] 1.3 Frontend checks pass: `npm run check` and `npm run check:ui` — 59fe2c64
+- [x] 1.4 The build passes: `npm run build` — 59fe2c64
 
 #### Manual
 
@@ -206,10 +219,10 @@ None. CSS and test config only. Revert by removing the block and restoring the c
 
 #### Automated
 
-- [ ] 2.1 The gate passes with the default assertion timeout: `npm run e2e:gate`
-- [ ] 2.2 The local `chromium` project passes (the drag-and-drop specs included)
-- [ ] 2.3 20-round stability trial on a fresh database, all green
-- [ ] 2.4 `grep -n "expect: { timeout" playwright.config.ts` returns nothing
+- [x] 2.1 The gate passes with the default assertion timeout: `npm run e2e:gate`
+- [x] 2.2 The local `chromium` project passes (the drag-and-drop specs included)
+- [x] 2.3 20-round stability trial on a fresh database, all green
+- [x] 2.4 `grep -n "expect: { timeout" playwright.config.ts` returns nothing
 
 #### Manual
 
