@@ -43,7 +43,7 @@ The user cannot see in one place what is still to pay this month, and has no pla
 
 | ID   | Change ID                       | Outcome (user can …)                                                                                                   | Prerequisites          | PRD refs                                | Status   |
 | ---- | ------------------------------- | ---------------------------------------------------------------------------------------------------------------------- | ---------------------- | --------------------------------------- | -------- |
-| F-11 | one-ui-name-per-concept         | (foundation) the glossary records one Polish UI name per concept (F-11, #309)                                          | —                      | FR-012                                  | in-progress |
+| F-11 | one-ui-name-per-concept         | (foundation) the glossary records one Polish UI name per concept (F-11, #309)                                          | —                      | FR-012                                  | done        |
 | F-12 | agenda-to-pay-decision          | (foundation) a glossary entry and a new ADR define Agenda and the To Pay reading of a Fixed Charge (10% rule)         | —                      | FR-001, Business Logic Changes          | done |
 | F-13 | planned-purchase-decision       | (foundation) a glossary entry and a new ADR define the planned purchase and its effect on the Proposal and on Irregular | F-12                   | FR-005, FR-006, Business Logic Changes  | ready    |
 | F-10 | month-plan-row-decision         | (foundation) a new ADR changing ADR-0060 decides what a Month Plan row shows, purchases included (F-10, #308)          | F-13                   | FR-017                                  | proposed |
@@ -97,7 +97,7 @@ Foundations below assume these are present and do NOT re-scaffold them.
 - **Unknowns:**
   - Resolved 2026-12-01: „Faktycznie” for the actual amount of the month; the other names on the list are in ADR-0116 (PRD Open Question 1).
 - **Risk:** Documents only; it ships in 1.7.0 but changes no view, because Agenda is built on today's names and S-51 renames everything at once (FR-012).
-- **Status:** in-progress
+- **Status:** done
 
 ### F-12: Agenda and To Pay
 
@@ -275,7 +275,7 @@ Foundations below assume these are present and do NOT re-scaffold them.
 - **Parallel with:** S-59, S-60, S-50
 - **Blockers:** —
 - **Unknowns:** —
-- **Risk:** Last on purpose: renaming before S-49 and S-53 rebuild their views would mean renaming twice; copy in tests and E2E selectors changes with it. The names come from ADR-0116: its „Replaces” column is the search list, and the code map in `context/changes/one-ui-name-per-concept/plan.md` („Code places for S-51”) is the starting point.
+- **Risk:** Last on purpose: renaming before S-49 and S-53 rebuild their views would mean renaming twice; copy in tests and E2E selectors changes with it. The names come from ADR-0116: its „Replaces” column is the search list, and the code map in `context/archive/2026-12-01-one-ui-name-per-concept/plan.md` („Code places for S-51”) is the starting point.
 - **Status:** proposed
 
 ## Backlog Handoff
@@ -389,3 +389,4 @@ This table is the clean handoff to Jira/Linear or any MCP-backed backlog. Includ
 - **S-59: user reads the two-factor and passkey sections in Polish, a phone menu without keyboard hints, Budget table headers that do not run into each other, and a „Usuń konto” that says it deletes the login account and all its data, not a bank Account** — Archived 2026-11-30 → `context/archive/2026-11-30-security-and-phone-copy-fixes/`. Lesson: —.
 - **S-60: user with reduced motion set sees dialogs (and likely sheets and notifications) close without animation per Atrament, and the browser tests run with reduced motion without the extra wait for animations** — Archived 2026-11-30 → `context/archive/2026-11-30-reduced-motion-dialogs/`. Lesson: —.
 - **S-61: user opens „Agenda” from the menu and the ⌘K palette and sees for the current month which Fixed Charges are paid and which are „do zapłaty” („zapłacone X · do zapłaty Y” for a shortfall over 10%), with the To Pay total, and the same total on a simple Dashboard tile that leads to Agenda; the Month Plan badge of a Fixed Charge follows To Pay (ADR-0114), with To Spend unchanged; every other amount and the MCP connector stay as today** — Archived 2026-12-01 → `context/archive/2026-11-30-agenda-to-pay/`. Lesson: —.
+- **F-11: (foundation) the glossary records one Polish UI name for each concept on the F-11 list (executed amount, remainder, plan, income, budget phase, Own Transfer, Capital Movement, Spendable Liquidity, Total funds caption, Set-aside, Fixed Charge, Counterparty, going to the Budget), including „Faktycznie” or „Wydane” for the actual amount of the month.** — Archived 2026-12-01 → `context/archive/2026-12-01-one-ui-name-per-concept/`. Lesson: —.
