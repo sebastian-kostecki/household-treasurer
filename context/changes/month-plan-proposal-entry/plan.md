@@ -412,11 +412,11 @@ None: no schema change and no data change.
 
 #### Automated
 
-- [x] 3.1 Vitest passes for the source text and the UI contract
-- [x] 3.2 The gate spec passes: npm run e2e:gate
-- [x] 3.3 The UI guards pass: check:ui and MonthPlanHardcodedUiTest
-- [x] 3.4 Kitchen sink test passes
-- [x] 3.5 The full gate passes: composer ci:check and sloppy ci
+- [x] 3.1 Vitest passes for the source text and the UI contract — 91f736dd
+- [x] 3.2 The gate spec passes: npm run e2e:gate — 91f736dd
+- [x] 3.3 The UI guards pass: check:ui and MonthPlanHardcodedUiTest — 91f736dd
+- [x] 3.4 Kitchen sink test passes — 91f736dd
+- [x] 3.5 The full gate passes: composer ci:check and sloppy ci — 91f736dd
 
 #### Manual
 

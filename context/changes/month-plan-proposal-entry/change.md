@@ -1,7 +1,7 @@
 ---
 change_id: month-plan-proposal-entry
 title: Month plan proposal entry
-status: implementing
+status: implemented
 created: 2026-12-01
 updated: 2026-12-01
 archived_at: null
