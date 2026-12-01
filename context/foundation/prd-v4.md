@@ -61,7 +61,7 @@ One person runs the household budget: logs in, enters everything including the o
 - Step 2 (release 1.8.0, January 2027), in order:
   1. the user adds a planned purchase: approximate month, what to buy, Category, exact or approximate amount;
   2. a purchase in a future month enters the Month Plan Proposal of that month on its Category; a purchase in a month whose plan is approved asks „Dodać do planu?” and on yes raises the Current Month Plan of the Category;
-  3. the month's purchases appear on its „to pay” list next to the Fixed Charges, with two totals („rachunki do zapłaty X · zakupy ok. Y”); on an Irregular Category the purchase shows against Collected instead of raising the plan;
+  3. the month's purchases appear on its „to pay” list next to the Fixed Charges, with two totals („stałe opłaty do zapłaty X · zakupy ok. Y”); on an Irregular Category the purchase shows against Collected instead of raising the plan;
   4. after buying, „Kupione” takes the purchase off the list, optionally linked to one operation of that Category and month;
   5. a purchase not bought in its month stays as overdue at the top of Agenda until moved, marked bought or deleted.
 
@@ -118,7 +118,7 @@ Three releases and a patch under one PRD, about 9 weeks after hours from 2026-12
   > Socrates: Counter-argument considered: „Elektronika i AGD is Irregular; adding 2 500 to its plan would count the purchase twice with Collected.” Resolution: on Irregular the purchase is an expected bill against Collected, the plan does not change.
 - [modified] FR-006: User can, when adding a purchase to a month with an approved plan, answer „Dodać do planu?”; yes raises the Current Month Plan of the Category (the Approved Month Plan stays); when that purchase is later moved or deleted, Agenda asks „Zdjąć z planu?”. Not asked for an Irregular Category (FR-005). Priority: must-have
   > Socrates: Counter-argument considered: „after adding 600 to the plan and deleting or moving the purchase, the plan stays 600 higher.” Resolution: Agenda asks „Zdjąć z planu?”.
-- [new] FR-007: User can see the month's purchases on its „to pay” list next to the Fixed Charges, with two totals: „rachunki do zapłaty X · zakupy ok. Y”. Priority: must-have
+- [new] FR-007: User can see the month's purchases on its „to pay” list next to the Fixed Charges, with two totals: „stałe opłaty do zapłaty X · zakupy ok. Y”. Priority: must-have
   > Socrates: Counter-argument considered: „one total mixing exact bills and approximate purchases fakes precision.” Resolution: two totals, on Agenda and on the tile.
 - [new] FR-008: User can mark a purchase „Kupione”, optionally linking one operation of that Category and month, chosen from a list that suggests close amounts; if the operation is later deleted the purchase stays bought and only loses the link, and a Category change keeps the link. Priority: must-have
   > Socrates: Counter-argument considered: „the linked operation is later deleted or recategorised after Import.” Resolution: the purchase stays bought; the link drops only on deletion.
@@ -142,7 +142,7 @@ Restated from GitHub issues on 2026-11-30: their source, the UX review of 2026-1
 - **S-49 #310**: the Month Plan row as decided in F-10 („Artykuły spożywcze” reads „Zostało 1 388,57” instead of a green −1 388,57), no „zostało 0,00” on a Fixed Charge, how much of a bill Collected covered on an Irregular row, no separate „Zatwierdzony” column, section totals for plan and actual, the To Spend formula with its amounts, column meaning by click or tap. Every amount equals today's reading to the grosz.
 - **S-51 #312**: one name per concept (from F-11) in every view and confirmation message, the Import preview included, while Import behaves as today; the MCP connector keeps returning the same fields.
 
-- [modified] FR-012: User meets one Polish name per concept in every view and message (F-11 in 1.7.0 decides the names; S-51 in 1.9.0 renames every view, Agenda included). Agenda is built on today's names. Priority: must-have
+- [modified] FR-012: User meets one Polish name per concept in every view and message (F-11 in 1.7.0 decides the names, recorded in ADR-0116; S-51 in 1.9.0 renames every view, Agenda included). Agenda is built on today's names. Priority: must-have
   > Socrates: Counter-argument considered: „between F-11 in December and S-51 in February Agenda would speak new names and the rest old ones.” Resolution: Agenda uses today's names; S-51 renames everything at once.
 - [modified] FR-013: User can fill a Month Plan Proposal with Enter moving between fields, see where each proposed amount comes from, and approve only through a sticky „Zatwierdź” bar with the live To Spend (S-50, release 1.7.0; purchases join the „where from” hint in 1.8.0). Priority: must-have
   > Socrates: Counter-argument considered: „the »where from« hint will not know purchases until 1.8.0.” Resolution: stays in December; Enter and the bar protect the December and January approvals; purchases are added to the hint in January.
@@ -150,7 +150,7 @@ Restated from GitHub issues on 2026-11-30: their source, the UX review of 2026-1
   > Socrates: Counter-argument considered: „these are fixes, not features; by the versioning rules they can ship now as a patch.” Resolution: patch 1.6.1, still part of this milestone.
 - [modified] FR-015: User with reduced motion set sees dialogs close without animation, and the browser tests no longer wait extra for animations (#277). Shipped as patch 1.6.1. Priority: must-have
   > Socrates: Counter-argument considered: as FR-014. Resolution: patch 1.6.1.
-- [modified] FR-016: User sees the month first on the Dashboard with full notice labels and one month tile: „Do wydania X” (to the Month Plan) and „Rachunki do zapłaty Y, zakupy ok. Z” (to Agenda), replacing the FR-002 tile (S-53, release 1.8.0). Priority: must-have
+- [modified] FR-016: User sees the month first on the Dashboard with full notice labels and one month tile: „Do wydania X” (to the Month Plan) and „Stałe opłaty do zapłaty Y, zakupy ok. Z” (to Agenda), replacing the FR-002 tile (S-53, release 1.8.0). Priority: must-have
   > Socrates: Counter-argument considered: „Agenda's »waiting« tile and S-53's To Spend tile are two tiles about the same month.” Resolution: one month tile.
 - [modified] FR-017: User reads a Month Plan row with „Zostało”, without extra columns, with section totals and the To Spend formula (F-10, S-49, release 1.9.0); in 1.8.0 the Month Plan shows purchases only as an ⓘ at the Category amount, without changing the row layout. Priority: must-have
   > Socrates: Counter-argument considered: „from January the row also shows purchases, so rebuilding it in February is double work.” Resolution: January shows purchases minimally (ⓘ); February rebuilds the row once, purchases included.
@@ -212,7 +212,7 @@ Not ticked by the user as non-goals, though outside the FRs: dates and a balance
 
 ## Open Questions
 
-1. **F-11: „Faktycznie” or „Wydane” for the actual amount of the month, and the other names of the consistency list?** — Owner: user. By: release 1.7.0 (2026-12-31).
+1. **F-11: „Faktycznie” or „Wydane” for the actual amount of the month, and the other names of the consistency list?** — Owner: user. By: release 1.7.0 (2026-12-31). Resolved on 2026-12-01: „Faktycznie” for the actual amount of the month in both sections; the other names of the list are in ADR-0116.
 2. **F-10: the new Polish name for Month Remaining, how an Even Annual month overrun shows, whether Year after the Month stays?** — Owner: user. By: release 1.9.0 (February 2027).
 3. **S-50: does Enter in a Proposal amount field approve the plan today?** — Owner: plan (reproduce with a test first). By: release 1.7.0.
 4. **Even Annual purchase: the Proposal adds the purchase to the month; should the year signal („W roku … z …”) also expect it?** — Owner: plan of release 1.8.0.

@@ -112,3 +112,20 @@ test('next-year-waiting names the waiting Budget year and the others do not', ()
     expect(scenario('december-before-turn').waiting_budget_year).toBeNull();
     expect(scenario('many-categories').waiting_budget_year).toBeNull();
 });
+
+test('To Pay is absent exactly where To Spend is absent', () => {
+    for (const { key, props } of dashboardScenarios) {
+        expect(props.month_to_pay === null, key).toBe(
+            props.month_to_spend === null,
+        );
+    }
+});
+
+test('the To Pay measure shows an amount, a Proposal and all paid', () => {
+    expect(scenario('default').month_to_pay).toEqual({
+        state: 'approved',
+        to_pay_minor_units: 133_787,
+    });
+    expect(scenario('zero-amounts').month_to_pay?.state).toBe('proposal');
+    expect(scenario('month-end').month_to_pay?.to_pay_minor_units).toBe(0);
+});

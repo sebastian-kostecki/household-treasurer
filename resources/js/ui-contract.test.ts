@@ -447,6 +447,16 @@ describe('sidebar follows the Atrament Sidebar component (ADR-0053)', () => {
         expect(sidebar).not.toContain('NavItem[]');
     });
 
+    it('has no more views than there are digit shortcuts', () => {
+        // The shortcut of a view is its position, and only the keys 1-9 work.
+        const views = read('composables/useAppViews.ts').match(
+            /title: t\.nav\./g,
+        );
+
+        expect(views).not.toBeNull();
+        expect(views!.length).toBeLessThanOrEqual(9);
+    });
+
     it('mounts the new budget dialog in the layout, not inside the sidebar', () => {
         // On a phone the sidebar content lives in a sheet and is unmounted while
         // it is closed, so a dialog inside it cannot be opened from the palette.
@@ -472,6 +482,7 @@ const UNITLESS_TABLE_ROW_FILES = [
     'components/BudgetAmountCell.vue',
     'components/MonthPlanItemRow.vue',
     'components/ReportYearsRow.vue',
+    'components/AgendaRow.vue',
 ];
 
 describe('table rows carry no amount unit (ADR-0058)', () => {
@@ -625,16 +636,18 @@ describe('the Categories view follows the Atrament surface blocks', () => {
 });
 
 describe('the month plan page', () => {
-    it('shows the month plan items error in every state outside change mode, not only in a proposal', () => {
+    it('shows the month plan items error in every state without the bar, not only in a proposal', () => {
         // A refusal can re-render the month in another state: after midnight on 1 January an
         // unapproved December reads as past ("none"), and the error must still be visible.
         const page = readFileSync(join(JS_ROOT, 'pages/MonthPlan.vue'), 'utf8');
 
         expect(page).toContain(
-            '<InputError v-if="!isChanging" :message="errors.items" />',
+            '<InputError v-if="!isEditable" :message="errors.items" />',
         );
         expect(page).not.toMatch(
             /state === 'proposal'"\s*:message="errors\.items"/,
         );
+        // An editable state has no InputError above, so the bar shows the error.
+        expect(page).toContain(':error="errors.items"');
     });
 });

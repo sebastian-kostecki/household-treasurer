@@ -41,6 +41,7 @@ The interface is in Polish and the currency is PLN. Accounts are created by an a
 
 - **Yearly budget** — income and expense categories for a calendar year, an Initial Plan frozen when execution starts and a Current Plan you keep adjusting.
 - **Month Plan** — what is left in the current month for fixed charges and running categories, separate from the yearly limit, with category groups.
+- **Agenda** — this month's fixed charges, paid and still to pay, with the total also on the dashboard.
 - **Accounts, cash and term deposits** — Spendable Liquidity and Total funds next to the budget, not mixed into it.
 - **Operations** — expenses, income, refunds, own transfers between accounts and capital movements into term deposits, with a "before → after" preview in every dialog.
 - **Bank statement import** — CSV and XLSX from mBank and BNP Paribas, duplicate detection, own-transfer pairing and category suggestions learned from your history.

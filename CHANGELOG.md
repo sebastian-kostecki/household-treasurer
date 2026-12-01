@@ -15,6 +15,26 @@ Domain terms (_Current Plan_, _Own Transfer_, _Capital Movement_…) come from t
 
 ## [Unreleased]
 
+## [1.7.0] — 2026-12-01
+
+What is still to pay this month, and a Month Plan Proposal that cannot be approved by accident. A new "Agenda" view lists the paid and the waiting Fixed Charges of the current month, and in a Proposal Enter now moves between fields instead of approving. No migrations, no new `.env.prod` keys, the same snapshot version and no change to the MCP connector.
+
+### Added
+
+- "Agenda", a new view after "Plan miesiąca" in the menu and in the `Ctrl+K` / `⌘K` palette: the Fixed Charges of the current month in two groups, "Do zapłaty" and "Zapłacone", with the total still to pay. A shortfall of more than 10% of the plan reads "zapłacone X · do zapłaty Y"; a name opens that month's Operations (`agenda-to-pay`, ADR-0114).
+- The Dashboard shows the same total as "Do zapłaty" beside "Do wydania", with a link to Agenda and "Niezatwierdzony" while the month's plan is a Proposal (`agenda-to-pay`).
+- Every proposed amount in a Month Plan Proposal, and a copied Set-aside, has an ⓘ that says where it comes from, such as the last paid amount, last month's plan or the annual plan ÷ 12 (`month-plan-proposal-entry`, ADR-0117).
+
+### Changed
+
+- A Month Plan Proposal is approved only by clicking "Zatwierdź" in a bar at the bottom of the screen, which shows the deadline and the live "Do wydania"; the button left the title row. The bar of change mode shows "Do wydania" too (`month-plan-proposal-entry`, ADR-0117).
+- The Month Plan badge of a Fixed Charge ("Zapłacone" / "do zapłaty") follows the same 10% rule as Agenda, in every month, instead of turning paid at the first payment; a row whose plan is being edited shows no paid badge until it is saved. "Do wydania" and every amount are unchanged (`agenda-to-pay`, ADR-0114).
+- Keyboard shortcuts of the views after "Plan miesiąca" move by one: Agenda is `5`, and "Konta" to "Raporty" are now `6` to `9` (`agenda-to-pay`).
+
+### Fixed
+
+- Enter in an amount field of the Month Plan no longer approves a Proposal, which cannot be undone, nor saves a change; it moves to the next visible amount field (`month-plan-proposal-entry`).
+
 ## [1.6.1] — 2026-11-30
 
 Fixes ahead of the year turn: the app respects the system setting "reduce motion", the security sections of Settings read in Polish, a few phone and Budget screen defects are gone, and Symfony is updated past known security advisories. No migrations and no new `.env.prod` keys.
@@ -363,7 +383,8 @@ The first version (MVP) deployed to production: a yearly household budget and li
 - Polish landing page, the Geist typeface with `latin-ext`, the first design system with colour tokens and amber non-blocking warnings.
 - Production Docker stack (behind Traefik and Cloudflare, HTTPS), a deploy script from `main`, CI in GitHub Actions, the NFR-PERF-01 performance test on PostgreSQL, PHPStan at level 7.
 
-[Unreleased]: https://github.com/sebastian-kostecki/household-treasurer/compare/v1.6.1...HEAD
+[Unreleased]: https://github.com/sebastian-kostecki/household-treasurer/compare/v1.7.0...HEAD
+[1.7.0]: https://github.com/sebastian-kostecki/household-treasurer/compare/v1.6.1...v1.7.0
 [1.6.1]: https://github.com/sebastian-kostecki/household-treasurer/compare/v1.6.0...v1.6.1
 [1.6.0]: https://github.com/sebastian-kostecki/household-treasurer/compare/v1.5.1...v1.6.0
 [1.5.1]: https://github.com/sebastian-kostecki/household-treasurer/compare/v1.5.0...v1.5.1

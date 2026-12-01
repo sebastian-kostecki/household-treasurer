@@ -1,10 +1,11 @@
 <script setup lang="ts">
-import { AlertTriangle, Check, Pencil } from '@lucide/vue';
+import { AlertTriangle, Pencil } from '@lucide/vue';
 import { Head, Link } from '@inertiajs/vue3';
 import { reactive, ref, watch } from 'vue';
 import BudgetMonthPicker from '@/components/BudgetMonthPicker.vue';
 import IndexEmptyState from '@/components/IndexEmptyState.vue';
 import MonthPlanEditBar from '@/components/MonthPlanEditBar.vue';
+import MonthPlanProposalSource from '@/components/MonthPlanProposalSource.vue';
 import MonthPlanStatPanel from '@/components/MonthPlanStatPanel.vue';
 import MonthPlanTable from '@/components/MonthPlanTable.vue';
 import MonthPlanTitleRow from '@/components/MonthPlanTitleRow.vue';
@@ -16,7 +17,6 @@ import MonthSummaryCard from '@/components/MonthSummaryCard.vue';
 import { Alert, AlertDescription } from '@/components/ui/alert';
 import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
-import { Spinner } from '@/components/ui/spinner';
 import { useTranslations } from '@/composables/useTranslations';
 import { collectedAtEndMinorUnits } from '@/lib/collected-calculator';
 import { minorUnitsToGroupedMoneyInput } from '@/lib/format';
@@ -27,8 +27,10 @@ import {
 import { parsePlanAmountInput } from '@/lib/month-plan-amount';
 import {
     changeModeAmountInputs,
+    isPlanEditedSinceRead,
     matchActualState,
 } from '@/lib/month-plan-match-actual';
+import { monthPlanProposalSourceText } from '@/lib/month-plan-proposal-source';
 import {
     monthPlanGroupTree,
     unreadableGroupIds,
@@ -40,6 +42,7 @@ import {
     approvedAheadReading,
     approvedNoPaceReading,
     approvedReading,
+    blockedProposalReading,
     buildMonthPlanReading,
     deviationToneReading,
     evenSummary,
@@ -48,9 +51,13 @@ import {
     groupedReading,
     joinCandidateExpense,
     negativeDrawReading,
+    overpaidBill,
     paidBill,
+    partlyPaidBill,
     pastReading,
     pastSummary,
+    proposalSourceExamples,
+    proposalSourcesReading,
     runningExpense,
     unfavourableSummary,
     yearTotals,
@@ -60,6 +67,7 @@ import type {
     MonthPlanGroup,
     MonthPlanItem,
     MonthPlanReading,
+    ProposalSource,
 } from '@/types/month-plan';
 
 const t = useTranslations();
@@ -73,7 +81,7 @@ function monthUrl(month: number): string {
 const stateMatrix: { state: string; where: string }[] = [
     {
         state: 'default',
-        where: 'Każda sekcja poniżej: wiersz tytułu z odznakami, pasek miesięcy z kropkami wszystkich stanów, panel miar (domyślny, ujemny, podgląd na żywo, końcowe, tempo w normie, wyprzedzające z notatką, bez procentu, przyszły miesiąc), tabela w odczycie i edycji, podsumowanie minionego miesiąca, pasek edycji i stany puste.',
+        where: 'Każda sekcja poniżej: wiersz tytułu z odznakami, pasek miesięcy z kropkami wszystkich stanów, panel miar (domyślny, ujemny, podgląd na żywo, końcowe, tempo w normie, wyprzedzające z notatką, bez procentu, przyszły miesiąc), tabela w odczycie i edycji, podsumowanie minionego miesiąca, pas zatwierdzenia i pas edycji z „Do wydania” (dodatnim i ujemnym), pas w szerokości telefonu, ikona źródła każdej proponowanej kwoty i stany puste.',
     },
     {
         state: 'irregular',
@@ -84,24 +92,28 @@ const stateMatrix: { state: string; where: string }[] = [
         where: 'Tabela „Tryb zmian: plan = wydatki”: znacznik „Plan podniesiony do wydatków” (Paliwo), przyciski „Ustaw plan na wydatki” (Zakupy dodatkowe, ręcznie obniżony plan Jedzenia) oraz wiersze bez kontrolki (dochody, wydatek poniżej planu). Kliknięcie przycisku wpisuje kwotę do pola i przenosi fokus na pole.',
     },
     {
+        state: 'fixed-charge',
+        where: 'Opłacona w części (Ubezpieczenia na życie: 56,95 z 135,14) ma „do zapłaty” w tabeli odczytu i „niezapłacone” w minionym miesiącu. Tabela „Tryb zmian: stałe opłaty”: nadpłacona i podniesiona (Prąd) zachowuje „Zapłacone”, z planem wpisanym inaczej niż zapisany (Czynsz) nie ma odznaki, z planem poniżej wydatków (Ubezpieczenia na życie) ma „ponad plan”.',
+    },
+    {
         state: 'groups',
         where: 'Tabele „Grupy kategorii”: odczyt z grupami (Codzienne zwinięta, ale z „ponad plan” na wierszu grupy; kategoria bez grupy między grupami; Mieszkanie rozwinięta z wciętymi wierszami; zarchiwizowana na końcu bez grupy), edycja z błędnym polem w grupie (grupa zwinięta na starcie rozwija się sama, suma Planu „—”), grupa przychodów (bez „ponad plan”) i wygląd telefonu przy oknie 390 px (nazwa i status w pierwszej linii, sumy w drugiej). Przycisk grupy zwija i rozwija z klawiatury.',
     },
     {
         state: 'hover',
-        where: 'Najedź na wiersze tabeli, miesiące w pasku, przyciski „Zatwierdź” i „Zmień plan”, przełącznik kierunku odkładania oraz wiersz zwijania równomiernych rocznych.',
+        where: 'Najedź na wiersze tabeli, miesiące w pasku, przyciski „Zatwierdź” (na pasie) i „Zmień plan”, ikonę źródła przy kwocie, przełącznik kierunku odkładania oraz wiersz zwijania równomiernych rocznych.',
     },
     {
         state: 'focus-visible',
-        where: 'Sekcja „Fokus”: Tab przez pasek miesięcy, „Zmień plan”, pola `cell-input` w tabeli edycji, przełączniki i przyciski pasa edycji (na tle primary).',
+        where: 'Sekcja „Fokus”: Tab przez pasek miesięcy, „Zmień plan”, pola `cell-input` w tabeli edycji, przełączniki, ikonę źródła przy kwocie (Enter i spacja otwierają popover) i przyciski obu pasów (na tle primary).',
     },
     {
         state: 'disabled',
-        where: 'Wiersz zarchiwizowanej kategorii (wyciszony, bez tonu odchylenia) w tabeli „Ton odchylenia”. Sekcja „Wyłączone”: „Zatwierdź” z licznikiem błędnych kwot i „Zapisz zmiany” bez zmian. „Zmień plan” znika przy `!can_change`, a komórka planu nie ma stanu wyłączonego: N/A.',
+        where: 'Wiersz zarchiwizowanej kategorii (wyciszony, bez tonu odchylenia) w tabeli „Ton odchylenia”. Sekcja „Wyłączone”: pas zatwierdzenia z licznikiem błędnych kwot i „Zapisz zmiany” bez zmian. „Zmień plan” znika przy `!can_change`, a komórka planu nie ma stanu wyłączonego: N/A.',
     },
     {
         state: 'error',
-        where: 'Tabela „Błędy” (pole planu nieczytelne: błędna kwota, błąd klienta i serwera pola odkładania) oraz sekcja „Błędy w pasie edycji”.',
+        where: 'Tabela „Błędy” (pole planu nieczytelne: błędna kwota, błąd klienta i serwera pola odkładania) oraz sekcja „Błędy w pasie” (licznik i błąd serwera w obu trybach).',
     },
     {
         state: 'empty',
@@ -109,7 +121,7 @@ const stateMatrix: { state: string; where: string }[] = [
     },
     {
         state: 'loading',
-        where: 'Spinner na „Zatwierdź” i „Zapisz zmiany” (sekcja „Ładowanie”). Pasek miesięcy `aria-busy` wymaga nawigacji (kliknięcie miesiąca to prawdziwy GET), a strona dostaje propsy razem z nawigacją Inertia: N/A.',
+        where: 'Spinner na „Zatwierdź” i „Zapisz zmiany” w pasie (sekcja „Ładowanie”). Pasek miesięcy `aria-busy` wymaga nawigacji (kliknięcie miesiąca to prawdziwy GET), a strona dostaje propsy razem z nawigacją Inertia: N/A.',
     },
 ];
 
@@ -133,6 +145,8 @@ type TableConfig = {
     key: string;
     caption: string;
     editable: boolean;
+    /** Change mode of an approved plan, not an editable proposal. */
+    changing: boolean;
     incomeRows: MonthPlanItem[];
     expenseRows: MonthPlanItem[];
     idleRows: MonthPlanItem[];
@@ -150,6 +164,7 @@ type TableConfig = {
     direction: SetAsideDirection;
     setAsideInput: string;
     setAsideDefault: { percent: number; incomeMinorUnits: number } | null;
+    setAsideSource: ProposalSource | null;
 };
 
 function inputsFor(reading: MonthPlanReading): Record<number, string> {
@@ -173,6 +188,7 @@ function tableConfig(
         key,
         caption,
         editable: false,
+        changing: false,
         ...splitRows(reading),
         incomeGroups: reading.income_groups,
         expenseGroups: reading.expense_groups,
@@ -187,6 +203,7 @@ function tableConfig(
         direction: setAside < 0 ? 'draw' : 'set_aside',
         setAsideInput: minorUnitsToGroupedMoneyInput(Math.abs(setAside)),
         setAsideDefault: null,
+        setAsideSource: reading.set_aside_source,
         ...overrides,
     };
 }
@@ -215,6 +232,7 @@ const tables = reactive<TableConfig[]>([
         approvedReading,
         {
             editable: true,
+            changing: true,
             amountInputs: {
                 ...changeModeAmountInputs([
                     ...approvedReading.income_items,
@@ -222,6 +240,24 @@ const tables = reactive<TableConfig[]>([
                 ]),
                 [runningExpense.category_id]:
                     minorUnitsToGroupedMoneyInput(50_000),
+            },
+        },
+    ),
+    tableConfig(
+        'edit-fixed-charges',
+        'Tryb zmian: stałe opłaty (podniesiona nadpłacona z „Zapłacone”, wpisana inna kwota bez odznaki, plan poniżej wydatków z „ponad plan”)',
+        approvedReading,
+        {
+            editable: true,
+            changing: true,
+            expenseRows: [overpaidBill, paidBill, partlyPaidBill],
+            idleRows: [],
+            amountInputs: {
+                ...inputsFor(approvedReading),
+                ...changeModeAmountInputs([overpaidBill]),
+                [paidBill.category_id]: minorUnitsToGroupedMoneyInput(160_000),
+                [partlyPaidBill.category_id]:
+                    minorUnitsToGroupedMoneyInput(5_000),
             },
         },
     ),
@@ -270,6 +306,17 @@ const tables = reactive<TableConfig[]>([
             editable: true,
             setAsideDefault: { percent: 10, incomeMinorUnits: 900_000 },
         },
+    ),
+    tableConfig(
+        'proposal-sources',
+        'Propozycja do zatwierdzenia ze źródłami kwot (ikona źródła przy każdej pozycji i przy odkładaniu; wiersz dołączenia bez ikony źródła; długa kwota)',
+        proposalSourcesReading,
+        { editable: true },
+    ),
+    tableConfig(
+        'proposal-sources-read',
+        'Przyszła propozycja tylko do odczytu (jeszcze nie do zatwierdzenia) ze źródłami kwot',
+        blockedProposalReading,
     ),
     tableConfig(
         'past',
@@ -388,6 +435,10 @@ function stateOf(
                     ? fieldAmount
                     : row.plan_minor_units,
                 isClosed: !config.showSetAside,
+                planEdited: isPlanEditedSinceRead(row, fieldAmount, {
+                    editable: hasField,
+                    changing: config.changing,
+                }),
             }),
             collectedMinorUnits: collectedOf(config, row, fieldAmount),
             yearStale: config.yearStale,
@@ -564,9 +615,9 @@ const stripMonth = ref(11);
         <section class="flex flex-col gap-3" aria-labelledby="mp-title">
             <h2 id="mp-title" class="section-title">Wiersz tytułu</h2>
             <p class="meta text-muted-foreground">
-                `MonthPlanTitleRow` w czterech stanach: propozycja z
-                „Zatwierdź”, zatwierdzony z „Zmień plan”, miniony „Końcowy” i
-                miesiąc bez planu (tytuł bez odznaki).
+                `MonthPlanTitleRow` w czterech stanach: propozycja bez akcji
+                („Zatwierdź” stoi w pasie), zatwierdzony z „Zmień plan”, miniony
+                „Końcowy” i miesiąc bez planu (tytuł bez odznaki).
             </p>
             <div class="flex flex-wrap items-center gap-3">
                 <Badge variant="brand">{{ t.month_plan.state_approved }}</Badge>
@@ -588,14 +639,7 @@ const stripMonth = ref(11);
                     label: t.month_plan.state_proposal,
                 }"
                 :hint="t.month_plan.proposal_hint"
-            >
-                <template #actions>
-                    <Button type="button" variant="brand">
-                        <Check aria-hidden="true" />
-                        {{ t.month_plan.approve }}
-                    </Button>
-                </template>
-            </MonthPlanTitleRow>
+            />
             <MonthPlanTitleRow
                 heading-level="h3"
                 :title="
@@ -719,6 +763,7 @@ const stripMonth = ref(11);
                 :set-aside-flagged="config.flagged"
                 :set-aside-error="config.serverError"
                 :set-aside-default="config.setAsideDefault"
+                :set-aside-source="config.setAsideSource"
                 @update-amount="
                     (id: number, value: string) =>
                         (config.amountInputs[id] = value)
@@ -745,11 +790,32 @@ const stripMonth = ref(11);
             </Alert>
         </section>
 
-        <section class="flex flex-col gap-3" aria-labelledby="mp-editbar">
-            <h2 id="mp-editbar" class="section-title">Pasek edycji</h2>
+        <section class="flex flex-col gap-3" aria-labelledby="mp-source">
+            <h2 id="mp-source" class="section-title">
+                Źródło proponowanej kwoty
+            </h2>
+            <p class="meta text-muted-foreground">
+                Każdy rodzaj źródła: zamknięty przycisk i zdanie, które pokazuje
+                po otwarciu (klik, dotknięcie, Enter albo spacja).
+            </p>
+            <ul class="flex flex-col gap-3 text-sm">
+                <li
+                    v-for="(source, index) in proposalSourceExamples"
+                    :key="index"
+                    class="flex items-center gap-3"
+                    :data-source-example="source.kind"
+                >
+                    <MonthPlanProposalSource :source="source" name="Przykład" />
+                    <span>{{ monthPlanProposalSourceText(source, t) }}</span>
+                </li>
+            </ul>
+        </section>
+
+        <section class="flex flex-col gap-3" aria-labelledby="mp-approvebar">
+            <h2 id="mp-approvebar" class="section-title">Pas zatwierdzenia</h2>
             <p class="meta text-muted-foreground">
                 Pas jest przyklejony do dołu przewijanego pudełka, tak jak do
-                dołu ekranu w widoku.
+                dołu ekranu w widoku. Niżej: ujemne „Do wydania”.
             </p>
             <div
                 class="border-border-soft h-72 overflow-y-auto rounded-lg border p-3"
@@ -763,9 +829,11 @@ const stripMonth = ref(11);
                         Wiersz wypełniający {{ n }}
                     </p>
                     <MonthPlanEditBar
+                        mode="approve"
+                        approve-by="2027-01-31"
+                        :to-spend-minor-units="24_413"
                         :processing="false"
                         :can-submit="true"
-                        :invalid-count="0"
                     />
                     <p
                         v-for="n in 6"
@@ -776,6 +844,64 @@ const stripMonth = ref(11);
                     </p>
                 </div>
             </div>
+            <MonthPlanEditBar
+                mode="approve"
+                approve-by="2027-01-31"
+                :to-spend-minor-units="-45_000"
+                :processing="false"
+                :can-submit="true"
+            />
+        </section>
+
+        <section class="flex flex-col gap-3" aria-labelledby="mp-editbar">
+            <h2 id="mp-editbar" class="section-title">Pasek edycji</h2>
+            <p class="meta text-muted-foreground">
+                Ten sam pas w trybie zmian, z „Do wydania” dodatnim i ujemnym.
+            </p>
+            <MonthPlanEditBar
+                mode="change"
+                :to-spend-minor-units="95_000"
+                :processing="false"
+                :can-submit="true"
+            />
+            <MonthPlanEditBar
+                mode="change"
+                :to-spend-minor-units="-45_000"
+                :processing="false"
+                :can-submit="true"
+            />
+        </section>
+
+        <section class="flex flex-col gap-3" aria-labelledby="mp-bar-390">
+            <h2 id="mp-bar-390" class="section-title">
+                Pas w szerokości telefonu
+            </h2>
+            <p class="meta text-muted-foreground">
+                Termin w pierwszej linii, kwota i przycisk niżej.
+            </p>
+            <div class="flex w-full max-w-sm flex-col gap-3">
+                <MonthPlanEditBar
+                    mode="approve"
+                    approve-by="2027-01-31"
+                    :to-spend-minor-units="24_413"
+                    :processing="false"
+                    :can-submit="true"
+                />
+                <MonthPlanEditBar
+                    mode="approve"
+                    approve-by="2027-01-31"
+                    :to-spend-minor-units="null"
+                    :processing="false"
+                    :can-submit="false"
+                    :invalid-count="2"
+                />
+                <MonthPlanEditBar
+                    mode="change"
+                    :to-spend-minor-units="-45_000"
+                    :processing="false"
+                    :can-submit="true"
+                />
+            </div>
         </section>
 
         <section class="flex flex-col gap-3" aria-labelledby="mp-focus">
@@ -785,31 +911,45 @@ const stripMonth = ref(11);
                 widoczny także na pasie primary.
             </p>
             <div class="flex flex-wrap items-center gap-3">
-                <Button type="button" variant="brand">
-                    <Check aria-hidden="true" />
-                    {{ t.month_plan.approve }}
-                </Button>
                 <Button type="button" variant="outline">
                     <Pencil aria-hidden="true" />
                     {{ t.month_plan.change }}
                 </Button>
             </div>
-            <MonthPlanEditBar :processing="false" :can-submit="true" />
+            <MonthPlanEditBar
+                mode="approve"
+                approve-by="2027-01-31"
+                :to-spend-minor-units="24_413"
+                :processing="false"
+                :can-submit="true"
+            />
+            <MonthPlanEditBar
+                mode="change"
+                :to-spend-minor-units="95_000"
+                :processing="false"
+                :can-submit="true"
+            />
         </section>
 
         <section class="flex flex-col gap-3" aria-labelledby="mp-disabled">
             <h2 id="mp-disabled" class="section-title">Wyłączone</h2>
-            <div class="flex flex-wrap items-center gap-3">
-                <span class="text-destructive text-sm">
-                    {{ t.month_plan.invalid_amounts.replace(':count', '2') }}
-                </span>
-                <Button type="button" variant="brand" disabled>
-                    <Check aria-hidden="true" />
-                    {{ t.month_plan.approve }}
-                </Button>
-            </div>
-            <MonthPlanEditBar :processing="false" :can-submit="false" />
             <MonthPlanEditBar
+                mode="approve"
+                approve-by="2027-01-31"
+                :to-spend-minor-units="null"
+                :processing="false"
+                :can-submit="false"
+                :invalid-count="2"
+            />
+            <MonthPlanEditBar
+                mode="change"
+                :to-spend-minor-units="95_000"
+                :processing="false"
+                :can-submit="false"
+            />
+            <MonthPlanEditBar
+                mode="change"
+                :to-spend-minor-units="null"
                 :processing="false"
                 :can-submit="false"
                 :invalid-count="2"
@@ -817,8 +957,26 @@ const stripMonth = ref(11);
         </section>
 
         <section class="flex flex-col gap-3" aria-labelledby="mp-errors">
-            <h2 id="mp-errors" class="section-title">Błędy w pasie edycji</h2>
+            <h2 id="mp-errors" class="section-title">Błędy w pasie</h2>
             <MonthPlanEditBar
+                mode="approve"
+                approve-by="2027-01-31"
+                :to-spend-minor-units="null"
+                :processing="false"
+                :can-submit="false"
+                :invalid-count="1"
+            />
+            <MonthPlanEditBar
+                mode="approve"
+                approve-by="2027-01-31"
+                :to-spend-minor-units="24_413"
+                :processing="false"
+                :can-submit="true"
+                error="Dodaj co najmniej jedną pozycję planu."
+            />
+            <MonthPlanEditBar
+                mode="change"
+                :to-spend-minor-units="null"
                 :processing="false"
                 :can-submit="false"
                 :invalid-count="1"
@@ -828,13 +986,19 @@ const stripMonth = ref(11);
 
         <section class="flex flex-col gap-3" aria-labelledby="mp-loading">
             <h2 id="mp-loading" class="section-title">Ładowanie</h2>
-            <div class="flex flex-wrap items-center gap-3">
-                <Button type="button" variant="brand" disabled>
-                    <Spinner />
-                    {{ t.month_plan.approve }}
-                </Button>
-            </div>
-            <MonthPlanEditBar :processing="true" :can-submit="true" />
+            <MonthPlanEditBar
+                mode="approve"
+                approve-by="2027-01-31"
+                :to-spend-minor-units="24_413"
+                :processing="true"
+                :can-submit="true"
+            />
+            <MonthPlanEditBar
+                mode="change"
+                :to-spend-minor-units="95_000"
+                :processing="true"
+                :can-submit="true"
+            />
         </section>
 
         <section class="flex flex-col gap-3" aria-labelledby="mp-empty">

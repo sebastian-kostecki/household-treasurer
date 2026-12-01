@@ -25,12 +25,7 @@ class MonthPlanProposal
      */
     private array $memo = [];
 
-    /**
-     * Lazily loaded actuals of every month, per budget side ('current' or 'previous').
-     *
-     * @var array<string, array<int, MonthCategoryActuals>>
-     */
-    private array $actualsMemo = [];
+    private readonly LastPaidAmounts $lastPaidAmounts;
 
     /**
      * @param  array<int, MonthPlan>  $plansByMonth
@@ -48,7 +43,9 @@ class MonthPlanProposal
         private readonly ?Collection $previousCategories,
         private readonly CategoryRhythms $rhythms,
         private readonly ?int $defaultSetAsidePercent,
-    ) {}
+    ) {
+        $this->lastPaidAmounts = new LastPaidAmounts($budget, $previousBudget);
+    }
 
     /**
      * Loads the budget's approved plans, categories and the previous year's
@@ -179,13 +176,14 @@ class MonthPlanProposal
         $source = $this->sourceFor($inPreviousBudget, $month);
         $firstDay = CarbonImmutable::create($budget->year, $month, 1)->startOfDay();
         $amounts = [];
+        $sources = [];
 
         foreach ($categories as $category) {
             if ($category->archived_at !== null && AppDay::of($category->archived_at)->lessThan($firstDay)) {
                 continue;
             }
 
-            $amounts[$category->id] = $this->proposedAmount($inPreviousBudget, $budget, $category, $month, $source);
+            [$amounts[$category->id], $sources[$category->id]] = $this->proposedAmount($inPreviousBudget, $budget, $category, $month, $source);
         }
 
         if ($this->defaultSetAsidePercent !== null) {
@@ -197,10 +195,19 @@ class MonthPlanProposal
                 $amounts,
                 DefaultSetAside::amount($this->defaultSetAsidePercent, $income),
                 setAsideDefault: ['percent' => $this->defaultSetAsidePercent, 'income_minor_units' => $income],
+                proposalSources: $sources,
             );
         }
 
-        return new MonthPlanReading('proposal', null, $amounts, max(0, $source->setAsideMinorUnits ?? 0));
+        return new MonthPlanReading(
+            'proposal',
+            null,
+            $amounts,
+            max(0, $source->setAsideMinorUnits ?? 0),
+            proposalSources: $sources,
+            // After a Draw the proposed 0 is not a copy of the source month (glossary, Set-aside).
+            setAsideSource: $source === null || $source->setAsideMinorUnits < 0 ? null : $this->previousMonthSource($budget, $month, $source),
+        );
     }
 
     private function isPast(int $year, int $month): bool
@@ -225,83 +232,81 @@ class MonthPlanProposal
         return $source->state === 'none' ? null : $source;
     }
 
-    private function proposedAmount(bool $inPreviousBudget, Budget $budget, BudgetLine $category, int $month, ?MonthPlanReading $source): int
+    /**
+     * The proposed amount of a line and where it comes from.
+     *
+     * @return array{int, ProposalSource}
+     */
+    private function proposedAmount(bool $inPreviousBudget, Budget $budget, BudgetLine $category, int $month, ?MonthPlanReading $source): array
     {
         $rhythm = $this->rhythms->rhythmIn($category->category_id, $budget->year, $month);
 
         if ($rhythm === Rhythm::EvenAnnual || $rhythm === Rhythm::Irregular) {
-            return AnnualPlanShare::forMonth($category->planned_amount_minor_units, $month);
+            return $this->annualShare($category, $month);
         }
 
         if ($rhythm === Rhythm::FixedCharge) {
-            $lastPaid = $this->lastPaidAmount($inPreviousBudget, $category, $month);
+            $paidLineId = $month > 1 ? $category->id : $this->matchPreviousCategory($category)?->id;
+            $lastPaid = $this->lastPaidAmounts->before($inPreviousBudget, $month, $paidLineId);
 
             if ($lastPaid !== null) {
-                return $lastPaid;
+                [$year, $paidMonth] = $this->monthBefore($budget, $month);
+
+                return [$lastPaid, ProposalSource::lastPaid($year, $paidMonth, $lastPaid)];
             }
         }
 
         if ($source === null) {
-            return AnnualPlanShare::forMonth($category->planned_amount_minor_units, $month);
+            return $this->annualShare($category, $month);
         }
 
-        if ($month > 1) {
-            return $source->amounts[$category->id] ?? 0;
+        $sourceLineId = $category->id;
+
+        if ($month === 1) {
+            $matched = $this->matchPreviousCategory($category);
+
+            if ($matched === null) {
+                return $this->annualShare($category, $month);
+            }
+
+            $sourceLineId = $matched->id;
         }
 
-        $matched = $this->matchPreviousCategory($category);
+        $amount = $source->amounts[$sourceLineId] ?? null;
 
-        if ($matched === null) {
-            return AnnualPlanShare::forMonth($category->planned_amount_minor_units, $month);
+        if ($amount === null) {
+            return [0, ProposalSource::notInPreviousMonth(...$this->monthBefore($budget, $month))];
         }
 
-        return $source->amounts[$matched->id] ?? 0;
+        return [$amount, $this->previousMonthSource($budget, $month, $source)];
     }
 
     /**
-     * The net actual amount of the previous month (January: December of the same list
-     * Category in the previous Budget in execution) when it had a positive operation and
-     * the net is above 0; otherwise null (ADR-0066, "Fixed Charge Proposal").
+     * @return array{int, ProposalSource}
      */
-    private function lastPaidAmount(bool $inPreviousBudget, BudgetLine $category, int $month): ?int
+    private function annualShare(BudgetLine $category, int $month): array
     {
-        if ($month > 1) {
-            $actuals = $this->actualsOf($inPreviousBudget)[$month - 1] ?? null;
-            $lineId = $category->id;
-        } elseif (! $inPreviousBudget && $this->previousBudget !== null) {
-            $actuals = $this->actualsOf(true)[12] ?? null;
-            $lineId = $this->matchPreviousCategory($category)?->id;
-        } else {
-            return null;
-        }
+        return [
+            AnnualPlanShare::forMonth($category->planned_amount_minor_units, $month),
+            ProposalSource::annualShare($category->planned_amount_minor_units, $month),
+        ];
+    }
 
-        if ($actuals === null || $lineId === null) {
-            return null;
-        }
+    private function previousMonthSource(Budget $budget, int $month, MonthPlanReading $source): ProposalSource
+    {
+        [$year, $sourceMonth] = $this->monthBefore($budget, $month);
 
-        $actual = $actuals->actual($lineId);
-
-        return $actuals->hasPositiveAmount($lineId) && $actual > 0 ? $actual : null;
+        return ProposalSource::previousMonth($year, $sourceMonth, $source->state === 'approved' ? 'approved' : 'proposal');
     }
 
     /**
-     * One query per budget, whatever the number of months read.
+     * The year and month before the month of the Budget: January looks at December of the year before.
      *
-     * @return array<int, MonthCategoryActuals>
+     * @return array{int, int}
      */
-    private function actualsOf(bool $inPreviousBudget): array
+    private function monthBefore(Budget $budget, int $month): array
     {
-        $key = $inPreviousBudget ? 'previous' : 'current';
-
-        if (array_key_exists($key, $this->actualsMemo)) {
-            return $this->actualsMemo[$key];
-        }
-
-        $budget = $inPreviousBudget ? $this->previousBudget : $this->budget;
-
-        return $this->actualsMemo[$key] = $budget === null
-            ? []
-            : MonthCategoryActuals::forMonths($budget, range(1, 12));
+        return $month > 1 ? [$budget->year, $month - 1] : [$budget->year - 1, 12];
     }
 
     /**

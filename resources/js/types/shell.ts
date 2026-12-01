@@ -25,6 +25,7 @@ export type UiTranslations = {
         budget: string;
         categories: string;
         month_plan: string;
+        agenda: string;
         accounts: string;
         term_deposits: string;
         operations: string;
@@ -52,6 +53,7 @@ export type UiTranslations = {
     dashboard: Record<string, string>;
     budget: Record<string, string>;
     month_plan: Record<string, string>;
+    agenda: Record<string, string>;
     reports: Record<string, string>;
     accounts: Record<string, string>;
     categories: Record<string, string>;

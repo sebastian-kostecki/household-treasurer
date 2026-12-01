@@ -2,6 +2,7 @@ import { describe, expect, it } from 'vite-plus/test';
 import { MAX_PLAN_AMOUNT_MINOR_UNITS } from './month-plan-amount';
 import {
     changeModeAmountInputs,
+    isPlanEditedSinceRead,
     matchActualState,
     raisesToActualOnChange,
 } from './month-plan-match-actual';
@@ -31,6 +32,7 @@ function row(overrides: Partial<MonthPlanItem> = {}): MonthPlanItem {
         even_annual_remaining: null,
         approved_minor_units: 10000,
         is_join_candidate: false,
+        proposal_source: null,
         collected: null,
         year_comparison: null,
         ...overrides,
@@ -132,6 +134,53 @@ describe('matchActualState', () => {
         expect(
             matchActualState(row({ actual_minor_units: 10000 }), 10000, true),
         ).toBeNull();
+    });
+});
+
+describe('isPlanEditedSinceRead', () => {
+    const proposal = { editable: true, changing: false };
+    const changeMode = { editable: true, changing: true };
+
+    it('is false for the plan the server read', () => {
+        expect(isPlanEditedSinceRead(row(), 10000, proposal)).toBe(false);
+        expect(isPlanEditedSinceRead(row(), 10000, changeMode)).toBe(false);
+    });
+
+    it('is false without an editable field', () => {
+        expect(
+            isPlanEditedSinceRead(row(), 0, {
+                editable: false,
+                changing: true,
+            }),
+        ).toBe(false);
+    });
+
+    it('is true for another typed amount and for an unreadable one', () => {
+        expect(isPlanEditedSinceRead(row(), 12000, proposal)).toBe(true);
+        expect(isPlanEditedSinceRead(row(), null, proposal)).toBe(true);
+        expect(isPlanEditedSinceRead(row(), null, changeMode)).toBe(true);
+    });
+
+    it('is false for a raised row at its start value in change mode', () => {
+        expect(isPlanEditedSinceRead(row(), 15000, changeMode)).toBe(false);
+    });
+
+    it('is true for a raised row typed to another amount', () => {
+        expect(isPlanEditedSinceRead(row(), 16000, changeMode)).toBe(true);
+    });
+
+    it('is true for the actual amount typed into an editable proposal', () => {
+        expect(isPlanEditedSinceRead(row(), 15000, proposal)).toBe(true);
+    });
+
+    it('is true for a partly paid row set to its actual amount', () => {
+        const partlyPaid = row({
+            rhythm: 'fixed_charge',
+            plan_minor_units: 13514,
+            actual_minor_units: 5695,
+        });
+
+        expect(isPlanEditedSinceRead(partlyPaid, 5695, changeMode)).toBe(true);
     });
 });
 

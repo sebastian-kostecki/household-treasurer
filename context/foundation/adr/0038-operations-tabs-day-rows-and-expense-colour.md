@@ -7,3 +7,5 @@ The three sections are tabs (`SegmentedControl` neutral, each with a count) inst
 This settles points 7 and 8 that ADR-0035 deferred, and it needs no `context/foundation/glossary.md` entry because it changes no rule and no _Avoid_ term. We rejected one dialog for income and expense with a type choice (the add dialogs stay as they are), a day sum computed on the client from the rows of the page (it would miss the rest of a day that crosses a page boundary and would differ from the server under filters), and `amountToneClass` for the day sum (a negative day would turn red without being an overrun).
 
 Superseded in part by ADR-0039: the column header row, the date column, own transfers and capital movements without day rows, the "X z Y" counter and the expense tile in `muted`.
+
+Amended by ADR-0116: „Dochód” → „Przychód”.

@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { router } from '@inertiajs/vue3';
-import { computed, ref } from 'vue';
+import { computed, ref, watch } from 'vue';
 import { Button } from '@/components/ui/button';
 import { useTranslations } from '@/composables/useTranslations';
 import type { MonthStripState } from '@/types/month-plan';
@@ -13,8 +13,14 @@ const props = defineProps<{
     monthStates?: (MonthStripState | null)[];
 }>();
 
+const emit = defineEmits<{
+    /** True from the click on a month until its page has arrived. */
+    loading: [isLoading: boolean];
+}>();
+
 const t = useTranslations();
 const pendingMonth = ref<number | null>(null);
+watch(pendingMonth, (month) => emit('loading', month !== null));
 const displayedMonth = computed(() => pendingMonth.value ?? props.viewedMonth);
 const months = Array.from({ length: 12 }, (_, index) => index + 1);
 

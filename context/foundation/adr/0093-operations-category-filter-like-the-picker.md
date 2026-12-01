@@ -24,3 +24,5 @@ We rejected:
 - making the palette hierarchical too (it is a search, not a pick list).
 
 It changes no rule in `context/foundation/glossary.md` and no _Avoid_ term.
+
+Amended by ADR-0116: „Dochody” → „Przychody”.

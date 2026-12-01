@@ -22,6 +22,7 @@ const MONTH_PLAN_VIEW_FILES = [
     'resources/js/components/BudgetMonthPicker.vue',
     'resources/js/components/SegmentedControl.vue',
     'resources/js/components/MonthPlanEditBar.vue',
+    'resources/js/components/MonthPlanProposalSource.vue',
 ];
 
 const MONTH_PLAN_FORBIDDEN_PATTERNS = [

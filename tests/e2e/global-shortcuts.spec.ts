@@ -6,12 +6,13 @@ import { test, expect, type Page } from '@playwright/test';
 
 // The shortcut listener is attached when the layout mounts, which can happen
 // after `goto` resolves; a key pressed earlier is lost, so repeat the press
-// until the expected navigation happens.
+// until the expected navigation happens. A repeated press cancels the visit
+// still in flight, so each press waits longer than a slow visit takes.
 async function pressUntilUrl(page: Page, key: string, url: RegExp) {
     await expect(async () => {
         await page.keyboard.press(key);
-        await expect(page).toHaveURL(url, { timeout: 1000 });
-    }).toPass({ timeout: 10000 });
+        await expect(page).toHaveURL(url, { timeout: 5000 });
+    }).toPass({ timeout: 20000 });
 }
 
 test('a digit switches the view', async ({ page }) => {
@@ -20,15 +21,14 @@ test('a digit switches the view', async ({ page }) => {
     await pressUntilUrl(page, '2', /\/budget$/);
 });
 
-// Categories sits right after the Budget, so the later views move up by one:
-// the last view, Operations, is 7.
-test('the digit after the Budget opens Kategorie and the last digit Operations', async ({
-    page,
-}) => {
+// The digit is the position of the view in the menu: Categories is 3, Agenda
+// (after the Month Plan) 5 and Operations 8.
+test('a digit opens the view at its position in the menu', async ({ page }) => {
     await page.goto('/dashboard');
 
     await pressUntilUrl(page, '3', /\/categories$/);
-    await pressUntilUrl(page, '7', /\/operations$/);
+    await pressUntilUrl(page, '5', /\/agenda$/);
+    await pressUntilUrl(page, '8', /\/operations$/);
 });
 
 test('a digit typed in the Operations search field stays in the field', async ({

@@ -22,3 +22,5 @@ We rejected:
 - leaving the share unchanged when a comparison is shown (two layouts of one column below 36rem, and the name is cut in the compared table too).
 
 Amended by ADR-0097: the switch has five segments, „Rok | Miesiąc | 12 miesięcy | Trend | Lata” (:5), and `ReportBarChart` with its reserved room `reportChartHeightRem(barCount, compared)` and the `Skeleton` goes away with the bar chart (:7).
+
+Amended by ADR-0116: „Budżet w przygotowaniu” → „Budżet w szkicu”.

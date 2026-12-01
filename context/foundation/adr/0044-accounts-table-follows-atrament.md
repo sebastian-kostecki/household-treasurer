@@ -13,3 +13,5 @@ We rejected the "Kwoty w zł" footer (ADR-0037; one column of amounts does not n
 Superseded in part by ADR-0045: the Switch "Pokaż zarchiwizowane" stands in the title row, and the bank tile shows a short text mark instead of the logo. Superseded in part by ADR-0047: the short marks, the `sm` tile and the conditional Switch.
 
 Superseded in part by ADR-0058: "zł" in each balance of the Accounts table and the missing "Kwoty w zł" footer. Balances carry no unit and the panel has the footer.
+
+Amended by ADR-0116: „z lokatami” → „konta i lokaty”.

@@ -34,3 +34,5 @@ Supersedes in part ADR-0043: the warning card, the panel with tabs and the four 
 Amended by ADR-0066: the `one_off_over_limit` notice (Ponad limit) becomes the over-plan signal of an Even Annual Category against the year; an Irregular Category raises `month_item_over_plan` on a surplus.
 
 Amended by ADR-0090: the kind `collected_not_covered` (label, identity and value in the table above) is added.
+
+Amended by ADR-0116: „Planowane dochody” → „Planowane przychody” and „Dochody” → „Przychody”; „Otwórz budżet” → „Przejdź do budżetu”; „Realizacja” → „Wykonanie”; „Pozostało” → „Pozostały limit” (expense) / „Do zrealizowania” (income).
