@@ -20,6 +20,7 @@ use App\Support\MonthSummary;
 use App\Support\MonthTiming;
 use App\Support\MonthToSpend;
 use App\Support\MonthYearComparison;
+use App\Support\ProposalSource;
 use App\Support\SelectedBudgetYear;
 use App\Support\SpendableLiquidity;
 use Carbon\CarbonImmutable;
@@ -32,6 +33,7 @@ use Inertia\Response;
 
 /**
  * @phpstan-import-type YearComparison from MonthYearComparison
+ * @phpstan-import-type ProposalSourceData from ProposalSource
  */
 class MonthPlanController extends Controller
 {
@@ -139,6 +141,7 @@ class MonthPlanController extends Controller
      *     state: 'proposal'|'approved'|'none',
      *     approved_at: string|null,
      *     can_approve: bool,
+     *     approve_by: string|null,
      *     can_change: bool,
      *     to_spend_minor_units: int|null,
      *     to_spend_income_minor_units: int|null,
@@ -146,6 +149,7 @@ class MonthPlanController extends Controller
      *     month_states: list<'summary'|'approved'|'proposal'|null>,
      *     set_aside_minor_units: int,
      *     set_aside_default: array{percent: int, income_minor_units: int}|null,
+     *     set_aside_source: ProposalSourceData|null,
      *     spendable_liquidity_minor_units: int|null,
      *     month_pace: array{as_of: string, elapsed_day: int, days_in_month: int, pool_plan_minor_units: int, pool_actual_minor_units: int, percent: int|null, is_ahead: bool}|null,
      *     income_items: list<array<string, mixed>>,
@@ -189,6 +193,10 @@ class MonthPlanController extends Controller
             'state' => $reading->state,
             'approved_at' => $reading->approvedAt?->toIso8601String(),
             'can_approve' => $canApprove,
+            // The last day of the viewed month; the browser never computes a deadline (ADR-0109).
+            'approve_by' => $canApprove
+                ? CarbonImmutable::create($budget->year, $month, 1)->endOfMonth()->toDateString()
+                : null,
             'can_change' => $canChange,
             'to_spend_minor_units' => $breakdown['to_spend_minor_units'] ?? null,
             'to_spend_income_minor_units' => $breakdown['income_minor_units'] ?? null,
@@ -196,6 +204,7 @@ class MonthPlanController extends Controller
             'month_states' => $toSpend->proposal->monthStates(),
             'set_aside_minor_units' => $reading->setAsideMinorUnits,
             'set_aside_default' => $reading->setAsideDefault,
+            'set_aside_source' => $reading->setAsideSource?->toArray(),
             'spendable_liquidity_minor_units' => $timing !== 'past' && $reading->state !== 'none'
                 ? SpendableLiquidity::forUser($user)
                 : null,

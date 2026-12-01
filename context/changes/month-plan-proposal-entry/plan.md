@@ -389,10 +389,10 @@ None: no schema change and no data change.
 
 #### Automated
 
-- [x] 1.1 The new spec fails before the fix and passes after it
-- [x] 1.2 The gate passes: npm run e2e:gate
-- [x] 1.3 Vitest passes for month-plan-enter
-- [x] 1.4 The full gate passes: composer ci:check and sloppy ci
+- [x] 1.1 The new spec fails before the fix and passes after it — 00e70d2d
+- [x] 1.2 The gate passes: npm run e2e:gate — 00e70d2d
+- [x] 1.3 Vitest passes for month-plan-enter — 00e70d2d
+- [x] 1.4 The full gate passes: composer ci:check and sloppy ci — 00e70d2d
 
 #### Manual
 
@@ -404,9 +404,9 @@ None: no schema change and no data change.
 
 #### Automated
 
-- [ ] 2.1 Proposal, page and MCP tests pass on PostgreSQL
-- [ ] 2.2 Types pass: npm run build && npm run types:check
-- [ ] 2.3 The full gate passes: composer ci:check, sloppy ci, pint
+- [x] 2.1 Proposal, page and MCP tests pass on PostgreSQL
+- [x] 2.2 Types pass: npm run build && npm run types:check
+- [x] 2.3 The full gate passes: composer ci:check, sloppy ci, pint
 
 ### Phase 3: The approval bar and the ⓘ source hint
 

@@ -1748,6 +1748,101 @@ class MonthPlanPageTest extends TestCase
             );
     }
 
+    public function test_a_proposal_names_the_source_of_its_amounts_and_an_approved_month_names_none(): void
+    {
+        [$user, $budget, $categories] = $this->canonicalBudget();
+        $may = MonthPlan::factory()->for($budget)->create([
+            'month' => 5,
+            'approved_set_aside_minor_units' => 50_000,
+            'current_set_aside_minor_units' => 50_000,
+        ]);
+        MonthPlanItem::factory()->create([
+            'month_plan_id' => $may->id,
+            'budget_line_id' => $categories['food']->id,
+            'approved_amount_minor_units' => 150_000,
+            'current_amount_minor_units' => 150_000,
+        ]);
+        $fromMay = ['kind' => 'previous_month', 'year' => 2026, 'month' => 5, 'from' => 'approved'];
+
+        $this->actingAs($user)
+            ->withSession(['budget_year' => 2026])
+            ->get(route('month-plan'))
+            ->assertOk()
+            ->assertInertia(fn (Assert $page) => $page
+                ->where('monthPlan.state', 'proposal')
+                ->where('monthPlan.expense_items.1.name', 'Jedzenie')
+                ->where('monthPlan.expense_items.1.proposal_source', $fromMay)
+                ->where('monthPlan.set_aside_source', $fromMay),
+            );
+
+        $this->actingAs($user)
+            ->withSession(['budget_year' => 2026])
+            ->get(route('month-plan', ['month' => 5]))
+            ->assertInertia(fn (Assert $page) => $page
+                ->where('monthPlan.state', 'approved')
+                ->where('monthPlan.expense_items.0.name', 'Jedzenie')
+                ->where('monthPlan.expense_items.0.proposal_source', null)
+                ->where('monthPlan.set_aside_source', null)
+                ->where('monthPlan.approve_by', null),
+            );
+    }
+
+    public function test_only_an_approvable_proposal_has_a_date_to_approve_it_by(): void
+    {
+        $this->travelTo('2027-01-10');
+        [$user] = $this->januaryBudget();
+
+        $this->actingAs($user)
+            ->withSession(['budget_year' => 2027])
+            ->get(route('month-plan', ['month' => 1]))
+            ->assertOk()
+            ->assertInertia(fn (Assert $page) => $page
+                ->where('monthPlan.can_approve', true)
+                ->where('monthPlan.approve_by', '2027-01-31'),
+            );
+
+        $this->actingAs($user)
+            ->withSession(['budget_year' => 2027])
+            ->get(route('month-plan', ['month' => 2]))
+            ->assertInertia(fn (Assert $page) => $page
+                ->where('monthPlan.state', 'proposal')
+                ->where('monthPlan.can_approve', false)
+                ->where('monthPlan.approve_by', null),
+            );
+    }
+
+    public function test_the_date_to_approve_by_moves_at_polish_midnight(): void
+    {
+        $this->travelTo('2027-01-31 22:59:59');
+        [$user] = $this->januaryBudget();
+
+        $this->actingAs($user)
+            ->withSession(['budget_year' => 2027])
+            ->get(route('month-plan', ['month' => 1]))
+            ->assertInertia(fn (Assert $page) => $page
+                ->where('monthPlan.can_approve', true)
+                ->where('monthPlan.approve_by', '2027-01-31'),
+            );
+
+        $this->travelTo('2027-01-31 23:00:00');
+
+        $this->actingAs($user)
+            ->withSession(['budget_year' => 2027])
+            ->get(route('month-plan', ['month' => 1]))
+            ->assertInertia(fn (Assert $page) => $page
+                ->where('viewedMonthTiming', 'past')
+                ->where('monthPlan.approve_by', null),
+            );
+
+        $this->actingAs($user)
+            ->withSession(['budget_year' => 2027])
+            ->get(route('month-plan'))
+            ->assertInertia(fn (Assert $page) => $page
+                ->where('viewedMonth', 2)
+                ->where('monthPlan.approve_by', '2027-02-28'),
+            );
+    }
+
     /**
      * @param  array<string, BudgetLine>  $categories
      */
@@ -1794,6 +1889,18 @@ class MonthPlanPageTest extends TestCase
         $this->operation($user, $budget, $categories['gift'], '2026-06-05', 30_000);
 
         return [$user, $budget, $categories];
+    }
+
+    /**
+     * @return array{0: User, 1: Budget}
+     */
+    private function januaryBudget(): array
+    {
+        $user = User::factory()->create();
+        $budget = Budget::factory()->for($user)->execution()->create(['year' => 2027]);
+        BudgetLine::factory()->for($budget)->expense()->create();
+
+        return [$user, $budget];
     }
 
     /**
