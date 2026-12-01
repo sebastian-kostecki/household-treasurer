@@ -19,6 +19,7 @@ use App\Models\User;
 use App\Support\AccountIdentity;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Inertia\Testing\AssertableInertia as Assert;
+use Tests\Support\DecemberFixedCharges;
 use Tests\TestCase;
 
 class DashboardTest extends TestCase
@@ -2005,6 +2006,90 @@ class DashboardTest extends TestCase
             ->get(route('dashboard'))
             ->assertOk()
             ->assertInertia(fn (Assert $page) => $page->where('collected_minor_units', null));
+    }
+
+    public function test_dashboard_sends_the_to_pay_total_of_the_approved_current_month(): void
+    {
+        $this->travelTo('2026-12-10 10:00:00');
+        [$user] = DecemberFixedCharges::create();
+
+        $this->actingAs($user)
+            ->get(route('dashboard'))
+            ->assertOk()
+            ->assertInertia(fn (Assert $page) => $page
+                ->where('month_to_pay', ['state' => 'approved', 'to_pay_minor_units' => 133_787])
+                ->where('month_to_spend', ['state' => 'approved', 'to_spend_minor_units' => -326_473]));
+    }
+
+    public function test_dashboard_to_pay_changes_month_at_the_polish_midnight(): void
+    {
+        [$user] = DecemberFixedCharges::create();
+
+        $this->travelTo('2026-12-31 22:59:59');
+        $this->actingAs($user)
+            ->get(route('dashboard'))
+            ->assertInertia(fn (Assert $page) => $page
+                ->where('month_to_pay', ['state' => 'approved', 'to_pay_minor_units' => 133_787]),
+            );
+
+        $this->travelTo('2026-12-31 23:00:00');
+        $this->actingAs($user)
+            ->get(route('dashboard'))
+            ->assertInertia(fn (Assert $page) => $page
+                ->where('month_to_pay', null),
+            );
+    }
+
+    public function test_dashboard_to_pay_reads_the_proposal_of_an_unapproved_month(): void
+    {
+        $this->travelTo('2026-12-10 10:00:00');
+        [$user, $budget, $lines] = DecemberFixedCharges::create();
+        $budget->monthPlans()->where('month', 12)->sole()->delete();
+        DecemberFixedCharges::pay($user, $budget, $lines['Ubezpieczenia na życie'], '2026-11-05', 5_695);
+
+        $this->actingAs($user)
+            ->get(route('dashboard'))
+            ->assertOk()
+            ->assertInertia(fn (Assert $page) => $page
+                ->where('month_to_pay', ['state' => 'proposal', 'to_pay_minor_units' => 125_968])
+                ->where('month_to_spend', ['state' => 'proposal', 'to_spend_minor_units' => -318_654]));
+    }
+
+    public function test_dashboard_to_pay_ignores_the_selected_budget_year_of_the_session(): void
+    {
+        $this->travelTo('2026-12-10 10:00:00');
+        [$user] = DecemberFixedCharges::create();
+        Budget::factory()->for($user)->execution()->create(['year' => 2025]);
+
+        $this->actingAs($user)
+            ->withSession(['budget_year' => 2025])
+            ->get(route('dashboard'))
+            ->assertOk()
+            ->assertInertia(fn (Assert $page) => $page
+                ->where('month_to_pay', ['state' => 'approved', 'to_pay_minor_units' => 133_787])
+                ->where('month_to_spend', ['state' => 'approved', 'to_spend_minor_units' => -326_473]));
+    }
+
+    public function test_dashboard_has_no_to_pay_without_a_budget_or_with_a_draft(): void
+    {
+        $this->travelTo('2026-12-10 10:00:00');
+        $user = User::factory()->create();
+
+        $this->actingAs($user)
+            ->get(route('dashboard'))
+            ->assertOk()
+            ->assertInertia(fn (Assert $page) => $page
+                ->where('month_to_pay', null)
+                ->where('month_to_spend', null));
+
+        Budget::factory()->for($user)->create(['year' => 2026]);
+
+        $this->actingAs($user)
+            ->get(route('dashboard'))
+            ->assertOk()
+            ->assertInertia(fn (Assert $page) => $page
+                ->where('month_to_pay', null)
+                ->where('month_to_spend', null));
     }
 
     /**

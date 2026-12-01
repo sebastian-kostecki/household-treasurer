@@ -126,6 +126,11 @@ export type DashboardPageProps = {
         state: 'proposal' | 'approved';
         to_spend_minor_units: number;
     } | null;
+    /** The To Pay total of the same month; null exactly when month_to_spend is. */
+    month_to_pay: {
+        state: 'proposal' | 'approved';
+        to_pay_minor_units: number;
+    } | null;
     month_pace: MonthPace | null;
     collected_minor_units: number | null;
     current_month: number | null;

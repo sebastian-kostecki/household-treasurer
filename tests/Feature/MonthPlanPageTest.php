@@ -1130,6 +1130,68 @@ class MonthPlanPageTest extends TestCase
             );
     }
 
+    public function test_a_partly_paid_fixed_charge_is_not_settled_and_counts_as_before(): void
+    {
+        [$user, $budget] = $this->canonicalBudget();
+        $insurance = $this->lifeInsurance($budget);
+        $this->operation($user, $budget, $insurance, '2026-06-10', 5_695);
+
+        $this->actingAs($user)
+            ->withSession(['budget_year' => 2026])
+            ->get(route('month-plan'))
+            ->assertInertia(fn (Assert $page) => $page
+                ->where('monthPlan.expense_items.4.name', 'Ubezpieczenia na życie')
+                ->where('monthPlan.expense_items.4.plan_minor_units', 13_514)
+                ->where('monthPlan.expense_items.4.actual_minor_units', 5_695)
+                ->where('monthPlan.expense_items.4.is_settled', false)
+                ->where('monthPlan.expense_items.4.deviation_minor_units', -7_819)
+                ->where('monthPlan.to_spend_minor_units', 367_305),
+            );
+    }
+
+    public function test_a_partly_paid_fixed_charge_is_not_settled_in_a_closed_month(): void
+    {
+        [$user, $budget] = $this->canonicalBudget();
+        $insurance = $this->lifeInsurance($budget);
+        $plan = MonthPlan::factory()->for($budget)->create(['month' => 3]);
+        MonthPlanItem::query()->create([
+            'month_plan_id' => $plan->id,
+            'budget_line_id' => $insurance->id,
+            'approved_amount_minor_units' => 13_514,
+            'current_amount_minor_units' => 13_514,
+        ]);
+        $this->operation($user, $budget, $insurance, '2026-03-10', 5_695);
+
+        $this->actingAs($user)
+            ->withSession(['budget_year' => 2026])
+            ->get(route('month-plan', ['month' => 3]))
+            ->assertInertia(fn (Assert $page) => $page
+                ->where('viewedMonthTiming', 'past')
+                ->where('monthPlan.expense_items.0.name', 'Ubezpieczenia na życie')
+                ->where('monthPlan.expense_items.0.plan_minor_units', 13_514)
+                ->where('monthPlan.expense_items.0.is_settled', false)
+                ->where('monthPlan.expense_items.0.deviation_minor_units', -7_819),
+            );
+    }
+
+    public function test_a_fixed_charge_paid_and_refunded_in_the_month_is_not_settled(): void
+    {
+        [$user, $budget] = $this->canonicalBudget();
+        $insurance = $this->lifeInsurance($budget);
+        $this->operation($user, $budget, $insurance, '2026-06-10', 13_514);
+        $this->operation($user, $budget, $insurance, '2026-06-11', -13_514);
+
+        $this->actingAs($user)
+            ->withSession(['budget_year' => 2026])
+            ->get(route('month-plan'))
+            ->assertInertia(fn (Assert $page) => $page
+                ->where('monthPlan.expense_items.4.name', 'Ubezpieczenia na życie')
+                ->where('monthPlan.expense_items.4.has_positive_amount', true)
+                ->where('monthPlan.expense_items.4.actual_minor_units', 0)
+                ->where('monthPlan.expense_items.4.is_settled', false),
+            );
+    }
+
     public function test_even_annual_rows_expose_what_is_left_of_the_year_and_the_months_left(): void
     {
         [$user, , $categories] = $this->canonicalBudget();
@@ -1751,6 +1813,16 @@ class MonthPlanPageTest extends TestCase
         $categories['gift']->update(['execution_minor_units' => 30_000]);
 
         return [$user, $budget, $categories];
+    }
+
+    /**
+     * A Fixed Charge whose proposal, without a payment in the month before, is 135,14.
+     */
+    private function lifeInsurance(Budget $budget): BudgetLine
+    {
+        return BudgetLine::factory()->for($budget)->fixedCharge()->create([
+            'name' => 'Ubezpieczenia na życie', 'sort_order' => 4, 'planned_amount_minor_units' => 162_168,
+        ]);
     }
 
     private function operation(User $user, Budget $budget, BudgetLine $category, string $date, int $amount): void

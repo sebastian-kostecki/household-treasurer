@@ -4,12 +4,20 @@ import {
     ChartColumn,
     Landmark,
     LayoutGrid,
+    ListChecks,
     PiggyBank,
     Tags,
     Wallet,
 } from '@lucide/vue';
 import { useTranslations } from '@/composables/useTranslations';
-import { budget, dashboard, monthPlan, operations, reports } from '@/routes';
+import {
+    agenda,
+    budget,
+    dashboard,
+    monthPlan,
+    operations,
+    reports,
+} from '@/routes';
 import { index as accounts } from '@/routes/accounts';
 import { index as categories } from '@/routes/categories';
 import { index as termDeposits } from '@/routes/term-deposits';
@@ -27,6 +35,7 @@ export function useAppViews(): NavItem[] {
         { title: t.nav.budget, href: budget(), icon: PiggyBank },
         { title: t.nav.categories, href: categories(), icon: Tags },
         { title: t.nav.month_plan, href: monthPlan(), icon: CalendarDays },
+        { title: t.nav.agenda, href: agenda(), icon: ListChecks },
         { title: t.nav.accounts, href: accounts(), icon: Wallet },
         { title: t.nav.term_deposits, href: termDeposits(), icon: Landmark },
         { title: t.nav.operations, href: operations(), icon: ArrowLeftRight },

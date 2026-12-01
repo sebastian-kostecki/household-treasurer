@@ -40,12 +40,17 @@ class MonthItemDeviation
     }
 
     /**
-     * A Fixed Charge is paid, or an income received, once it has a positive amount in the month.
-     * Running, Even Annual and Irregular expenses are never settled. Server-only: the live preview does not show it.
+     * A Fixed Charge is paid when it has no To Pay left and something was paid (ADR-0114); an income
+     * is received once it has a positive amount in the month. Running, Even Annual and Irregular
+     * expenses are never settled. Server-only: the live preview does not show it.
      */
-    public static function isSettled(CategoryType $type, ?Rhythm $rhythm, bool $hasPositiveAmount): bool
+    public static function isSettled(CategoryType $type, ?Rhythm $rhythm, int $plan, int $actual, bool $hasPositiveAmount): bool
     {
-        return self::hasSettlementRhythm($type, $rhythm) && $hasPositiveAmount;
+        if ($rhythm === Rhythm::FixedCharge) {
+            return FixedChargeToPay::isPaid($plan, $actual);
+        }
+
+        return $type === CategoryType::Income && $hasPositiveAmount;
     }
 
     /**

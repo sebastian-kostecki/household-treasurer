@@ -5,6 +5,8 @@ paths:
     - 'app/Support/MonthItemDeviation.php'
     - 'app/Support/MonthPaceCalculator.php'
     - 'app/Support/CollectedCalculator.php'
+    - 'app/Support/FixedChargeToPay.php'
+    - 'app/Support/MonthToPay.php'
     - 'resources/js/lib/month-remaining-calculator*.ts'
     - 'resources/js/lib/to-spend-calculator*.ts'
     - 'resources/js/lib/month-item-deviation*.ts'
@@ -19,6 +21,7 @@ paths:
     - 'tests/Unit/MonthItemDeviationTest.php'
     - 'tests/Unit/MonthPaceCalculatorTest.php'
     - 'tests/Unit/CollectedCalculatorTest.php'
+    - 'tests/Unit/FixedChargeToPayTest.php'
     - 'tests/Unit/ToSpendCalculatorParityTest.php'
     - 'tests/Feature/EntryToSpendParityTest.php'
     - 'resources/js/lib/*.parity.test.ts'
@@ -38,6 +41,8 @@ paths:
 | `CollectedCalculator.php`      | `collected-calculator.ts`       | `tests/Unit/CollectedCalculatorTest.php`, `collected-calculator.test.ts`            |
 
 The TS copies exist only where a preview must react before submit: a proposal cannot be saved before approval, and saving a changed approved plan overwrites the final plan, so the month plan page previews To Spend, item deviation and pace live. Compute every new month reading on the server and pass it as a prop; add a TS copy only for a preview that must react before submit, and state that reason in the plan.
+
+To Pay (`FixedChargeToPay`, `MonthToPay`) is server-only with no TS copy (ADR-0114): an edited Month Plan row hides the paid badge instead of recomputing it.
 
 ## The TS copies feed the entry and Import warnings
 

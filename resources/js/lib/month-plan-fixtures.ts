@@ -75,6 +75,35 @@ export const paidBill = item({
     },
 });
 
+/** Fixed Charge paid in part, more than 10% short: not paid (ADR-0114). */
+export const partlyPaidBill = item({
+    category_id: 30,
+    group_id: 101,
+    sort_order: 30,
+    name: 'Ubezpieczenia na życie',
+    rhythm: 'fixed_charge',
+    plan_minor_units: 13_514,
+    actual_minor_units: 5_695,
+    has_positive_amount: true,
+    deviation_minor_units: -7_819,
+    approved_minor_units: 13_514,
+});
+
+/** Overpaid Fixed Charge: change mode raises it to the actual amount. */
+export const overpaidBill = item({
+    category_id: 31,
+    sort_order: 25,
+    name: 'Prąd',
+    rhythm: 'fixed_charge',
+    plan_minor_units: 18_000,
+    actual_minor_units: 21_500,
+    has_positive_amount: true,
+    deviation_minor_units: 3_500,
+    is_over_plan: true,
+    is_settled: true,
+    approved_minor_units: 18_000,
+});
+
 export const settledIncome = item({
     category_id: 3,
     group_id: 201,
@@ -459,6 +488,7 @@ export const incomeRows: MonthPlanItem[] = [settledIncome, waitingIncome];
 export const expenseRows: MonthPlanItem[] = [
     runningExpense,
     paidBill,
+    partlyPaidBill,
     overPlanExpense,
     longNameExpense,
     fixedChargeUnpaid,

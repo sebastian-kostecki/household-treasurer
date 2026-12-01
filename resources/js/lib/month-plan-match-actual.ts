@@ -38,6 +38,29 @@ export function changeModeAmountInputs(
 }
 
 /**
+ * Whether the shown plan no longer is the one the server read the row's paid
+ * state against (ADR-0114). `editable` is false for a read table and for a row
+ * without a plan field. A row that change mode raised and that still holds its
+ * start value counts as not edited: a plan equal to a positive paid amount is
+ * paid. An unreadable plan (null) counts as edited.
+ */
+export function isPlanEditedSinceRead(
+    row: MonthPlanItem,
+    typedPlan: number | null,
+    { editable, changing }: { editable: boolean; changing: boolean },
+): boolean {
+    if (!editable || typedPlan === row.plan_minor_units) {
+        return false;
+    }
+
+    return !(
+        changing &&
+        raisesToActualOnChange(row) &&
+        typedPlan === row.actual_minor_units
+    );
+}
+
+/**
  * Always null for an irregular row (ADR-0066).
  *
  * 'offer': the button "plan = actual" (expense with a field, readable amount

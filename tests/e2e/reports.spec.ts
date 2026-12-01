@@ -1,5 +1,5 @@
 // E2E test: the „Raporty” view (S-28, FR-014, FR-015).
-// Risk it protects: the report is not reachable (menu or shortcut 8), the
+// Risk it protects: the report is not reachable (menu or shortcut 9), the
 // Ranking lists do not render in the browser, the period switch does not reach
 // the URL (?month=N), the Ranking mode (?ranking=groups) is lost on a period
 // change, a collapsed group still shows its Categories, or changing the budget
@@ -108,7 +108,7 @@ async function deleteOperation(
     await expect(page.getByText(description, { exact: true })).toBeHidden();
 }
 
-test('shortcut 8 opens Raporty with the measures and both Ranking lists with share bars', async ({
+test('shortcut 9 opens Raporty with the measures and both Ranking lists with share bars', async ({
     page,
 }) => {
     // Two operations are added and two deleted through the UI around the
@@ -128,7 +128,7 @@ test('shortcut 8 opens Raporty with the measures and both Ranking lists with sha
 
             // The listener is attached when the layout mounts; repeat the press.
             await expect(async () => {
-                await page.keyboard.press('8');
+                await page.keyboard.press('9');
                 await expect(page).toHaveURL(/\/reports$/, { timeout: 1000 });
             }).toPass({ timeout: 10000 });
 

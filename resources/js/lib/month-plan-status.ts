@@ -19,6 +19,8 @@ export type MonthItemStatusContext = {
     planMinorUnits: number | null;
     /** A past month with a summary: nothing is still due or awaited. */
     isClosed: boolean;
+    /** The typed plan differs from the plan the server read (`isPlanEditedSinceRead`). */
+    planEdited: boolean;
 };
 
 /**
@@ -28,7 +30,9 @@ export type MonthItemStatusContext = {
  * plan wins over "paid"; a running, even annual or irregular expense within plan has no badge (an
  * irregular one is over plan only by its surplus over the Collected); nothing
  * planned and nothing settled has no badge; a closed month says "niezapłacone"
- * or "nie wpłynęło" instead of "do zapłaty" or "czeka".
+ * or "nie wpłynęło" instead of "do zapłaty" or "czeka". A Fixed Charge whose
+ * plan was edited has no paid or due badge until it is saved, because
+ * `is_settled` was read against the old plan (ADR-0114).
  */
 export function monthItemStatus(
     row: Pick<MonthPlanItem, 'type' | 'rhythm' | 'is_settled'>,
@@ -36,6 +40,10 @@ export function monthItemStatus(
 ): MonthItemStatus | null {
     if (row.type === 'expense' && context.overPlan) {
         return { key: 'status_over_plan', variant: 'destructive-soft' };
+    }
+
+    if (row.rhythm === 'fixed_charge' && context.planEdited) {
+        return null;
     }
 
     if (!row.is_settled && context.planMinorUnits === 0) {

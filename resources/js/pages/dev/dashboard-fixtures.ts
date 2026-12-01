@@ -154,6 +154,7 @@ const defaultProps: DashboardPageProps = {
         },
     ],
     month_to_spend: { state: 'approved', to_spend_minor_units: 154000 },
+    month_to_pay: { state: 'approved', to_pay_minor_units: 133_787 },
     month_pace: {
         as_of: '2026-09-23',
         elapsed_day: 23,
@@ -197,6 +198,7 @@ const zeroAmountsProps: DashboardPageProps = {
     total_funds_minor_units: 0,
     dashboardNotices: [],
     month_to_spend: { state: 'proposal', to_spend_minor_units: 0 },
+    month_to_pay: { state: 'proposal', to_pay_minor_units: 0 },
     month_pace: {
         as_of: '2026-09-23',
         elapsed_day: 23,
@@ -311,6 +313,7 @@ const emptyNewUserProps: DashboardPageProps = {
     waiting_budget_year: null,
     dashboardNotices: [],
     month_to_spend: null,
+    month_to_pay: null,
     month_pace: null,
     collected_minor_units: null,
     current_month: null,
@@ -651,6 +654,8 @@ const monthStartProps: DashboardPageProps = {
 
 const monthEndProps: DashboardPageProps = {
     ...defaultProps,
+    // Every Fixed Charge of the month is paid.
+    month_to_pay: { state: 'approved', to_pay_minor_units: 0 },
     month_pace: {
         ...defaultProps.month_pace!,
         as_of: '2026-09-30',
@@ -673,6 +678,7 @@ const paceUnknownProps: DashboardPageProps = {
 const noMonthPlanProps: DashboardPageProps = {
     ...defaultProps,
     month_to_spend: null,
+    month_to_pay: null,
     month_pace: null,
     collected_minor_units: null,
 };

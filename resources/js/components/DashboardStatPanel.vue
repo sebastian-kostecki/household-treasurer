@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { Form } from '@inertiajs/vue3';
+import { Form, Link } from '@inertiajs/vue3';
 import { ArrowRight } from '@lucide/vue';
 import { computed } from 'vue';
 import BudgetController from '@/actions/App/Http/Controllers/BudgetController';
@@ -9,6 +9,7 @@ import { Button } from '@/components/ui/button';
 import { useTranslations } from '@/composables/useTranslations';
 import { amountToneClass } from '@/lib/amount-tone';
 import { formatMoney } from '@/lib/format';
+import { agenda } from '@/routes';
 import type { MonthPace } from '@/types/month-plan';
 
 const props = defineProps<{
@@ -17,6 +18,10 @@ const props = defineProps<{
     monthToSpend: {
         state: 'proposal' | 'approved';
         to_spend_minor_units: number;
+    } | null;
+    monthToPay: {
+        state: 'proposal' | 'approved';
+        to_pay_minor_units: number;
     } | null;
     monthPace: MonthPace | null;
     collectedMinorUnits: number | null;
@@ -32,7 +37,7 @@ const emit = defineEmits<{
 
 const t = useTranslations();
 
-const monthToSpendLabel = computed(() => {
+function withMonthName(label: string): string {
     if (props.currentMonth === null) {
         return '';
     }
@@ -41,8 +46,8 @@ const monthToSpendLabel = computed(() => {
         t.budget[`month_name_${props.currentMonth}` as keyof typeof t.budget] ??
         '';
 
-    return t.dashboard.month_to_spend.replace(':month', monthName);
-});
+    return label.replace(':month', monthName);
+}
 
 const monthDays = computed(() => {
     const pace = props.monthPace;
@@ -73,9 +78,17 @@ const metrics = computed<StatPanelMetric[]>(() => {
     if (props.monthToSpend !== null) {
         list.push({
             id: 'to-spend',
-            label: monthToSpendLabel.value,
+            label: withMonthName(t.dashboard.month_to_spend),
             value: formatMoney(props.monthToSpend.to_spend_minor_units),
             toneClass: amountToneClass(props.monthToSpend.to_spend_minor_units),
+        });
+    }
+
+    if (props.monthToPay !== null) {
+        list.push({
+            id: 'to-pay',
+            label: withMonthName(t.dashboard.month_to_pay),
+            value: formatMoney(props.monthToPay.to_pay_minor_units),
         });
     }
 
@@ -151,6 +164,30 @@ const metrics = computed<StatPanelMetric[]>(() => {
                         <ArrowRight class="size-3" aria-hidden="true" />
                     </Button>
                 </Form>
+            </div>
+        </template>
+        <template #label-extra-to-pay>
+            <Badge
+                v-if="monthToPay?.state === 'proposal'"
+                variant="outline"
+                class="tracking-normal normal-case"
+            >
+                {{ t.month_plan.state_proposal }}
+            </Badge>
+        </template>
+        <template #footer-to-pay>
+            <div class="stat-panel-footer-line meta">
+                <Button
+                    as-child
+                    variant="link"
+                    size="sm"
+                    class="h-auto gap-1 p-0 text-xs has-[>svg]:px-0"
+                >
+                    <Link :href="agenda()">
+                        {{ t.nav.agenda }}
+                        <ArrowRight class="size-3" aria-hidden="true" />
+                    </Link>
+                </Button>
             </div>
         </template>
     </StatPanel>
