@@ -1,0 +1,12 @@
+---
+change_id: one-ui-name-per-concept
+title: One ui name per concept
+status: implementing
+created: 2026-12-01
+updated: 2026-12-01
+archived_at: null
+---
+
+## Notes
+
+<!-- Free-form notes for this change: links, ad-hoc context, decisions that don't belong in research/frame/plan. -->

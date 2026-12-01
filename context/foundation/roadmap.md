@@ -43,7 +43,7 @@ The user cannot see in one place what is still to pay this month, and has no pla
 
 | ID   | Change ID                       | Outcome (user can …)                                                                                                   | Prerequisites          | PRD refs                                | Status   |
 | ---- | ------------------------------- | ---------------------------------------------------------------------------------------------------------------------- | ---------------------- | --------------------------------------- | -------- |
-| F-11 | one-ui-name-per-concept         | (foundation) the glossary records one Polish UI name per concept (F-11, #309)                                          | —                      | FR-012                                  | ready    |
+| F-11 | one-ui-name-per-concept         | (foundation) the glossary records one Polish UI name per concept (F-11, #309)                                          | —                      | FR-012                                  | in-progress |
 | F-12 | agenda-to-pay-decision          | (foundation) a glossary entry and a new ADR define Agenda and the To Pay reading of a Fixed Charge (10% rule)         | —                      | FR-001, Business Logic Changes          | done |
 | F-13 | planned-purchase-decision       | (foundation) a glossary entry and a new ADR define the planned purchase and its effect on the Proposal and on Irregular | F-12                   | FR-005, FR-006, Business Logic Changes  | ready    |
 | F-10 | month-plan-row-decision         | (foundation) a new ADR changing ADR-0060 decides what a Month Plan row shows, purchases included (F-10, #308)          | F-13                   | FR-017                                  | proposed |
@@ -97,7 +97,7 @@ Foundations below assume these are present and do NOT re-scaffold them.
 - **Unknowns:**
   - „Faktycznie” or „Wydane” for the actual amount of the month, and the other names on the list (PRD Open Question 1). — Owner: user. Block: no (this is the content of the decision).
 - **Risk:** Documents only; it ships in 1.7.0 but changes no view, because Agenda is built on today's names and S-51 renames everything at once (FR-012).
-- **Status:** ready
+- **Status:** in-progress
 
 ### F-12: Agenda and To Pay
 
