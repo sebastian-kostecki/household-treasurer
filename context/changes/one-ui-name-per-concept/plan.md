@@ -400,11 +400,11 @@ None. No stored data, prop, route or translation key changes.
 
 #### Automated
 
-- [x] 2.1 PRD Open Question 1 cites the ADR
-- [x] 2.2 No „rachunki do zapłaty” left in the PRD and roadmap
-- [x] 2.3 The roadmap points F-11 and S-51 at the ADR
-- [x] 2.4 The code map still matches the code
-- [x] 2.5 Only documents under context/ changed
+- [x] 2.1 PRD Open Question 1 cites the ADR — 3c20651d
+- [x] 2.2 No „rachunki do zapłaty” left in the PRD and roadmap — 3c20651d
+- [x] 2.3 The roadmap points F-11 and S-51 at the ADR — 3c20651d
+- [x] 2.4 The code map still matches the code — 3c20651d
+- [x] 2.5 Only documents under context/ changed — 3c20651d
 
 #### Manual
 
