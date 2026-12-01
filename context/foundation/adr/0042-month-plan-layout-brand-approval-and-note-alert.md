@@ -9,3 +9,5 @@ The page layout is: a `StatPanel` with To Spend, its two components (income and 
 We rejected plan sums as the Income and Expenses measures (the equation in the To Spend caption would stop adding up), the edit bar at the top as in the mockup (saving falls out of reach on a long table), a separate Notice component (two warning components), an "N% of plan" status (a new number in the logic pair), a past month with only the summary (the category view is lost) and "Dodaj operację" in this view (a separate change).
 
 Superseded in part by ADR-0060: the Month Plan table has a column "Zatwierdzony" before "Plan" with a direction arrow, and the caption of the approved amount ("Zatwierdzono: …") is gone.
+
+Amended by ADR-0116: the bottom bar is shown also for an approvable Proposal, not only in change mode, and „Zatwierdź” stands in it instead of the title row; Enter never submits the Month Plan.

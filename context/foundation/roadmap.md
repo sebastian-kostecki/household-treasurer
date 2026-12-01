@@ -50,7 +50,7 @@ The user cannot see in one place what is still to pay this month, and has no pla
 | S-61 | agenda-to-pay                   | see in „Agenda” and on a Dashboard tile which Fixed Charges are paid and which are „do zapłaty”, with the total        | F-12                   | US-01, FR-001, FR-002, FR-018           | done        |
 | S-59 | security-and-phone-copy-fixes   | read Polish security sections, a phone menu without key hints, readable Budget headers and a clear „Usuń konto”        | —                      | FR-014                                  | done        |
 | S-60 | reduced-motion-dialogs          | close dialogs without animation when reduced motion is set; browser tests stop waiting for animations (#277)           | —                      | FR-015                                  | done        |
-| S-50 | month-plan-proposal-entry       | fill a Proposal with Enter between fields, see where amounts come from, approve only in a sticky bar with To Spend     | —                      | FR-013                                  | ready    |
+| S-50 | month-plan-proposal-entry       | fill a Proposal with Enter between fields, see where amounts come from, approve only in a sticky bar with To Spend     | —                      | FR-013                                  | in-progress |
 | S-62 | planned-purchase-list           | add, edit and delete planned purchases, see them by month and on the month's „to pay” list with two totals            | F-13, S-61             | US-02, FR-003, FR-004, FR-007, FR-010, FR-020 | proposed |
 | S-63 | purchase-in-month-plan-proposal | see a month's purchases in its Proposal on their Category, or against Collected on an Irregular Category               | S-62                   | US-02, FR-005, FR-013, FR-017, FR-018   | proposed |
 | S-64 | purchase-in-approved-plan       | answer „Dodać do planu?” / „Zdjąć z planu?” for a purchase in a month whose plan is approved                            | S-63                   | FR-006, FR-018                          | proposed |
@@ -191,7 +191,7 @@ Foundations below assume these are present and do NOT re-scaffold them.
 - **Unknowns:**
   - Does Enter in a Proposal amount field approve the plan today (PRD Open Question 3)? — Owner: plan (reproduce with a test first). Block: no.
 - **Risk:** In 1.7.0 because it protects the December and January approvals around the year turn; the „where from” hint learns purchases only in S-63.
-- **Status:** ready
+- **Status:** in-progress
 
 ### S-62: Planned purchase list
 

@@ -403,6 +403,8 @@ const expenseRowsEmpty = computed(
                         class="cell-input"
                         inputmode="decimal"
                         autocomplete="off"
+                        enterkeyhint="next"
+                        data-plan-amount
                         :aria-label="t.month_plan.set_aside_amount"
                         :aria-invalid="setAsideFlagged ? 'true' : undefined"
                         :aria-describedby="setAsideDescribedBy"

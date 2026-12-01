@@ -41,6 +41,7 @@ import {
     unreadableGroupIds,
     withoutUnreadableGroups,
 } from '@/lib/month-plan-groups';
+import { nextPlanAmountIndex } from '@/lib/month-plan-enter';
 import { monthItemStatus } from '@/lib/month-plan-status';
 import { toSpendBreakdown } from '@/lib/to-spend-calculator';
 import { budget as budgetRoute, monthPlan as monthPlanRoute } from '@/routes';
@@ -566,6 +567,46 @@ function touchAmount(categoryId: number): void {
     touchedAmounts.value[categoryId] = true;
 }
 
+/**
+ * Enter never submits the Month Plan, because approval cannot be undone; in an
+ * amount field it moves to the next visible one (ADR-0116).
+ */
+function onFormKeydown(event: KeyboardEvent): void {
+    const field = event.target;
+
+    if (
+        event.key !== 'Enter' ||
+        event.isComposing ||
+        !(field instanceof HTMLInputElement) ||
+        field.type !== 'text'
+    ) {
+        return;
+    }
+
+    event.preventDefault();
+
+    const amountFields = Array.from(
+        (event.currentTarget as HTMLElement).querySelectorAll<HTMLInputElement>(
+            'input[data-plan-amount]',
+        ),
+    );
+    const from = amountFields.indexOf(field);
+
+    if (from === -1) {
+        return;
+    }
+
+    const next = nextPlanAmountIndex(
+        amountFields.map((input) => input.getClientRects().length > 0),
+        from,
+    );
+
+    if (next !== null) {
+        amountFields[next].focus();
+        amountFields[next].select();
+    }
+}
+
 const toSpendLabel = computed<'live' | 'final' | 'default'>(() => {
     if (props.monthPlan?.summary) {
         return 'final';
@@ -612,6 +653,7 @@ const toSpendLabel = computed<'live' | 'final' | 'default'>(() => {
             v-bind="formBinding"
             v-slot="{ errors, processing }"
             class="flex flex-col gap-4 md:gap-5"
+            @keydown="onFormKeydown"
             @success="stopChanging"
         >
             <MonthPlanTitleRow

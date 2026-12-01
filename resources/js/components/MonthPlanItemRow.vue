@@ -241,6 +241,8 @@ const deviationClass = computed(() =>
                 class="cell-input"
                 inputmode="decimal"
                 autocomplete="off"
+                enterkeyhint="next"
+                data-plan-amount
                 :aria-label="`${t.month_plan.plan}: ${row.name}`"
                 :aria-invalid="invalid ? 'true' : undefined"
                 :aria-describedby="invalid ? amountErrorId : undefined"
