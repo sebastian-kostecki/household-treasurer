@@ -2,7 +2,7 @@
 # Implementation Review: Month Plan Proposal entry and the approval bar (S-50)
 
 - **Plan**: context/changes/month-plan-proposal-entry/plan.md
-- **Scope**: Full plan (`dc62249c..4b433682`)
+- **Scope**: Full plan (`ffd1209b..c18984cb`)
 - **Reviewed phases**: 1, 2, 3
 - **Date**: 2026-12-01
 - **Verdict**: NEEDS ATTENTION
@@ -26,7 +26,7 @@
 - PostgreSQL (`MonthPlanProposalTest`, `MonthPlanPageTest`, `Mcp/MonthPlanToolTest`, `MonthPlanHardcodedUiTest`, `DevMonthPlanSinkTest`): 138 passed.
 - `npm run e2e:gate`: 9 passed.
 - `composer ci:check`: 2279 passed, 4 skipped. `vendor/bin/sloppy ci`: nothing at high or above. Pint: pass.
-- Step 1.1 „fails before the fix” was not repeated; the evidence is the message of commit `00e70d2d`.
+- Step 1.1 „fails before the fix” was not repeated; the evidence is the message of commit `c1f722a0`.
 - Manual rows 1.5–1.7 and 3.6–3.9 are all pending (none ticked, so none ticked without evidence). The plan asked for a pause after Phase 1; the unattended run did not make it.
 
 No path was found that approves or saves a Month Plan without activating the bar button. This comes from reading every control rendered inside the form and the Enter handler, plus the gate spec.

@@ -406,10 +406,10 @@ Changes decided in the triage of `reviews/impl-review.md`; they replace the matc
 
 #### Automated
 
-- [x] 1.1 The new spec fails before the fix and passes after it — 00e70d2d
-- [x] 1.2 The gate passes: npm run e2e:gate — 00e70d2d
-- [x] 1.3 Vitest passes for month-plan-enter — 00e70d2d
-- [x] 1.4 The full gate passes: composer ci:check and sloppy ci — 00e70d2d
+- [x] 1.1 The new spec fails before the fix and passes after it — c1f722a0
+- [x] 1.2 The gate passes: npm run e2e:gate — c1f722a0
+- [x] 1.3 Vitest passes for month-plan-enter — c1f722a0
+- [x] 1.4 The full gate passes: composer ci:check and sloppy ci — c1f722a0
 
 #### Manual
 
@@ -421,19 +421,19 @@ Changes decided in the triage of `reviews/impl-review.md`; they replace the matc
 
 #### Automated
 
-- [x] 2.1 Proposal, page and MCP tests pass on PostgreSQL — 557a4c02
-- [x] 2.2 Types pass: npm run build && npm run types:check — 557a4c02
-- [x] 2.3 The full gate passes: composer ci:check, sloppy ci, pint — 557a4c02
+- [x] 2.1 Proposal, page and MCP tests pass on PostgreSQL — 1ad7abf0
+- [x] 2.2 Types pass: npm run build && npm run types:check — 1ad7abf0
+- [x] 2.3 The full gate passes: composer ci:check, sloppy ci, pint — 1ad7abf0
 
 ### Phase 3: The approval bar and the ⓘ source hint
 
 #### Automated
 
-- [x] 3.1 Vitest passes for the source text and the UI contract — 91f736dd
-- [x] 3.2 The gate spec passes: npm run e2e:gate — 91f736dd
-- [x] 3.3 The UI guards pass: check:ui and MonthPlanHardcodedUiTest — 91f736dd
-- [x] 3.4 Kitchen sink test passes — 91f736dd
-- [x] 3.5 The full gate passes: composer ci:check and sloppy ci — 91f736dd
+- [x] 3.1 Vitest passes for the source text and the UI contract — 6070b6e7
+- [x] 3.2 The gate spec passes: npm run e2e:gate — 6070b6e7
+- [x] 3.3 The UI guards pass: check:ui and MonthPlanHardcodedUiTest — 6070b6e7
+- [x] 3.4 Kitchen sink test passes — 6070b6e7
+- [x] 3.5 The full gate passes: composer ci:check and sloppy ci — 6070b6e7
 
 #### Manual
 
