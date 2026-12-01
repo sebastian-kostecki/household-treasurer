@@ -8,6 +8,7 @@ use Carbon\CarbonImmutable;
 
 /**
  * @phpstan-import-type YearComparison from MonthYearComparison
+ * @phpstan-import-type ProposalSourceData from ProposalSource
  *
  * @phpstan-type MonthPlanRow array{
  *     category_id: int,
@@ -32,6 +33,7 @@ use Carbon\CarbonImmutable;
  *     even_annual_remaining: array{available_limit_minor_units: int, months_left: int}|null,
  *     approved_minor_units: int|null,
  *     is_join_candidate: bool,
+ *     proposal_source: ProposalSourceData|null,
  *     collected: array{start_minor_units: int, end_minor_units: int}|null,
  *     year_comparison: YearComparison|null,
  * }
@@ -66,6 +68,7 @@ final class MonthPlanItemRow
             'in_plan' => array_key_exists($category->id, $toSpend->reading->amounts),
             'approved_minor_units' => $toSpend->reading->approvedAmounts[$category->id] ?? null,
             'is_join_candidate' => $isJoinCandidate,
+            'proposal_source' => ($toSpend->reading->proposalSources[$category->id] ?? null)?->toArray(),
             'deviation_minor_units' => MonthItemDeviation::deviationMinorUnits(
                 $category->category->type,
                 $rhythm,

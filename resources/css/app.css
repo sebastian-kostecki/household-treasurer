@@ -875,14 +875,25 @@
         @apply bg-muted rounded-md px-3 py-2 text-sm break-words whitespace-pre-line;
     }
 
-    /* Komórka planu na zwykłym <input> (mockup Atrament → Plan miesiąca, ADR-0042). */
+    /* Komórka planu na zwykłym <input> (mockup Atrament → Plan miesiąca, ADR-0042). Margines przewijania
+       (też na `.month-plan-source`) trzyma kontrolkę z fokusem nad pasem; poniżej `xl` pas się łamie (ADR-0117). */
     .cell-input {
-        @apply amount border-input bg-card focus-visible:outline-ring aria-invalid:border-destructive h-7 w-full rounded-sm border px-2 text-right outline-none focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-solid;
+        @apply amount border-input bg-card focus-visible:outline-ring aria-invalid:border-destructive h-7 w-full scroll-mb-56 rounded-sm border px-2 text-right outline-none focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-solid xl:scroll-mb-28;
     }
 
-    /* Pas edycji planu: przyklejony do dołu widoku (ADR-0042). */
+    /* Pas planu miesiąca (zatwierdzenie i edycja): przyklejony do dołu widoku (ADR-0042, ADR-0117). */
     .month-plan-editbar {
         @apply bg-primary text-primary-foreground sticky bottom-0 z-10 flex flex-wrap items-center gap-3 rounded-lg px-4 py-2;
+    }
+
+    /* Ujemne „Do wydania” na pasie: `destructive` nie jest czytelny na `primary`, więc stoi na `destructive-soft` (ADR-0117). */
+    .month-plan-editbar-negative {
+        @apply bg-destructive-soft text-destructive rounded-sm px-1.5 py-0.5;
+    }
+
+    /* Komórka planu z ⓘ źródła kwoty: poniżej `xl` ikona w linii podpisu, od `xl` obok kwoty (ADR-0117). */
+    .month-plan-cell-plan-sourced {
+        @apply flex flex-wrap items-baseline justify-end gap-x-1;
     }
 
     /* Kropka stanu miesiąca pod etykietą w pasku miesięcy. */
@@ -1059,6 +1070,11 @@
     /* Action icon with a 24 px hit area (WCAG 2.5.8); the negative margin keeps the caption line height (ADR-0062). */
     .month-plan-match-actual {
         @apply -m-1 inline-flex size-6 shrink-0 items-center justify-center self-center rounded-sm;
+    }
+
+    /* ⓘ at a proposed amount: a 24 px hit area (WCAG 2.5.8), like `.month-plan-match-actual` (ADR-0117). */
+    .month-plan-source {
+        @apply -m-1 inline-flex size-6 shrink-0 scroll-mb-56 items-center justify-center self-center rounded-sm xl:scroll-mb-28;
     }
 
     .month-plan-cell-deviation {

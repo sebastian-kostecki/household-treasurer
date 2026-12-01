@@ -32,6 +32,7 @@ function row(overrides: Partial<MonthPlanItem> = {}): MonthPlanItem {
         even_annual_remaining: null,
         approved_minor_units: 10000,
         is_join_candidate: false,
+        proposal_source: null,
         collected: null,
         year_comparison: null,
         ...overrides,

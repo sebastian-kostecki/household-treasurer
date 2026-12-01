@@ -606,6 +606,207 @@ class MonthPlanProposalTest extends TestCase
         $this->assertSame(90_000, $proposal->reading(1)->setAsideMinorUnits);
     }
 
+    public function test_a_fixed_charge_paid_in_the_previous_month_names_the_last_payment(): void
+    {
+        $budget = $this->budget(2026);
+        $phone = $this->fixedCharge($budget, 18_000);
+        $this->approve($budget, 10, [$phone->id => 18_000]);
+        $this->pay($budget, $phone, '2026-10-14', 17_215);
+
+        $reading = MonthPlanProposal::forBudget($budget, $this->day(2026, 11, 10))->reading(11);
+
+        $this->assertSame(
+            ['kind' => 'last_paid', 'year' => 2026, 'month' => 10, 'amount_minor_units' => 17_215],
+            $reading->proposalSources[$phone->id]->toArray(),
+        );
+    }
+
+    public function test_a_fixed_charge_of_january_paid_in_december_names_the_payment_of_the_previous_year(): void
+    {
+        $previous = $this->budget(2026);
+        $previousPhone = $this->fixedCharge($previous, 18_000);
+        $this->pay($previous, $previousPhone, '2026-12-14', 17_215);
+        $budget = $this->budget(2027);
+        $phone = $this->fixedCharge($budget, 18_000, ['category_id' => $previousPhone->category_id]);
+
+        $reading = MonthPlanProposal::forBudget($budget, $this->day(2026, 12, 20))->reading(1);
+
+        $this->assertSame(
+            ['kind' => 'last_paid', 'year' => 2026, 'month' => 12, 'amount_minor_units' => 17_215],
+            $reading->proposalSources[$phone->id]->toArray(),
+        );
+    }
+
+    public function test_a_fixed_charge_without_a_payment_names_the_approved_previous_month(): void
+    {
+        $budget = $this->budget(2026);
+        $phone = $this->fixedCharge($budget, 18_000);
+        $this->approve($budget, 10, [$phone->id => 17_000]);
+
+        $reading = MonthPlanProposal::forBudget($budget, $this->day(2026, 11, 10))->reading(11);
+
+        $this->assertSame(
+            ['kind' => 'previous_month', 'year' => 2026, 'month' => 10, 'from' => 'approved'],
+            $reading->proposalSources[$phone->id]->toArray(),
+        );
+    }
+
+    public function test_a_running_category_names_the_approved_or_proposed_month_it_copies(): void
+    {
+        $budget = $this->budget(2026);
+        $food = $this->food($budget);
+        $this->approve($budget, 10, [$food->id => 9_000]);
+
+        $proposal = MonthPlanProposal::forBudget($budget, $this->day(2026, 11, 10));
+
+        $this->assertSame([], $proposal->reading(10)->proposalSources);
+        $this->assertSame(
+            ['kind' => 'previous_month', 'year' => 2026, 'month' => 10, 'from' => 'approved'],
+            $proposal->reading(11)->proposalSources[$food->id]->toArray(),
+        );
+        $this->assertSame(
+            ['kind' => 'previous_month', 'year' => 2026, 'month' => 11, 'from' => 'proposal'],
+            $proposal->reading(12)->proposalSources[$food->id]->toArray(),
+        );
+    }
+
+    public function test_even_annual_and_irregular_categories_name_the_annual_share_with_the_december_remainder(): void
+    {
+        $budget = $this->budget(2026);
+        $retreat = BudgetLine::factory()->for($budget)->evenAnnual()->create(['name' => 'Rekolekcje', 'planned_amount_minor_units' => 238_000]);
+        $service = BudgetLine::factory()->for($budget)->irregular()->create(['name' => 'Serwis', 'planned_amount_minor_units' => 180_000]);
+        $this->approve($budget, 10, [$retreat->id => 77_000, $service->id => 77_000]);
+
+        $proposal = MonthPlanProposal::forBudget($budget, $this->day(2026, 11, 10));
+
+        foreach ([[$retreat, 238_000], [$service, 180_000]] as [$line, $annual]) {
+            $this->assertSame(
+                ['kind' => 'annual_share', 'annual_minor_units' => $annual, 'december_remainder' => false],
+                $proposal->reading(11)->proposalSources[$line->id]->toArray(),
+            );
+            $this->assertSame(
+                ['kind' => 'annual_share', 'annual_minor_units' => $annual, 'december_remainder' => true],
+                $proposal->reading(12)->proposalSources[$line->id]->toArray(),
+            );
+        }
+    }
+
+    public function test_a_month_without_a_source_month_names_the_annual_share(): void
+    {
+        $budget = $this->budget(2026);
+        $food = $this->food($budget);
+
+        $reading = MonthPlanProposal::forBudget($budget, $this->day(2026, 11, 10))->reading(11);
+
+        $this->assertSame(
+            ['kind' => 'annual_share', 'annual_minor_units' => 100_001, 'december_remainder' => false],
+            $reading->proposalSources[$food->id]->toArray(),
+        );
+    }
+
+    public function test_january_names_december_for_a_matched_category_and_the_annual_share_for_an_unmatched_one(): void
+    {
+        $previous = $this->budget(2026);
+        $previousFood = $this->food($previous);
+        $this->approve($previous, 12, [$previousFood->id => 9_500]);
+        $budget = $this->budget(2027);
+        $food = $this->food($budget, ['category_id' => $previousFood->category_id]);
+        $gym = BudgetLine::factory()->for($budget)->expense()->create(['name' => 'Siłownia', 'planned_amount_minor_units' => 120_000]);
+
+        $january = MonthPlanProposal::forBudget($budget, $this->day(2027, 1, 4))->reading(1);
+
+        $this->assertSame(
+            ['kind' => 'previous_month', 'year' => 2026, 'month' => 12, 'from' => 'approved'],
+            $january->proposalSources[$food->id]->toArray(),
+        );
+        $this->assertSame(
+            ['kind' => 'annual_share', 'annual_minor_units' => 120_000, 'december_remainder' => false],
+            $january->proposalSources[$gym->id]->toArray(),
+        );
+    }
+
+    public function test_a_category_absent_from_the_approved_previous_month_is_not_named_as_a_copy(): void
+    {
+        $budget = $this->budget(2026);
+        $food = $this->food($budget);
+        $this->approve($budget, 11, []);
+
+        $december = MonthPlanProposal::forBudget($budget, $this->day(2026, 11, 20))->reading(12);
+
+        $this->assertSame(0, $december->amounts[$food->id]);
+        $this->assertSame(
+            ['kind' => 'not_in_previous_month', 'year' => 2026, 'month' => 11],
+            $december->proposalSources[$food->id]->toArray(),
+        );
+    }
+
+    public function test_a_january_category_absent_from_the_december_plan_is_not_named_as_a_copy(): void
+    {
+        $previous = $this->budget(2026);
+        $previousFood = $this->food($previous);
+        $this->approve($previous, 12, []);
+        $budget = $this->budget(2027);
+        $food = $this->food($budget, ['category_id' => $previousFood->category_id]);
+
+        $january = MonthPlanProposal::forBudget($budget, $this->day(2027, 1, 4))->reading(1);
+
+        $this->assertSame(0, $january->amounts[$food->id]);
+        $this->assertSame(
+            ['kind' => 'not_in_previous_month', 'year' => 2026, 'month' => 12],
+            $january->proposalSources[$food->id]->toArray(),
+        );
+    }
+
+    public function test_a_copied_set_aside_names_the_source_month(): void
+    {
+        $budget = $this->budget(2026);
+        $this->food($budget);
+        $this->approve($budget, 10, [], 50_000);
+
+        $proposal = MonthPlanProposal::forBudget($budget, $this->day(2026, 11, 10));
+
+        $this->assertNull($proposal->reading(10)->setAsideSource);
+        $this->assertSame(
+            ['kind' => 'previous_month', 'year' => 2026, 'month' => 10, 'from' => 'approved'],
+            $proposal->reading(11)->setAsideSource?->toArray(),
+        );
+    }
+
+    public function test_a_zero_set_aside_after_a_draw_is_not_named_as_a_copy(): void
+    {
+        $budget = $this->budget(2026);
+        $this->food($budget);
+        $this->approve($budget, 10, [], -50_000);
+
+        $reading = MonthPlanProposal::forBudget($budget, $this->day(2026, 11, 10))->reading(11);
+
+        $this->assertSame(0, $reading->setAsideMinorUnits);
+        $this->assertNull($reading->setAsideSource);
+    }
+
+    public function test_a_set_aside_from_the_default_percent_has_no_source(): void
+    {
+        $this->user = User::factory()->withDefaultSetAsidePercent(10)->create();
+        $budget = $this->budget(2026);
+        $this->income($budget);
+        $this->approve($budget, 10, [], 150_000);
+
+        $reading = MonthPlanProposal::forBudget($budget, $this->day(2026, 11, 10))->reading(11);
+
+        $this->assertNull($reading->setAsideSource);
+    }
+
+    public function test_a_set_aside_without_a_source_month_or_default_percent_is_zero_without_a_source(): void
+    {
+        $budget = $this->budget(2026);
+        $this->food($budget);
+
+        $reading = MonthPlanProposal::forBudget($budget, $this->day(2026, 11, 10))->reading(11);
+
+        $this->assertSame(0, $reading->setAsideMinorUnits);
+        $this->assertNull($reading->setAsideSource);
+    }
+
     private function day(int $year, int $month, int $day): CarbonImmutable
     {
         return CarbonImmutable::create($year, $month, $day);

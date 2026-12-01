@@ -167,6 +167,7 @@ const FILES = [
     'resources/js/components/MonthPlanTitleRow.vue',
     'resources/js/components/MonthPlanStatPanel.vue',
     'resources/js/components/MonthPlanEditBar.vue',
+    'resources/js/components/MonthPlanProposalSource.vue',
     'resources/js/components/MonthSummaryCard.vue',
     'resources/js/components/MonthYearSummary.vue',
     'resources/js/components/ColumnHeaderHint.vue',

@@ -7,6 +7,7 @@ import InputError from '@/components/InputError.vue';
 import ListSurface from '@/components/ListSurface.vue';
 import MonthPlanGroupRow from '@/components/MonthPlanGroupRow.vue';
 import MonthPlanItemRow from '@/components/MonthPlanItemRow.vue';
+import MonthPlanProposalSource from '@/components/MonthPlanProposalSource.vue';
 import MonthYearSummary from '@/components/MonthYearSummary.vue';
 import SegmentedControl from '@/components/SegmentedControl.vue';
 import { Badge } from '@/components/ui/badge';
@@ -31,6 +32,7 @@ import type {
     MonthPlanGroup,
     MonthPlanItem,
     MonthYearComparison,
+    ProposalSource,
 } from '@/types/month-plan';
 
 export type MonthPlanRowState = {
@@ -73,6 +75,8 @@ const props = defineProps<{
     setAsideError?: string;
     /** The Default Set-aside Percent behind the proposal's amount; null outside a proposal with a percent and in change mode. */
     setAsideDefault?: { percent: number; incomeMinorUnits: number } | null;
+    /** Set only when the proposed set-aside is a copy of the source month's. */
+    setAsideSource?: ProposalSource | null;
 }>();
 
 const emit = defineEmits<{
@@ -396,13 +400,26 @@ const expenseRowsEmpty = computed(
                         :ariaLabel="t.month_plan.set_aside_direction"
                     />
                 </div>
-                <div class="month-plan-cell-plan">
+                <div
+                    class="month-plan-cell-plan"
+                    :class="
+                        setAsideSource ? 'month-plan-cell-plan-sourced' : ''
+                    "
+                >
+                    <MonthPlanProposalSource
+                        v-if="setAsideSource"
+                        :source="setAsideSource"
+                        :name="t.month_plan.set_aside"
+                    />
                     <input
                         v-if="editable"
                         v-model="setAsideInput"
                         class="cell-input"
+                        :class="setAsideSource ? 'min-w-0 flex-1' : ''"
                         inputmode="decimal"
                         autocomplete="off"
+                        enterkeyhint="next"
+                        data-plan-amount
                         :aria-label="t.month_plan.set_aside_amount"
                         :aria-invalid="setAsideFlagged ? 'true' : undefined"
                         :aria-describedby="setAsideDescribedBy"
@@ -415,18 +432,18 @@ const expenseRowsEmpty = computed(
                         v-if="setAsideFlagged"
                         id="month-plan-set-aside-error"
                         size="xs"
-                        class="text-right"
+                        class="w-full text-right"
                         :message="t.month_plan.amount_invalid"
                     />
                     <InputError
                         size="xs"
-                        class="text-right"
+                        class="w-full text-right"
                         :message="setAsideError"
                     />
                     <p
                         v-if="showSetAsideDefault && setAsideDefault"
                         id="month-plan-set-aside-default"
-                        class="meta text-muted-foreground text-right"
+                        class="meta text-muted-foreground w-full text-right"
                     >
                         {{
                             t.month_plan.set_aside_default_basis
