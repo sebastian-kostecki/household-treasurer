@@ -404,19 +404,19 @@ None: no schema change and no data change.
 
 #### Automated
 
-- [x] 2.1 Proposal, page and MCP tests pass on PostgreSQL
-- [x] 2.2 Types pass: npm run build && npm run types:check
-- [x] 2.3 The full gate passes: composer ci:check, sloppy ci, pint
+- [x] 2.1 Proposal, page and MCP tests pass on PostgreSQL — 557a4c02
+- [x] 2.2 Types pass: npm run build && npm run types:check — 557a4c02
+- [x] 2.3 The full gate passes: composer ci:check, sloppy ci, pint — 557a4c02
 
 ### Phase 3: The approval bar and the ⓘ source hint
 
 #### Automated
 
-- [ ] 3.1 Vitest passes for the source text and the UI contract
-- [ ] 3.2 The gate spec passes: npm run e2e:gate
-- [ ] 3.3 The UI guards pass: check:ui and MonthPlanHardcodedUiTest
-- [ ] 3.4 Kitchen sink test passes
-- [ ] 3.5 The full gate passes: composer ci:check and sloppy ci
+- [x] 3.1 Vitest passes for the source text and the UI contract
+- [x] 3.2 The gate spec passes: npm run e2e:gate
+- [x] 3.3 The UI guards pass: check:ui and MonthPlanHardcodedUiTest
+- [x] 3.4 Kitchen sink test passes
+- [x] 3.5 The full gate passes: composer ci:check and sloppy ci
 
 #### Manual
 

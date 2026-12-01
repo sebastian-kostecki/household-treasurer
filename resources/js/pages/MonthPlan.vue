@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { AlertTriangle, Check, Pencil } from '@lucide/vue';
+import { AlertTriangle, Pencil } from '@lucide/vue';
 import { Form, Head, Link } from '@inertiajs/vue3';
 import { computed, ref, watch } from 'vue';
 import MonthPlanController from '@/actions/App/Http/Controllers/MonthPlanController';
@@ -16,7 +16,6 @@ import MonthPlanTable, {
 import MonthSummaryCard from '@/components/MonthSummaryCard.vue';
 import { Alert, AlertDescription } from '@/components/ui/alert';
 import { Button } from '@/components/ui/button';
-import { Spinner } from '@/components/ui/spinner';
 import { useTranslations } from '@/composables/useTranslations';
 import {
     formatMoney,
@@ -604,6 +603,9 @@ function onFormKeydown(event: KeyboardEvent): void {
     if (next !== null) {
         amountFields[next].focus();
         amountFields[next].select();
+        // A field under the sticky bar counts as visible for focus(); its
+        // scroll margin keeps it above the bar.
+        amountFields[next].scrollIntoView({ block: 'nearest' });
     }
 }
 
@@ -667,41 +669,8 @@ const toSpendLabel = computed<'live' | 'final' | 'default'>(() => {
                 :hint="monthPlan.state !== 'none' ? stateHint : null"
             >
                 <template #actions>
-                    <template
-                        v-if="
-                            monthPlan.state === 'proposal' &&
-                            monthPlan.can_approve
-                        "
-                    >
-                        <span
-                            v-if="invalidAmountCount > 0"
-                            id="month-plan-invalid-count"
-                            class="text-destructive text-sm"
-                        >
-                            {{
-                                t.month_plan.invalid_amounts.replace(
-                                    ':count',
-                                    String(invalidAmountCount),
-                                )
-                            }}
-                        </span>
-                        <Button
-                            type="submit"
-                            variant="brand"
-                            :disabled="processing || !allAmountsValid"
-                            :aria-describedby="
-                                invalidAmountCount > 0
-                                    ? 'month-plan-invalid-count'
-                                    : undefined
-                            "
-                        >
-                            <Spinner v-if="processing" />
-                            <Check v-else aria-hidden="true" />
-                            {{ t.month_plan.approve }}
-                        </Button>
-                    </template>
                     <Button
-                        v-else-if="monthPlan.can_change && !isChanging"
+                        v-if="monthPlan.can_change && !isChanging"
                         type="button"
                         variant="outline"
                         @click="startChanging"
@@ -711,9 +680,9 @@ const toSpendLabel = computed<'live' | 'final' | 'default'>(() => {
                     </Button>
                 </template>
             </MonthPlanTitleRow>
-            <!-- Every state except change mode (its edit bar shows the error): a refusal can
+            <!-- Every state without the bar, which shows the error itself: a refusal can
                  re-render the month in another state, e.g. December read as past after midnight. -->
-            <InputError v-if="!isChanging" :message="errors.items" />
+            <InputError v-if="!isEditable" :message="errors.items" />
 
             <BudgetMonthPicker
                 :budget-year="budget.year"
@@ -786,6 +755,7 @@ const toSpendLabel = computed<'live' | 'final' | 'default'>(() => {
                     :set-aside-flagged="setAsideFlagged"
                     :set-aside-error="errors.set_aside_minor_units"
                     :set-aside-default="setAsideDefault"
+                    :set-aside-source="monthPlan.set_aside_source"
                     @update-amount="updateAmount"
                     @amount-blur="touchAmount"
                     @match-actual="matchActual"
@@ -799,10 +769,17 @@ const toSpendLabel = computed<'live' | 'final' | 'default'>(() => {
                     </AlertDescription>
                 </Alert>
 
+                <!-- The last child of the form: its submit is the only way to approve or save (ADR-0116). -->
                 <MonthPlanEditBar
-                    v-if="isChanging"
+                    v-if="isEditable && toSpendReading !== null"
+                    :mode="isChanging ? 'change' : 'approve'"
                     :processing="processing"
-                    :can-submit="allAmountsValid && submittedAmounts.length > 0"
+                    :can-submit="
+                        allAmountsValid &&
+                        (!isChanging || submittedAmounts.length > 0)
+                    "
+                    :to-spend-minor-units="toSpendReading.toSpendMinorUnits"
+                    :approve-by="monthPlan.approve_by"
                     :invalid-count="invalidAmountCount"
                     :error="errors.items"
                     @cancel="stopChanging"

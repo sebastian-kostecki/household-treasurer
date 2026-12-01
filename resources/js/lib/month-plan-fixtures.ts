@@ -5,6 +5,7 @@ import type {
     MonthPlanReading,
     MonthSummary,
     MonthYearComparison,
+    ProposalSource,
 } from '@/types/month-plan';
 
 function item(overrides: Partial<MonthPlanItem>): MonthPlanItem {
@@ -610,7 +611,7 @@ export function buildMonthPlanReading(
         state: 'proposal',
         approved_at: null,
         can_approve: true,
-        approve_by: null,
+        approve_by: '2026-11-30',
         can_change: false,
         to_spend_minor_units: 120_000,
         to_spend_income_minor_units: 500_000,
@@ -636,6 +637,7 @@ export const approvedReading = buildMonthPlanReading({
     state: 'approved',
     approved_at: '2026-11-01T08:00:00Z',
     can_approve: false,
+    approve_by: null,
     can_change: true,
     month_pace: paceInNorm,
     year_totals: yearTotals,
@@ -666,6 +668,7 @@ export const pastReading = buildMonthPlanReading({
     state: 'approved',
     approved_at: '2026-09-01T08:00:00Z',
     can_approve: false,
+    approve_by: null,
     can_change: false,
     month_pace: null,
     year_totals: yearTotals,
@@ -686,6 +689,7 @@ export const deviationToneRows: MonthPlanItem[] = [
 export const deviationToneReading = buildMonthPlanReading({
     state: 'approved',
     can_approve: false,
+    approve_by: null,
     can_change: true,
     month_pace: paceInNorm,
     year_totals: yearTotals,
@@ -745,6 +749,7 @@ export const evenSummary: MonthSummary = {
 export const negativeDrawReading = buildMonthPlanReading({
     state: 'approved',
     can_approve: false,
+    approve_by: null,
     can_change: true,
     to_spend_minor_units: -45_000,
     to_spend_income_minor_units: 500_000,
@@ -768,4 +773,72 @@ export const groupedReading = buildMonthPlanReading({
     ),
     income_groups: incomeGroups,
     expense_groups: expenseGroups,
+});
+
+/** One source of a proposed amount per kind (ADR-0116), for the ⓘ. */
+export const proposalSourceExamples: ProposalSource[] = [
+    {
+        kind: 'last_paid',
+        year: 2026,
+        month: 12,
+        amount_minor_units: 155_966,
+    },
+    { kind: 'previous_month', year: 2026, month: 12, from: 'approved' },
+    { kind: 'previous_month', year: 2027, month: 2, from: 'proposal' },
+    {
+        kind: 'annual_share',
+        annual_minor_units: 480_000,
+        december_remainder: false,
+    },
+    {
+        kind: 'annual_share',
+        annual_minor_units: 480_000,
+        december_remainder: true,
+    },
+    { kind: 'not_in_previous_month', year: 2026, month: 12 },
+];
+
+const [
+    lastPaidSource,
+    approvedMonthSource,
+    proposalMonthSource,
+    annualShareSource,
+    decemberShareSource,
+    notInPreviousSource,
+] = proposalSourceExamples;
+
+function proposed(row: MonthPlanItem, source: ProposalSource): MonthPlanItem {
+    return { ...row, approved_minor_units: null, proposal_source: source };
+}
+
+const proposalSourceExpenseRows: MonthPlanItem[] = [
+    proposed(paidBill, lastPaidSource),
+    proposed(runningExpense, approvedMonthSource),
+    proposed(fixedChargeUnpaid, proposalMonthSource),
+    proposed(evenAnnualLeft, annualShareSource),
+    proposed(irregularBeforeBill, decemberShareSource),
+    proposed(
+        item({ category_id: 32, sort_order: 240, name: 'Wyposażenie' }),
+        notInPreviousSource,
+    ),
+    proposed(longAmountsExpense, approvedMonthSource),
+    joinCandidateExpense,
+];
+
+/** Approvable Proposal with an ⓘ of every kind; the set-aside is a copy. */
+export const proposalSourcesReading = buildMonthPlanReading({
+    income_items: [proposed(settledIncome, approvedMonthSource)],
+    expense_items: proposalSourceExpenseRows,
+    set_aside_minor_units: 50_000,
+    set_aside_source: approvedMonthSource,
+});
+
+/** Future Proposal that cannot be approved yet: read-only amounts with ⓘ, no bar, no deadline. */
+export const blockedProposalReading = buildMonthPlanReading({
+    ...proposalSourcesReading,
+    can_approve: false,
+    approve_by: null,
+    expense_items: proposalSourceExpenseRows.filter(
+        (row) => !row.is_join_candidate,
+    ),
 });

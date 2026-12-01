@@ -3,6 +3,7 @@ import { computed, nextTick, ref } from 'vue';
 import CategoryChip from '@/components/CategoryChip.vue';
 import InputError from '@/components/InputError.vue';
 import MonthPlanMatchActual from '@/components/MonthPlanMatchActual.vue';
+import MonthPlanProposalSource from '@/components/MonthPlanProposalSource.vue';
 import MonthYearSummary from '@/components/MonthYearSummary.vue';
 import PlanChangeArrow from '@/components/PlanChangeArrow.vue';
 import { Badge } from '@/components/ui/badge';
@@ -230,15 +231,25 @@ const deviationClass = computed(() =>
             </template>
         </div>
 
-        <div class="month-plan-cell-plan">
+        <div
+            class="month-plan-cell-plan"
+            :class="row.proposal_source ? 'month-plan-cell-plan-sourced' : ''"
+        >
             <span class="meta text-muted-foreground block xl:sr-only">
                 {{ t.month_plan.plan }}
             </span>
+            <MonthPlanProposalSource
+                v-if="row.proposal_source !== null"
+                :source="row.proposal_source"
+            />
             <input
                 v-if="hasAmountField"
                 ref="planInput"
                 v-model="amountInput"
                 class="cell-input"
+                :class="
+                    row.proposal_source ? 'min-w-0 xl:w-auto xl:flex-1' : ''
+                "
                 inputmode="decimal"
                 autocomplete="off"
                 enterkeyhint="next"
@@ -248,14 +259,18 @@ const deviationClass = computed(() =>
                 :aria-describedby="invalid ? amountErrorId : undefined"
                 @blur="emit('amount-blur')"
             />
-            <span v-else class="amount">
+            <span
+                v-else
+                class="amount"
+                :class="row.proposal_source ? 'w-full xl:w-auto' : ''"
+            >
                 {{ formatMoneyAmount(row.plan_minor_units) }}
             </span>
             <InputError
                 v-if="editable && invalid"
                 :id="amountErrorId"
                 size="xs"
-                class="text-right"
+                class="w-full text-right"
                 :message="t.month_plan.amount_invalid"
             />
         </div>

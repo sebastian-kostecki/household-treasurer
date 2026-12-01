@@ -1,8 +1,9 @@
-// E2E test: Enter in the Month Plan (S-50, ADR-0116).
+// E2E test: Enter in the Month Plan and the approval bar (S-50, ADR-0116).
 // Risk it protects: Enter in an amount field approves the Proposal through the
 // browser's implicit form submission, and approval cannot be undone. HTTP and
 // Vitest tests cannot see it, because only a real browser submits a form on
-// Enter.
+// Enter. The second test keeps the approval in one place: the only submit of
+// the form is „Zatwierdź” in the bar, next to the live To Spend.
 // The test user has the demo household (demo:seed-household), which has no
 // Month Plans, so the current month of the newest Budget in execution is an
 // approvable Proposal. The test never approves for real: the approve request is
@@ -14,12 +15,39 @@ import {
     selectBudgetYear,
 } from './support/budget-year';
 
+const alreadyApproved =
+    'the current month of the e2e user is already approved; reseed the e2e database';
+
+// Answered, not aborted: an aborted Inertia visit raises a pageerror.
+async function blockApproval(page: Page): Promise<{ count: number }> {
+    const approvalRequests = { count: 0 };
+
+    await page.route('**/budgets/*/month-plans/*/approve', async (route) => {
+        approvalRequests.count++;
+        await route.fulfill({
+            status: 409,
+            body: 'Approval blocked by the E2E test.',
+        });
+    });
+
+    return approvalRequests;
+}
+
 async function openCurrentMonthPlan(page: Page) {
     await page.goto('/month-plan');
     const year = await newestExecutionBudgetYear(page);
     await selectBudgetYear(page, year);
     await expectSelectedBudgetYear(page, year);
     await page.goto('/month-plan');
+
+    await expect(
+        page.getByText('Niezatwierdzony', { exact: true }),
+        alreadyApproved,
+    ).toBeVisible();
+    await expect(
+        page.getByRole('button', { name: 'Zatwierdź', exact: true }),
+        alreadyApproved,
+    ).toBeEnabled();
 }
 
 test(
@@ -29,31 +57,9 @@ test(
         const pageErrors: Error[] = [];
         page.on('pageerror', (error) => pageErrors.push(error));
 
-        // Answered, not aborted: an aborted Inertia visit raises a pageerror.
-        let approvalRequests = 0;
-        await page.route(
-            '**/budgets/*/month-plans/*/approve',
-            async (route) => {
-                approvalRequests++;
-                await route.fulfill({
-                    status: 409,
-                    body: 'Approval blocked by the E2E test.',
-                });
-            },
-        );
+        const approvalRequests = await blockApproval(page);
 
         await openCurrentMonthPlan(page);
-
-        const alreadyApproved =
-            'the current month of the e2e user is already approved; reseed the e2e database';
-        await expect(
-            page.getByText('Niezatwierdzony', { exact: true }),
-            alreadyApproved,
-        ).toBeVisible();
-        await expect(
-            page.getByRole('button', { name: 'Zatwierdź', exact: true }),
-            alreadyApproved,
-        ).toBeEnabled();
 
         // An implicit submission fires `submit` within the key press, while the
         // request it starts may come after the next assertion.
@@ -77,7 +83,7 @@ test(
 
         // Soft, so a failing run also reports whether an approval was sent.
         await expect.soft(secondField).toBeFocused();
-        expect(approvalRequests).toBe(0);
+        expect(approvalRequests.count).toBe(0);
         await expect(submitted).toHaveCount(0);
         await expect(firstField).toHaveValue('123,45');
         await expect(
@@ -101,12 +107,80 @@ test(
         await setAsideField.press('Enter');
 
         await expect(setAsideField).toBeFocused();
-        expect(approvalRequests).toBe(0);
+        expect(approvalRequests.count).toBe(0);
         await expect(submitted).toHaveCount(0);
         await expect(
             page.getByText('Niezatwierdzony', { exact: true }),
         ).toBeVisible();
 
+        expect(pageErrors).toEqual([]);
+    },
+);
+
+test(
+    'a month plan proposal is approved only by „Zatwierdź” in the bar with the live To Spend',
+    { tag: '@gate' },
+    async ({ page }) => {
+        const pageErrors: Error[] = [];
+        page.on('pageerror', (error) => pageErrors.push(error));
+
+        const approvalRequests = await blockApproval(page);
+
+        await openCurrentMonthPlan(page);
+
+        const bar = page.getByRole('region', { name: 'Zatwierdzanie planu' });
+        const approve = bar.getByRole('button', {
+            name: 'Zatwierdź',
+            exact: true,
+        });
+        // One „Zatwierdź” on the page and it is the bar's: none in the title row.
+        await expect(
+            page.getByRole('button', { name: 'Zatwierdź', exact: true }),
+        ).toHaveCount(1);
+        await expect(approve).toBeEnabled();
+        await expect(bar).toContainText(/Zatwierdź do \d{2}\.\d{2}, 23:59/);
+        await expect(bar).toContainText(/Do wydania\s+-?[\d\s]+,\d{2} zł/);
+
+        // The set-aside amount always counts in To Spend.
+        const before = await bar.innerText();
+        await page
+            .getByRole('textbox', { name: 'Kwota', exact: true })
+            .fill('987654,32');
+        await expect.poll(() => bar.innerText()).not.toBe(before);
+
+        const form = page
+            .locator('form')
+            .filter({ has: page.locator('input.cell-input') });
+        const hint = form.locator('button.month-plan-source').first();
+        const popover = page.getByRole('dialog');
+        await hint.click();
+        await expect(popover).toHaveText(
+            (await hint.getAttribute('aria-label')) ?? '',
+        );
+        await page.keyboard.press('Escape');
+        await expect(popover).toHaveCount(0);
+        expect(approvalRequests.count).toBe(0);
+
+        // A button without `type` submits too, so the DOM property is counted
+        // next to the attribute.
+        await expect(form.locator('button[type=submit]')).toHaveCount(1);
+        expect(
+            await form
+                .locator('button')
+                .evaluateAll(
+                    (buttons: HTMLButtonElement[]) =>
+                        buttons.filter((button) => button.type === 'submit')
+                            .length,
+                ),
+        ).toBe(1);
+
+        const answered = page.waitForResponse(
+            '**/budgets/*/month-plans/*/approve',
+        );
+        await approve.click();
+        await answered;
+
+        expect(approvalRequests.count).toBe(1);
         expect(pageErrors).toEqual([]);
     },
 );
