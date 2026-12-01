@@ -28,4 +28,4 @@ Superseded in part by ADR-0061: the "fixed width" of the right column. `--aside-
 
 Amended by ADR-0066: the Year Elapsed mark stands on income and on every expense Category except an Irregular one, instead of “Paced, not One-off”.
 
-Amended by ADR-0116: „Dochody” → „Przychody”, „Zrealizowano” → „Wykonanie”, „Pozostało” → „Pozostały limit” / „Do zrealizowania”, „Wykonanie” (the percent) → „% planu”, „Łączna płynność” → „Płynność dysponowalna”.
+Amended by ADR-0116: „Dochody” → „Przychody”, „Zrealizowano” → „Wykonanie”, „Pozostało” → „Pozostały limit” / „Do zrealizowania”, „Wykonanie” (the percent) → „% planu”, „Łączna płynność” → „Suma kont” (the footer sums the visible rows and is not Spendable Liquidity).

@@ -302,7 +302,7 @@ This table is the clean handoff to Jira/Linear or any MCP-backed backlog. Includ
 
 ## Open Roadmap Questions
 
-1. **F-11: „Faktycznie” or „Wydane” for the actual amount of the month, and the other names of the consistency list?** — Owner: user. Block: F-11, then S-51 (PRD Open Question 1).
+1. **F-11: „Faktycznie” or „Wydane” for the actual amount of the month, and the other names of the consistency list?** — Owner: user. Block: F-11, then S-51 (PRD Open Question 1). Resolved on 2026-12-01: „Faktycznie”; the other names are in ADR-0116.
 2. **F-10: the new Polish name for Month Remaining, how an Even Annual month overrun shows, whether Year after the Month stays?** — Owner: user. Block: F-10, then S-49 (PRD Open Question 2).
 3. **S-50: does Enter in a Proposal amount field approve the plan today?** — Owner: plan (reproduce with a test first). Block: no; S-50 (PRD Open Question 3).
 4. **Even Annual purchase: the Proposal adds the purchase to the month; should the year signal („W roku … z …”) also expect it?** — Owner: plan of release 1.8.0. Block: no; F-13, S-63 (PRD Open Question 4).

@@ -30,7 +30,7 @@ _Avoid_: Import format, Connector, Integration, BankAccount (as this field’s n
 
 **Budget**:
 The User’s plan and execution for one calendar year. At most one Budget per User per year. A year chosen in the session is opened while the User has a Budget for it, except the year that was the current calendar year when it was chosen, once the App Day year is later (ADR-0111). Without a choice the app opens the current calendar year when it has a Budget, else the newest year not later than it, else the oldest (ADR-0075). Lives in draft, then execution. A new Budget gets a Budget Line for every active Category of the list, with the plan from the newest earlier Budget (a draft counts), and plan 0 when there is none (ADR-0068). The Rhythm is not copied: it is the history of the Category (ADR-0066). A `warning` Dashboard notice (`budget_not_in_execution`) is raised when the Budget of the current year is a draft. It is also raised in December (App Day month 12), while the current year has a Budget, when the Budget of the next year is missing or a draft. The notice says that Import and hand entry refuse income, expense and refund dated in that year (ADR-0106, ADR-0109). A Budget in execution of a year later than the current calendar year waits for its year: the year menu marks it „od 1.01” and the Dashboard status line names it. Polish UI copy: „Budżet w szkicu” / „Brak budżetu”, „Import nie przyjmie wierszy z :year”, „od 1.01”, „budżet :year od 1 stycznia”; draft „szkic” / „w szkicu”, execution „realizacja” („Realizacja”, „w realizacji”, „Rozpocznij realizację”, „Realizacja budżetu rozpoczęta.”), the way to the page „Przejdź do budżetu” (ADR-0116).
-_Avoid_: Year, Period, Wallet, „Budżet w przygotowaniu”, „wykonanie budżetu” and „w wykonaniu” (for the phase), „Otwórz budżet”, „Przejdź do Budżetu”
+_Avoid_: Year, Period, Wallet, „Budżet w przygotowaniu”, „wykonanie budżetu”, „w wykonaniu”, „rozpocznij jego wykonanie” and „rozpoczęciu wykonania” (for the phase), „Otwórz budżet”, „Przejdź do Budżetu”
 
 **App Day**:
 The calendar date of the current instant in Europe/Warsaw (ADR-0103). Wherever this glossary says „today”, „the current month” or „the current calendar year”, it means the App Day, its month or its year. The server counts it in one place; the browser receives it from the server and does not read its own clock for these decisions. Timestamps (when something was saved or approved) are instants in UTC, not an App Day, and when an instant becomes a day or a month, its date in Europe/Warsaw counts. Has no UI copy of its own.
@@ -107,7 +107,7 @@ _Avoid_: Initial Plan (for this), Baseline
 
 **Current Month Plan**:
 The live amounts of a Month Plan after approval, editable during the month (like Current Plan). At the end of the month it is the final plan. In change mode an expense item in the plan whose actual amount in the month exceeds the Current Month Plan starts with the plan equal to the actual amount (ADR-0062); this raise and the „match actual” action do not apply to an Irregular item (ADR-0066). The „match actual” action sets the plan of an expense row (also a Category outside the plan that may join it) to the actual amount, only when that is greater than the entered amount. The user may lower the amount; nothing is saved before „Zapisz zmiany”, and „Anuluj” discards the raises. The Approved Month Plan never changes. Polish UI copy: „plan miesiąca” during the month, „plan końcowy” in Month Summary, „Ustaw plan na wydatki”, „Plan podniesiony do wydatków”.
-_Avoid_: „plan bieżący” (that is the copy of the annual Current Plan, `lang/pl/ui.php:310,316`), Current Plan (without „Month”)
+_Avoid_: „plan bieżący” (that is the copy of the annual Current Plan, `lang/pl/ui.php:310`), Current Plan (without „Month”)
 
 **Month Item Kind**:
 Historical: a flag on the Budget Line (Bill or Running), replaced by Rhythm (ADR-0066) and removed in S-24 (ADR-0072). The migration mapped Bill to Fixed Charge and Running to Running (or to Even Annual when the Budget Line was One-off, see One-off Category). A new Budget no longer copies it: the Rhythm is the history of the Category. „Rachunek” here is a kind of item, not an Account („rachunek bankowy” in the UI).
@@ -135,7 +135,7 @@ _Avoid_: Savings (as Category or Account), transfer, Irregular Rate, Collected, 
 
 **Default Set-aside Percent**:
 A setting of the User: a whole number from 0 to 100, or none (ADR-0082). When set to p, a Proposal writes as its Set-aside p % of the sum of the planned income of that Proposal, rounded down to a whole złoty (in Minor units, intdiv(P × p, 10000) × 100); with no percent the Proposal copies the positive Set-aside of its source (ADR-0033). It acts only on a Proposal: an Approved Month Plan, a Current Month Plan and an amount typed by hand do not change, and the To Spend formula and the rule of Set-aside and Draw stay as they are. It is not recomputed while the User edits incomes in the form. Polish UI copy: „Domyślne odkładanie”, „% planowanych przychodów” (ADR-0116).
-_Avoid_: Savings rate, Irregular Rate, „Domyślne odkładam”
+_Avoid_: Savings rate, Irregular Rate, „Domyślne odkładam”, „jako odkładam”
 
 **Irregular Rate**:
 The amount of an Irregular item in the Month Plan of a month (ADR-0066). A Proposal writes floor(Current Plan / 12) of its Budget Line, December takes the remainder (Current Plan − 11 × floor). Approving freezes it in the Approved Month Plan; in change mode it is corrected like any amount (Current Month Plan). In a month without an approved plan, past or current, it is the Proposal formula from the present Current Plan (a past month has no Proposal reading), so a later plan change also moves the rate of past unapproved months and Collected at the start of the following months. 0 in a month in which the year’s Budget is not in execution when Collected is read (a draft Budget, a year without a Budget), where the Category has no Budget Line in that Budget, in an approved month that has no item for the Category until the user adds it in „Zmień plan”, and in months without an approved plan that start after the Budget Line was archived (read when Collected is read, so restoring gives them their rate back) (ADR-0073). Polish UI copy: „stawka”.
@@ -234,6 +234,7 @@ _Avoid_: Net worth, Wealth, Portfolio, using Liquidity as one number without Spe
 
 **Spendable Liquidity**:
 The sum of Account current balances (bank and cash). Money not in Term Deposits. Does not include Term Deposit balances.
+Archived Accounts count. The footer of the Dashboard Accounts panel is not this reading: it sums the visible rows, leaves archived Accounts out and reads „Suma kont” (ADR-0043, ADR-0116).
 The Dashboard sets it against the sum of Collected in Collected Coverage (ADR-0090).
 Polish UI copy: „Płynność dysponowalna”, caption „konta, bez lokat” (ADR-0116).
 _Avoid_: Available Limit, Total funds, Liquidity (unqualified), Łączne środki (for this number), To Spend, „Łączna płynność”

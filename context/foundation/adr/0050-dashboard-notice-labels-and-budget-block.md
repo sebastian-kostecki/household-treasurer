@@ -35,4 +35,4 @@ Amended by ADR-0066: the `one_off_over_limit` notice (Ponad limit) becomes the o
 
 Amended by ADR-0090: the kind `collected_not_covered` (label, identity and value in the table above) is added.
 
-Amended by ADR-0116: „Planowane dochody” → „Planowane przychody” and „Dochody” → „Przychody”; „Otwórz budżet” → „Przejdź do budżetu”.
+Amended by ADR-0116: „Planowane dochody” → „Planowane przychody” and „Dochody” → „Przychody”; „Otwórz budżet” → „Przejdź do budżetu”; „Realizacja” → „Wykonanie”; „Pozostało” → „Pozostały limit” (expense) / „Do zrealizowania” (income).

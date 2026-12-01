@@ -17,7 +17,7 @@ All copy lives in `lang/pl/ui.php` and `lang/pl.json`. The glossary has no Polis
 
 ## Desired End State
 
-ADR-0116 holds a 16-row table: concept → Polish name → variants it replaces → views. Each glossary entry carries its name in `Polish UI copy` and the old variants in `_Avoid_`. Eight older ADRs point to ADR-0116. PRD Open Question 1 is answered, and „stałe opłaty do zapłaty” replaces „rachunki do zapłaty” in the PRD, S-53 and S-62. S-51 has a code map of keys, tests and rules to rename. No view changes in this change.
+ADR-0116 holds a 17-row table: concept → Polish name → variants it replaces → views. Each glossary entry carries its name in `Polish UI copy` and the old variants in `_Avoid_`. Eight older ADRs point to ADR-0116. PRD Open Question 1 is answered, and „stałe opłaty do zapłaty” replaces „rachunki do zapłaty” in the PRD, S-53 and S-62. S-51 has a code map of keys, tests and rules to rename. No view changes in this change.
 
 ## Key Decisions Made
 
@@ -29,7 +29,7 @@ ADR-0116 holds a 16-row table: concept → Polish name → variants it replaces 
 | Year remainder | „Pozostały limit” (expense), „Do zrealizowania” (income) | Keeps the Budget; distinct from the Month Plan's „Zostało” (F-10). |
 | Set-aside noun | „Odkładanie / dobieranie”; switch stays „Odkładam \| Dobieram”; „Domyślne odkładanie” | A noun reads naturally in the formula, the summary and Settings. |
 | Fixed Charge | „stałe opłaty”, total „Stałe opłaty do zapłaty Y” (no „rachunki” exception) | One name, as on Agenda; „rachunek” stays the bank Account. |
-| Batch from the 23.11 table | „Transfer własny”, „Ruch kapitału”, „Płynność dysponowalna” („konta, bez lokat”), „Łączne środki” („konta i lokaty”), „Nadawca / odbiorca”, „Przejdź do budżetu”, „Plan bieżący”, Reports „Kwota” → „Wykonanie” | In each row one variant already prevails or the glossary already rules. |
+| Batch from the 23.11 table | „Transfer własny”, „Ruch kapitału”, „Płynność dysponowalna” („konta, bez lokat”; the Dashboard Accounts footer is „Suma kont”, changed after the implementation review), „Łączne środki” („konta i lokaty”), „Nadawca / odbiorca”, „Przejdź do budżetu”, „Plan bieżący”, Reports „Kwota” → „Wykonanie” | In each row one variant already prevails or the glossary already rules. |
 | New rows | „Wynik” instead of „Faktycznie (Wynik)”; „w szkicu” instead of „Budżet w przygotowaniu”; To Pay, Month Plan family, draft „Plan” and form fields unchanged | „Faktycznie” keeps one meaning; the draft phase has one name. |
 | Where the names live | Glossary entries plus ADR-0116 | AGENTS.md requires an ADR for _Avoid_ changes; the glossary is where agents look a name up. |
 | Rules, design system, README | Changed by S-51 with the code | A rule must not contradict the running code between the two changes. |
@@ -37,7 +37,7 @@ ADR-0116 holds a 16-row table: concept → Polish name → variants it replaces 
 ## Scope
 
 **In scope:**
-- ADR-0116 with the 16-row table.
+- ADR-0116 with the 17-row table.
 - The glossary entries Execution, Year Elapsed, Budget, Current Plan, Available Limit, Category, Financial Operation, Set-aside, Default Set-aside Percent, Irregular Rate, Month Result, Rhythm, To Pay, Own Transfer, Capital Movement, Spendable Liquidity, Total funds and Counterparty.
 - „Amended by” lines in ADR-0038, 0043, 0044, 0045, 0050, 0079, 0084 and 0093.
 - PRD v4: Open Question 1, FR-007, FR-012, FR-016 and step 2.3.

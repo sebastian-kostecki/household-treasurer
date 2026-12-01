@@ -30,7 +30,7 @@ Every Polish label comes from `lang/pl/ui.php` (Inertia `translations`, read as 
   - Every toast and validation message says „Przelew własny” and „Ruch kapitałowy” (`pl.json:26,28,44-46,52-54,63,69,75-80,120-122`). So does the reconciliation dialog (`ui.php:779`).
   - The mismatch goes back to `context/archive/2026-11-13-v1-4-0-fixes/plan.md:258`, which called these "the glossary's Polish copy" although the glossary has none.
 - **Spendable Liquidity / Total funds.**
-  - „Płynność dysponowalna” is on the tiles. „Łączna płynność” (`:714`) shows the same number in the Dashboard holdings footer (`resources/js/components/DashboardHoldings.vue:146`).
+  - „Płynność dysponowalna” is on the tiles. „Łączna płynność” (`:714`) is the Dashboard holdings footer (`resources/js/components/DashboardHoldings.vue:146`): the sum of the visible rows, which differs from Spendable Liquidity when an archived Account holds money.
   - The Total funds caption is „z lokatami” on the Dashboard and Accounts (`:260`, `:756`) and „konta i lokaty” on Term Deposits (`:965`).
 - **Set-aside.** The noun forms in use:
   - „Odkładam / dobieram” as the row label (`:641`)
@@ -81,6 +81,8 @@ Every Polish label comes from `lang/pl/ui.php` (Inertia `translations`, read as 
 
 ### Decisions (settled in planning, 2026-12-01)
 
+After the implementation review (`reviews/impl-review.md`, F1) row 9 no longer replaces „Łączna płynność” and row 17 was added.
+
 | # | Concept (glossary term) | Polish UI name | Replaces | Views |
 |---|---|---|---|---|
 | 1 | Actual amount of the month (Execution of a Category from operations dated in the month) | „Faktycznie”, in both sections | „Wydane”; „Wpłynęło” as a column (it stays the income badge) | Month Plan, Month Summary |
@@ -91,7 +93,7 @@ Every Polish label comes from `lang/pl/ui.php` (Inertia `translations`, read as 
 | 6 | Budget phase | draft: „szkic” / „w szkicu”; execution: „realizacja” („Realizacja”, „w realizacji”, „Rozpocznij realizację”, toast „Realizacja budżetu rozpoczęta.”) | „Budżet w przygotowaniu”; „wykonanie budżetu”, „w wykonaniu”, „rozpocznij jego wykonanie”, „rozpoczęciu wykonania” | Budget, Dashboard, Reports, Import, toasts, MCP message |
 | 7 | Own Transfer | „Transfer własny” | „Przelew własny” | Operations, Import, reconciliation, toasts |
 | 8 | Capital Movement | „Ruch kapitału” | „Ruch kapitałowy” | Operations, Import, Term Deposits, toasts |
-| 9 | Spendable Liquidity | „Płynność dysponowalna”, caption „konta, bez lokat” | „Łączna płynność” | Dashboard, Accounts |
+| 9 | Spendable Liquidity | „Płynność dysponowalna”, caption „konta, bez lokat” | — | Dashboard, Accounts |
 | 10 | Total funds | „Łączne środki”, caption „konta i lokaty” | „z lokatami” | Dashboard, Accounts, Term Deposits |
 | 11 | Set-aside (and Draw) | noun „Odkładanie / dobieranie”; the switch stays „Odkładam \| Dobieram”; Default Set-aside Percent „Domyślne odkładanie”, „% planowanych przychodów” | „Odkładam / dobieram” as a name, „Domyślne odkładam”, „jako odkładam” | Month Plan, Month Summary, Settings |
 | 12 | Fixed Charge | „stała opłata / stałe opłaty”; the To Pay total of a month „stałe opłaty do zapłaty” | „rachunki” for Fixed Charges („rachunki wg faktu”, „rachunki do zapłaty”) | Month Plan, Agenda, Dashboard tile (S-53) |
@@ -99,6 +101,7 @@ Every Polish label comes from `lang/pl/ui.php` (Inertia `translations`, read as 
 | 14 | Going to the Budget | „Przejdź do budżetu” (lower case, also „Przejdź do budżetu :year”) | „Otwórz budżet”, „Otwórz budżet na rok :year”, „Przejdź do Budżetu” | Dashboard, Agenda, Month Plan, Reports, Import |
 | 15 | Current Plan | „Plan bieżący” | „Plan aktualny”, „Aktualny plan” | Budget, Dashboard, Category Merge |
 | 16 | Month Result in the Month Summary | „Wynik” | „Faktycznie (Wynik)” | Month Summary |
+| 17 | Sum of the visible rows of the Dashboard Accounts panel (ADR-0043), not Spendable Liquidity | „Suma kont” | „Łączna płynność” | Dashboard |
 
 Unchanged and recorded as such:
 - The Month Plan family („Plan”, „Zatwierdzony”, „Końcowy”, „propozycja” / „niezatwierdzony”).
@@ -144,7 +147,7 @@ Records the decision table as an ADR, puts each name into the glossary entry of 
   - PRD v4 FR-012 and Open Question 1, issue #309.
   - The deleted consistency table, and the 2026-11-23 draft that this decision re-decides.
   - Three examples of the problem: „Realizacja” as both the phase and the amount on one Dashboard, „Dodaj dochód” → „Przychód zapisany.”, and „Transfer własny” in the view against „Przelew własny” in the toast.
-- **„Rule.”** The 16-row decision table of this plan, then the unchanged list (Month Plan family, To Pay, draft column and form fields, Import file-format columns), then a sentence that the Month Plan row readings are F-10's.
+- **„Rule.”** The 17-row decision table of this plan, then the unchanged list (Month Plan family, To Pay, draft column and form fields, Import file-format columns), then a sentence that the Month Plan row readings are F-10's.
 - **„Examples.”**
   - The Dashboard row before and after: „Plan bieżący | Realizacja | Pozostało | Wykonanie” → „Plan bieżący | Wykonanie | Pozostały limit | % planu”, with Artykuły spożywcze 36 000,00 | 32 640,29 | 3 359,71 | 91%.
   - The formula caption „przychody − wydatki − odkładanie” with 11 884,01 − 11 139,88 − 500,00 = 244,13.
@@ -213,7 +216,7 @@ Month Remaining, Year after the Month and To Spend are not touched (F-10). The s
 **Contract**: Append one trailing line to each file: „Amended by ADR-0116: …”, naming the old → new names it states.
 - 0038: „Dochód” → „Przychód”.
 - 0079: „Dochody” → „Przychody”.
-- 0043: „Dochody” → „Przychody”, „Zrealizowano” → „Wykonanie”, „Pozostało” → „Pozostały limit” / „Do zrealizowania”, „Wykonanie” (percent) → „% planu”, „Łączna płynność” → „Płynność dysponowalna”.
+- 0043: „Dochody” → „Przychody”, „Zrealizowano” → „Wykonanie”, „Pozostało” → „Pozostały limit” / „Do zrealizowania”, „Wykonanie” (percent) → „% planu”, „Łączna płynność” → „Suma kont”.
 - 0044: „z lokatami” → „konta i lokaty”.
 - 0045: „Dochody” and „Suma dochodów” → „Przychody”, „Suma przychodów”; „Realizacja | Pozostało | Wykonanie” → „Wykonanie | Pozostały limit | % planu”; „Otwórz budżet” → „Przejdź do budżetu”.
 - 0050: „Planowane dochody”, „Dochody” → „Planowane przychody”, „Przychody”; „Otwórz budżet” → „Przejdź do budżetu”.
@@ -295,6 +298,7 @@ State of 2026-12-01 (`development`, dc62249c). S-51 checks it again before its p
   - `:311` `budget.execution`, `:331` `budget.progress`, `:526` `reports.amount`
   - `:585,592` the Month Summary („Faktycznie (Wynik)” → „Wynik”)
 - **Year remainder.**
+  - `dashboard.remaining` is one header for both type tables (`DashboardExecutionPanel.vue:77,113`, `CategoryMeterRow.vue:67`): S-51 splits it by type
   - `ui.php:245` `dashboard.remaining`, `:312` `budget.remaining` (dead, asserted in a test), `:398` (Align dialog sentence „Pozostało będzie…”)
   - `:979` `operations.preview_category_limit`, `:1160-1161` `available_limit_hint`, `over_limit_warning`
 - **Income.**
@@ -303,8 +307,9 @@ State of 2026-12-01 (`development`, dc62249c). S-51 checks it again before its p
 - **Phase.** `ui.php:473`, `:572-573`; `pl.json:42` („Wykonanie budżetu rozpoczęte.” → „Realizacja budżetu rozpoczęta.”), `:61,65`.
 - **Own Transfer / Capital Movement.**
   - `ui.php:51`, `:779`
-  - `pl.json:26`, `:28`, `:44-46`, `:52-54`, `:63`, `:69`, `:75-80`, `:120-122`
-- **Liquidity and Total funds captions.** `ui.php:714` (`DashboardHoldings.vue:146`), `:260`, `:756`.
+  - `pl.json:26`, `:28`, `:44-46`, `:52-54`, `:63`, `:69`, `:75-80`, `:103`, `:115` („przelewu” alone), `:120-122`
+  - S-51 also searches for „przelew”, not only „Przelew własny”
+- **Accounts footer and Total funds captions.** `ui.php:714` (`DashboardHoldings.vue:146`, „Łączna płynność” → „Suma kont”; the sum itself does not change), `:260`, `:756`.
 - **Landing.** `ui.php:1220` („łączne środki z lokatami”, „osobno od wykonania budżetu”: the amount, so „Wykonanie” stays in a form S-51 words, and the caption follows Total funds).
 - **Set-aside.** `ui.php:159-160`, `:641`; the switch `:643-644` stays.
 - **Fixed Charge.** `ui.php:607` („rachunki wg faktu…”); the S-53 tile when it lands.
@@ -321,11 +326,13 @@ State of 2026-12-01 (`development`, dc62249c). S-51 checks it again before its p
   - `resources/js/lib/reports-fixtures.ts:1495,1858` („Budżet w przygotowaniu”)
   - `resources/js/pages/dev/DialogsKitchenSink.vue:868` (the Align dialog sentence with „Pozostało”)
   - `resources/js/pages/dev/DashboardKitchenSink.vue:42,50`, `resources/js/pages/dev/AgendaKitchenSink.vue:33` („Otwórz budżet…”)
-  - `resources/js/pages/dev/ImportPreviewSink.vue:319` („Przelew własny”)
+  - `resources/js/pages/dev/ImportPreviewSink.vue:319`, `resources/js/lib/import-preview-fixtures.ts:124` („Przelew własny”)
+  - `resources/js/pages/dev/DialogsKitchenSink.vue:216-219`, `BudgetKitchenSink.vue:576,596,621`, `MonthPlanSink.vue:296`, `SettingsKitchenSink.vue:110`, `OperationsSink.vue:85` (scenario descriptions)
+- **CSS comments (optional):** `resources/css/app.css:1613` („Plan aktualny”), `:2458`, `:2501` („Dochody”, „Suma dochodów”)
 - **Rules and docs:**
   - `.ai/rules/js.md:40`, `.ai/rules/js-month-plan.md:15`, `.ai/rules/js-operations.md:23`
-  - `context/foundation/design-system.md:58` („Przelew własny”), `:76` („ruch kapitałowy”), `:89`, `:93` („dostępny limit”, „z lokatami”), `:120` („Plan aktualny”), `:55`, `:74`, `:106` (dochód); S-51 greps the whole file again
-  - `README.pl.md:33` („jego wykonanie” for the phase), `:35` („plan aktualny”), `:42`, `:46`, `:176` („dochód gotówkowy”)
+  - `context/foundation/design-system.md:58` („Przelew własny”), `:76` („ruch kapitałowy”), `:89`, `:93` („dostępny limit”, „z lokatami”), `:120` („Plan aktualny”), `:55`, `:74`, `:106` (dochód), `:18` („przelewu własnego”), `:19`, `:72` („dostępny limit”), `:99` („odkładam / dobieram”), `:100` (the Dashboard line: „Otwórz budżet”, „Dochody”, „Plan bieżący | Realizacja | Pozostało | Wykonanie”), `:102` („Dochód”); S-51 greps the whole file again
+  - `README.pl.md:35` („plan aktualny”), `:42`, `:46`, `:176` („dochód gotówkowy”)
   - `context/foundation/test-plan.md:212` („w wykonaniu”)
   - Code comments (optional): `resources/js/lib/operations-create-availability.ts:13` („Przelew własny”)
 - **Unchanged:** `app/Mcp/**` tool descriptions (English), the Import format column labels `ui.php:1055-1056`, Agenda's „stałe opłaty” `:692-694`, the phase badge and start action `ui.php:300-305` („Realizacja”, „Rozpocznij realizację”).
