@@ -8,12 +8,12 @@ import { formatDayMonth, formatMoney } from '@/lib/format';
 
 withDefaults(
     defineProps<{
-        /** `approve`: an approvable Proposal; `change`: change mode of an approved plan (ADR-0116). */
+        /** `approve`: an approvable Proposal; `change`: change mode of an approved plan (ADR-0117). */
         mode: 'approve' | 'change';
         processing: boolean;
         canSubmit: boolean;
-        /** The live To Spend of the typed amounts. */
-        toSpendMinorUnits: number;
+        /** The live To Spend of the typed amounts; null while one of them cannot be read. */
+        toSpendMinorUnits: number | null;
         /** The deadline of a Proposal ('YYYY-MM-DD', from the server, ADR-0109). */
         approveBy?: string | null;
         error?: string;
@@ -81,12 +81,16 @@ const invalidCountId = useId();
                 <span
                     class="font-semibold tabular-nums"
                     :class="
-                        toSpendMinorUnits < 0
+                        toSpendMinorUnits !== null && toSpendMinorUnits < 0
                             ? 'month-plan-editbar-negative'
                             : ''
                     "
                 >
-                    {{ formatMoney(toSpendMinorUnits) }}
+                    {{
+                        toSpendMinorUnits === null
+                            ? '—'
+                            : formatMoney(toSpendMinorUnits)
+                    }}
                 </span>
             </span>
             <div class="flex items-center gap-2">

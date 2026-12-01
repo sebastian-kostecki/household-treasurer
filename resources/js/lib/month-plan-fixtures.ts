@@ -775,7 +775,7 @@ export const groupedReading = buildMonthPlanReading({
     expense_groups: expenseGroups,
 });
 
-/** One source of a proposed amount per kind (ADR-0116), for the ⓘ. */
+/** One source of a proposed amount per kind (ADR-0117), for the ⓘ. */
 export const proposalSourceExamples: ProposalSource[] = [
     {
         kind: 'last_paid',

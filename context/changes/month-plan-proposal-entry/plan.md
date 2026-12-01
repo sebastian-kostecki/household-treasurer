@@ -42,7 +42,7 @@ In the Month Plan, Enter in an amount field moves to the next field and never su
 - On the last field Enter does nothing. Enter never submits the form.
 - An approvable Proposal shows a sticky bar at the bottom: „Zatwierdź do 31.01, 23:59” · invalid-amount count / server error · „Do wydania 244,13 zł” (live) · [✓ Zatwierdź]. „Zatwierdź” no longer stands in the title row.
 - The change-mode bar („Edycja planu”) also shows the live „Do wydania”.
-- Every Category row of a Proposal (editable or not; join-candidate rows excluded) has an ⓘ at the Plan amount that opens on tap, click or focus. It names the source with its month and amount, including „Nie było w planie grudnia 2026” for a 0 proposed because the line is missing from the source month. The set-aside row has one when its amount is a copy (not the Default Set-aside Percent); a set-aside of 0 with neither a source month nor a Default Set-aside Percent has none.
+- Every Category row of a Proposal (editable or not; join-candidate rows excluded) has an ⓘ at the Plan amount that opens on tap, click, Enter or Space. It names the source with its month and amount, including „Nie było w planie grudnia 2026” for a 0 proposed because the line is missing from the source month. The set-aside row has one when its amount is a copy (not the Default Set-aside Percent); a set-aside of 0 with neither a source month nor a Default Set-aside Percent has none.
 - A Playwright `@gate` spec proves both behaviours:
   - Enter moves the focus and sends no approval;
   - the bar button sends one.
@@ -71,7 +71,7 @@ Verify with `composer ci:check`, `npm run e2e:gate`, the `/dev/month-plan` kitch
 
 The work is split so that the dangerous behaviour stops first.
 
-- **Phase 1** writes ADR-0116 and a red Playwright gate spec, then a single form-level Enter handler. Phase 1 alone can ship as a fix: „Zatwierdź” stays in the title row until Phase 3.
+- **Phase 1** writes ADR-0117 and a red Playwright gate spec, then a single form-level Enter handler. Phase 1 alone can ship as a fix: „Zatwierdź” stays in the title row until Phase 3.
 - **Phase 2** makes the server say where each proposed amount comes from and by when to approve. The new props change on both sides with `assertInertia` tests.
 - **Phase 3** builds the UI on top: one bar component in two modes, the popover ⓘ, kitchen sink states, the UI guards, and docs.
 
@@ -88,7 +88,7 @@ The work is split so that the dangerous behaviour stops first.
   - When the target carries the amount-field marker (e.g. `data-plan-amount`), focus the next marked field that is rendered and visible in DOM order and select its text, as Tab does.
   - Fields in a collapsed Category Group or in the closed idle section are skipped.
   - The pure choice of the next index (`nextPlanAmountIndex(visibility: boolean[], from: number): number | null`) lives in `resources/js/lib/` with a Vitest. The DOM query stays in the page.
-- **Negative To Spend in the bar sits on `bg-primary`.** Do not put `text-destructive` on ink without checking contrast in both themes in the kitchen sink. If no existing token pairing reads well, show the sign with an existing Badge variant. A new colour token goes to `design-system.md` and ADR-0116 first.
+- **Negative To Spend in the bar sits on `bg-primary`.** Do not put `text-destructive` on ink without checking contrast in both themes in the kitchen sink. If no existing token pairing reads well, show the sign with an existing Badge variant. A new colour token goes to `design-system.md` and ADR-0117 first.
 
 ## Phase 1: Enter never submits the Month Plan
 
@@ -98,9 +98,9 @@ Record the decision, reproduce „Enter approves” in a gate spec (red), then s
 
 ### Changes Required:
 
-#### 1. ADR-0116
+#### 1. ADR-0117
 
-**File**: `context/foundation/adr/0116-month-plan-enter-and-approval-bar.md`
+**File**: `context/foundation/adr/0117-month-plan-enter-and-approval-bar.md`
 
 **Intent**: Record the S-50 decisions and amend ADR-0042:7:
 - Enter in a Month Plan amount field moves to the next field and never submits, in both modes.
@@ -108,7 +108,7 @@ Record the decision, reproduce „Enter approves” in a gate spec (red), then s
 - The bar shows the live To Spend in both modes and the deadline in a Proposal.
 - Each proposed amount has a popover ⓘ with its source. A popover, not a tooltip, because of ADR-0088:15.
 
-**Contract**: The next free number, 0116 (check `ls context/foundation/adr` again before writing; F-11 may claim a number in parallel). Format of the sibling ADRs. ADR-0042 gets an „Amended by ADR-0116” line if siblings do that.
+**Contract**: The next free number, 0117 (0116 went to F-11, which landed on `development` first). Format of the sibling ADRs. ADR-0042 gets an „Amended by ADR-0117” line if siblings do that.
 
 #### 2. Gate spec, red first
 
@@ -142,7 +142,7 @@ Record the decision, reproduce „Enter approves” in a gate spec (red), then s
 
 **File**: `.ai/rules/js-month-plan.md`
 
-**Intent**: One sentence saying that Enter never submits the Month Plan form and moves to the next amount field (ADR-0116), so later edits do not bring the bug back.
+**Intent**: One sentence saying that Enter never submits the Month Plan form and moves to the next amount field (ADR-0117), so later edits do not bring the bug back.
 
 **Contract**: A new sentence in the first section. Run `php artisan boost:index-rules` if the paths change (they do not).
 
@@ -306,7 +306,7 @@ One sticky bar in two modes with the live To Spend. In a Proposal it also shows 
   - a read-only future Proposal with ⓘ.
 - The fixtures carry `proposal_source` and `approve_by`.
 - The new component goes on both guard lists.
-- `design-system.md` and the rule describe the bar in two modes and the ⓘ popover (ADR-0116).
+- `design-system.md` and the rule describe the bar in two modes and the ⓘ popover (ADR-0117).
 
 **Contract**: The `/dev/month-plan` 7-state matrix gains these states. `npm run check:ui` is green. Screenshots at 1280 and 390 px go to `context/changes/month-plan-proposal-entry/screenshots/`.
 
@@ -380,6 +380,23 @@ None: no schema change and no data change.
 - ADR-0042 (bar and brand button), ADR-0060, ADR-0066 (proposal rules), ADR-0082 (Default Set-aside Percent), ADR-0088 (no tooltip as the only carrier), ADR-0092, ADR-0109 (`approve_by`), ADR-0114
 - Earlier Proposal bar: `context/archive/2026-11-03-month-plan-ui-contract/plan.md:31,74,259-275`; moved away in `context/archive/2026-11-05-month-plan-atrament-ui/plan.md:358-387`
 - Code: `resources/js/pages/MonthPlan.vue:610-769`, `resources/js/components/MonthPlanEditBar.vue`, `app/Support/MonthPlanProposal.php:150-314`, `app/Http/Controllers/MonthPlanController.php:164-214`, `app/Support/DashboardNotices.php:241-247`, `resources/js/components/ColumnHeaderHint.vue`
+
+## Addendum: after the implementation review (2026-12-01)
+
+Deviations from the plan made during the implementation:
+
+- The kitchen sink shows each source kind closed, with its sentence beside the button; the open popover is seen by clicking it.
+- The form got no extra bottom room: the focused controls have a bottom scroll margin instead.
+- `lastPaidAmount` moved to the class `LastPaidAmounts`, because `MonthPlanProposal` grew past the Sloppy limit.
+
+Changes decided in the triage of `reviews/impl-review.md`; they replace the matching sentences above:
+
+- The ADR of this change is ADR-0117.
+- No set-aside source after a Draw in the source month.
+- Every ⓘ sentence begins „Propozycja:”; September reads „we wrześniu”; the button's `aria-label` is the Category name and the sentence.
+- Enter is stopped on every input of the form.
+- The scroll margin is `scroll-mb-56` below `xl` and `scroll-mb-28` from `xl`, on `.cell-input` and `.month-plan-source`.
+- The bar shows „—” while an amount cannot be read, and its submit is disabled while another month loads.
 
 ## Progress
 

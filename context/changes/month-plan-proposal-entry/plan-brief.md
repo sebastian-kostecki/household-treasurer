@@ -41,7 +41,7 @@ What else is there today:
 | Title row | No „Zatwierdź” | FR-013 says „only” in the bar; one brand button per view (ADR-0042). |
 | Change-mode bar | Also shows the live „Do wydania” | One component in two modes, and the effect of a change is visible while scrolling. |
 | Regression test | Playwright `@gate` spec, red first, approval request intercepted | Only a real browser shows implicit submission; interception keeps the red run from approving for real. |
-| Record | ADR-0116, amending ADR-0042:7 | The bar and the approval place are a recorded design decision. |
+| Record | ADR-0117, amending ADR-0042:7 | The bar and the approval place are a recorded design decision. |
 
 ## Scope
 
@@ -49,7 +49,7 @@ What else is there today:
 - Form-level Enter handling in both modes.
 - The source of each proposed amount and `approve_by` in the props (PHP + TS).
 - `MonthPlanEditBar` in `approve` / `change` modes with To Spend.
-- The Popover ⓘ; kitchen sink states, UI guards, design-system page, rule, ADR-0116.
+- The Popover ⓘ; kitchen sink states, UI guards, design-system page, rule, ADR-0117.
 - The gate spec.
 
 **Out of scope:**
@@ -73,7 +73,7 @@ What else is there today:
 
 | Phase | What it delivers | Key risk |
 | --- | --- | --- |
-| 1. Enter never submits | ADR-0116, a red→green gate spec, the Enter handler in both modes | The red run must not approve the e2e user's plan for real (interception). |
+| 1. Enter never submits | ADR-0117, a red→green gate spec, the Enter handler in both modes | The red run must not approve the e2e user's plan for real (interception). |
 | 2. Source and deadline from the server | `proposal_source`, `set_aside_source`, `approve_by` with Pest and `assertInertia` on PostgreSQL | Any change to a proposed amount; the MCP answer gaining a field. |
 | 3. Approval bar and ⓘ | The bar in two modes, „Zatwierdź” only in the bar, popover ⓘ, sink, guards, docs, screenshots | Negative To Spend readable on the `primary` bar; a 390 px bar covering the last row; a new button without `type="button"` becoming a submit that approves (the gate spec counts exactly one submit). |
 
@@ -82,7 +82,7 @@ What else is there today:
 
 ## Open Risks & Assumptions
 
-- ADR number 0116 may be claimed by F-11 in parallel; check before writing.
+- ADR number 0116 went to F-11; this change is ADR-0117.
 - The shadcn-vue Popover generator must work in the repo. If it does not, the implementer stops and asks instead of hand-writing `ui/`.
 - An aborted, intercepted approval request must not raise a `pageerror` in the gate spec; otherwise the spec fulfills it with an error response.
 - The local e2e database persists between runs: one leaked approval of the e2e user's current month breaks the spec's precondition until the database is reseeded. The spec checks the precondition first and says so.

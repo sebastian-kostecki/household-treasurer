@@ -1,4 +1,4 @@
-// E2E test: Enter in the Month Plan and the approval bar (S-50, ADR-0116).
+// E2E test: Enter in the Month Plan and the approval bar (S-50, ADR-0117).
 // Risk it protects: Enter in an amount field approves the Proposal through the
 // browser's implicit form submission, and approval cannot be undone. HTTP and
 // Vitest tests cannot see it, because only a real browser submits a form on
@@ -113,6 +113,19 @@ test(
             page.getByText('Niezatwierdzony', { exact: true }),
         ).toBeVisible();
 
+        // The form has only text fields today; a field of another type added
+        // later must not bring the implicit submission back.
+        await page.evaluate(() => {
+            const input = document.createElement('input');
+            input.type = 'number';
+            input.dataset.probe = 'true';
+            document.querySelector('input.cell-input')?.after(input);
+        });
+        await page.locator('input[data-probe]').press('Enter');
+
+        await expect(submitted).toHaveCount(0);
+        expect(approvalRequests.count).toBe(0);
+
         expect(pageErrors).toEqual([]);
     },
 );
@@ -148,15 +161,29 @@ test(
             .fill('987654,32');
         await expect.poll(() => bar.innerText()).not.toBe(before);
 
+        // An unreadable amount counts as 0 in the formula, so the bar shows no
+        // number at all.
+        const setAside = page.getByRole('textbox', {
+            name: 'Kwota',
+            exact: true,
+        });
+        await setAside.fill('abc');
+        await expect(bar).toContainText(/Do wydania\s+—/);
+        await expect(approve).toBeDisabled();
+        await setAside.fill('0,00');
+        await expect(approve).toBeEnabled();
+
         const form = page
             .locator('form')
             .filter({ has: page.locator('input.cell-input') });
         const hint = form.locator('button.month-plan-source').first();
         const popover = page.getByRole('dialog');
         await hint.click();
-        await expect(popover).toHaveText(
-            (await hint.getAttribute('aria-label')) ?? '',
-        );
+        await expect(popover).toHaveText(/^Propozycja: /);
+        // The accessible name says which Category, then the same sentence.
+        const label = (await hint.getAttribute('aria-label')) ?? '';
+        const sentence = (await popover.innerText()).trim();
+        expect(label.endsWith(`: ${sentence}`)).toBe(true);
         await page.keyboard.press('Escape');
         await expect(popover).toHaveCount(0);
         expect(approvalRequests.count).toBe(0);
@@ -181,6 +208,45 @@ test(
         await answered;
 
         expect(approvalRequests.count).toBe(1);
+        expect(pageErrors).toEqual([]);
+    },
+);
+
+test(
+    'a month plan cannot be approved while another month is loading',
+    { tag: '@gate' },
+    async ({ page }) => {
+        const pageErrors: Error[] = [];
+        page.on('pageerror', (error) => pageErrors.push(error));
+
+        const approvalRequests = await blockApproval(page);
+
+        await openCurrentMonthPlan(page);
+
+        // Held until the test lets it go: the strip already marks the clicked
+        // month, while the form still approves the one on screen.
+        let release = () => {};
+        const held = new Promise<void>((resolve) => {
+            release = resolve;
+        });
+        await page.route('**/month-plan?month=*', async (route) => {
+            await held;
+            await route.continue();
+        });
+
+        const approve = page.getByRole('button', {
+            name: 'Zatwierdź',
+            exact: true,
+        });
+        const strip = page.locator('[role="group"][aria-busy]');
+        await strip.locator('button:not([aria-current])').first().click();
+
+        await expect(strip).toHaveAttribute('aria-busy', 'true');
+        await expect(approve).toBeDisabled();
+
+        release();
+        await expect(strip).toHaveAttribute('aria-busy', 'false');
+        expect(approvalRequests.count).toBe(0);
         expect(pageErrors).toEqual([]);
     },
 );

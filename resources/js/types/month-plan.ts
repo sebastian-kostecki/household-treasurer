@@ -19,7 +19,7 @@ export type MonthYearComparison = {
     is_over_year: boolean;
 };
 
-/** Where a proposed amount comes from (ADR-0116). */
+/** Where a proposed amount comes from (ADR-0117). */
 export type ProposalSource =
     | {
           kind: 'previous_month';

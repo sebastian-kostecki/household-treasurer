@@ -1,5 +1,5 @@
 /**
- * The amount field Enter moves to (ADR-0116): the first visible one after
+ * The amount field Enter moves to (ADR-0117): the first visible one after
  * `from`, or null at the end (no wrap).
  */
 export function nextPlanAmountIndex(

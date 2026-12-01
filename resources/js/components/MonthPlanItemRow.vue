@@ -241,6 +241,7 @@ const deviationClass = computed(() =>
             <MonthPlanProposalSource
                 v-if="row.proposal_source !== null"
                 :source="row.proposal_source"
+                :name="row.name"
             />
             <input
                 v-if="hasAmountField"

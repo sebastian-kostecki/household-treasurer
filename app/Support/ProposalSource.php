@@ -3,7 +3,7 @@
 namespace App\Support;
 
 /**
- * Where a proposed amount of a Month Plan comes from: the branch the proposal took (ADR-0116).
+ * Where a proposed amount of a Month Plan comes from: the branch the proposal took (ADR-0117).
  *
  * `NotInPreviousMonth` is a source month that has no amount for the line, so the proposal is 0; it
  * never reads as `PreviousMonth`.

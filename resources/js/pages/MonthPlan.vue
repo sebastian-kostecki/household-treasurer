@@ -499,6 +499,9 @@ function rowState(row: MonthPlanItem): MonthPlanRowState {
 
 const idleOpen = ref(false);
 
+/** The month strip already marks the clicked month; the form still holds the one shown. */
+const isMonthLoading = ref(false);
+
 const incomeRows = computed(() =>
     visibleRows(props.monthPlan?.income_items ?? []),
 );
@@ -567,8 +570,8 @@ function touchAmount(categoryId: number): void {
 }
 
 /**
- * Enter never submits the Month Plan, because approval cannot be undone; in an
- * amount field it moves to the next visible one (ADR-0116).
+ * Enter in any input never submits the Month Plan, because approval cannot be
+ * undone; in an amount field it moves to the next visible one (ADR-0117).
  */
 function onFormKeydown(event: KeyboardEvent): void {
     const field = event.target;
@@ -576,8 +579,7 @@ function onFormKeydown(event: KeyboardEvent): void {
     if (
         event.key !== 'Enter' ||
         event.isComposing ||
-        !(field instanceof HTMLInputElement) ||
-        field.type !== 'text'
+        !(field instanceof HTMLInputElement)
     ) {
         return;
     }
@@ -689,6 +691,7 @@ const toSpendLabel = computed<'live' | 'final' | 'default'>(() => {
                 :viewed-month="viewedMonth"
                 :month-url="monthUrl"
                 :month-states="monthPlan.month_states"
+                @loading="isMonthLoading = $event"
             />
 
             <IndexEmptyState
@@ -769,16 +772,21 @@ const toSpendLabel = computed<'live' | 'final' | 'default'>(() => {
                     </AlertDescription>
                 </Alert>
 
-                <!-- The last child of the form: its submit is the only way to approve or save (ADR-0116). -->
+                <!-- The last child of the form: its submit is the only way to approve or save (ADR-0117). -->
                 <MonthPlanEditBar
                     v-if="isEditable && toSpendReading !== null"
                     :mode="isChanging ? 'change' : 'approve'"
                     :processing="processing"
                     :can-submit="
+                        !isMonthLoading &&
                         allAmountsValid &&
                         (!isChanging || submittedAmounts.length > 0)
                     "
-                    :to-spend-minor-units="toSpendReading.toSpendMinorUnits"
+                    :to-spend-minor-units="
+                        allAmountsValid
+                            ? toSpendReading.toSpendMinorUnits
+                            : null
+                    "
                     :approve-by="monthPlan.approve_by"
                     :invalid-count="invalidAmountCount"
                     :error="errors.items"

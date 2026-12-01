@@ -772,6 +772,18 @@ class MonthPlanProposalTest extends TestCase
         );
     }
 
+    public function test_a_zero_set_aside_after_a_draw_is_not_named_as_a_copy(): void
+    {
+        $budget = $this->budget(2026);
+        $this->food($budget);
+        $this->approve($budget, 10, [], -50_000);
+
+        $reading = MonthPlanProposal::forBudget($budget, $this->day(2026, 11, 10))->reading(11);
+
+        $this->assertSame(0, $reading->setAsideMinorUnits);
+        $this->assertNull($reading->setAsideSource);
+    }
+
     public function test_a_set_aside_from_the_default_percent_has_no_source(): void
     {
         $this->user = User::factory()->withDefaultSetAsidePercent(10)->create();

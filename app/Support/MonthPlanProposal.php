@@ -205,7 +205,8 @@ class MonthPlanProposal
             $amounts,
             max(0, $source->setAsideMinorUnits ?? 0),
             proposalSources: $sources,
-            setAsideSource: $source === null ? null : $this->previousMonthSource($budget, $month, $source),
+            // After a Draw the proposed 0 is not a copy of the source month (glossary, Set-aside).
+            setAsideSource: $source === null || $source->setAsideMinorUnits < 0 ? null : $this->previousMonthSource($budget, $month, $source),
         );
     }
 

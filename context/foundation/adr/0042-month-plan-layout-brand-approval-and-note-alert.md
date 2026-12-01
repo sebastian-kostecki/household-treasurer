@@ -10,4 +10,4 @@ We rejected plan sums as the Income and Expenses measures (the equation in the T
 
 Superseded in part by ADR-0060: the Month Plan table has a column "Zatwierdzony" before "Plan" with a direction arrow, and the caption of the approved amount ("Zatwierdzono: …") is gone.
 
-Amended by ADR-0116: the bottom bar is shown also for an approvable Proposal, not only in change mode, and „Zatwierdź” stands in it instead of the title row; Enter never submits the Month Plan.
+Amended by ADR-0117: the bottom bar is shown also for an approvable Proposal, not only in change mode, and „Zatwierdź” stands in it instead of the title row; Enter never submits the Month Plan.

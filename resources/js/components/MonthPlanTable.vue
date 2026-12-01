@@ -409,6 +409,7 @@ const expenseRowsEmpty = computed(
                     <MonthPlanProposalSource
                         v-if="setAsideSource"
                         :source="setAsideSource"
+                        :name="t.month_plan.set_aside"
                     />
                     <input
                         v-if="editable"

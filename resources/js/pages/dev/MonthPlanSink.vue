@@ -805,7 +805,7 @@ const stripMonth = ref(11);
                     class="flex items-center gap-3"
                     :data-source-example="source.kind"
                 >
-                    <MonthPlanProposalSource :source="source" />
+                    <MonthPlanProposalSource :source="source" name="Przykład" />
                     <span>{{ monthPlanProposalSourceText(source, t) }}</span>
                 </li>
             </ul>
@@ -890,7 +890,7 @@ const stripMonth = ref(11);
                 <MonthPlanEditBar
                     mode="approve"
                     approve-by="2027-01-31"
-                    :to-spend-minor-units="-12_345_678"
+                    :to-spend-minor-units="null"
                     :processing="false"
                     :can-submit="false"
                     :invalid-count="2"
@@ -936,7 +936,7 @@ const stripMonth = ref(11);
             <MonthPlanEditBar
                 mode="approve"
                 approve-by="2027-01-31"
-                :to-spend-minor-units="24_413"
+                :to-spend-minor-units="null"
                 :processing="false"
                 :can-submit="false"
                 :invalid-count="2"
@@ -949,7 +949,7 @@ const stripMonth = ref(11);
             />
             <MonthPlanEditBar
                 mode="change"
-                :to-spend-minor-units="95_000"
+                :to-spend-minor-units="null"
                 :processing="false"
                 :can-submit="false"
                 :invalid-count="2"
@@ -961,7 +961,7 @@ const stripMonth = ref(11);
             <MonthPlanEditBar
                 mode="approve"
                 approve-by="2027-01-31"
-                :to-spend-minor-units="24_413"
+                :to-spend-minor-units="null"
                 :processing="false"
                 :can-submit="false"
                 :invalid-count="1"
@@ -976,7 +976,7 @@ const stripMonth = ref(11);
             />
             <MonthPlanEditBar
                 mode="change"
-                :to-spend-minor-units="95_000"
+                :to-spend-minor-units="null"
                 :processing="false"
                 :can-submit="false"
                 :invalid-count="1"

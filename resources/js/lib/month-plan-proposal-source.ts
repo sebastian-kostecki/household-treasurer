@@ -7,14 +7,19 @@ type SourceTranslations = Pick<
     'month_plan' | 'budget' | 'categories'
 >;
 
-/** The one sentence of the ⓘ at a proposed amount (ADR-0116). */
+/** The one sentence of the ⓘ at a proposed amount (ADR-0117). */
 export function monthPlanProposalSourceText(
     source: ProposalSource,
     t: SourceTranslations,
 ): string {
     switch (source.kind) {
         case 'last_paid':
-            return t.month_plan.source_last_paid
+            // „we wrześniu”, not „w wrześniu”: September has its own sentence.
+            return (
+                source.month === 9
+                    ? t.month_plan.source_last_paid_september
+                    : t.month_plan.source_last_paid
+            )
                 .replace(
                     ':month',
                     t.budget[`month_name_locative_${source.month}`],
