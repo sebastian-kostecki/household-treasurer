@@ -95,7 +95,7 @@ Foundations below assume these are present and do NOT re-scaffold them.
 - **Parallel with:** F-12, F-13, F-10, S-61, S-59, S-60, S-50, S-62, S-63, S-64, S-65, S-53, S-49
 - **Blockers:** —
 - **Unknowns:**
-  - „Faktycznie” or „Wydane” for the actual amount of the month, and the other names on the list (PRD Open Question 1). — Owner: user. Block: no (this is the content of the decision).
+  - Resolved 2026-12-01: „Faktycznie” for the actual amount of the month; the other names on the list are in ADR-0116 (PRD Open Question 1).
 - **Risk:** Documents only; it ships in 1.7.0 but changes no view, because Agenda is built on today's names and S-51 renames everything at once (FR-012).
 - **Status:** in-progress
 
@@ -195,7 +195,7 @@ Foundations below assume these are present and do NOT re-scaffold them.
 
 ### S-62: Planned purchase list
 
-- **Outcome:** user adds, edits and deletes a planned purchase (month, description, expense Category, amount exact or „ok.”), sees on Agenda the list for later months with no horizon limit („brak budżetu RRRR” in a year without a Budget), and sees a month's purchases on its „to pay” list with two totals („rachunki do zapłaty X · zakupy ok. Y”); backups carry purchases, older snapshots still restore, and rolling back the release refuses while any purchase exists
+- **Outcome:** user adds, edits and deletes a planned purchase (month, description, expense Category, amount exact or „ok.”), sees on Agenda the list for later months with no horizon limit („brak budżetu RRRR” in a year without a Budget), and sees a month's purchases on its „to pay” list with two totals („stałe opłaty do zapłaty X · zakupy ok. Y”); backups carry purchases, older snapshots still restore, and rolling back the release refuses while any purchase exists
 - **Change ID:** planned-purchase-list
 - **PRD refs:** US-02, FR-003, FR-004, FR-007, FR-010, FR-020
 - **Prerequisites:** F-13, S-61
@@ -244,7 +244,7 @@ Foundations below assume these are present and do NOT re-scaffold them.
 
 ### S-53: Dashboard with the month first
 
-- **Outcome:** user sees the month first on the Dashboard: planned income / expenses / balance as one line, Accounts and Term Deposits above the budget block on a phone, notice cards with full labels, „as of” stated once, and one month tile with „Do wydania X” (to the Month Plan) and „Rachunki do zapłaty Y, zakupy ok. Z” (to Agenda) replacing the S-61 tile; every notice keeps its link to its filtered place (ADR-0050)
+- **Outcome:** user sees the month first on the Dashboard: planned income / expenses / balance as one line, Accounts and Term Deposits above the budget block on a phone, notice cards with full labels, „as of” stated once, and one month tile with „Do wydania X” (to the Month Plan) and „Stałe opłaty do zapłaty Y, zakupy ok. Z” (to Agenda) replacing the S-61 tile; every notice keeps its link to its filtered place (ADR-0050)
 - **Change ID:** dashboard-month-first
 - **PRD refs:** FR-016
 - **Prerequisites:** S-61, S-62
@@ -275,7 +275,7 @@ Foundations below assume these are present and do NOT re-scaffold them.
 - **Parallel with:** S-59, S-60, S-50
 - **Blockers:** —
 - **Unknowns:** —
-- **Risk:** Last on purpose: renaming before S-49 and S-53 rebuild their views would mean renaming twice; copy in tests and E2E selectors changes with it.
+- **Risk:** Last on purpose: renaming before S-49 and S-53 rebuild their views would mean renaming twice; copy in tests and E2E selectors changes with it. The names come from ADR-0116: its „Replaces” column is the search list, and the code map in `context/changes/one-ui-name-per-concept/plan.md` („Code places for S-51”) is the starting point.
 - **Status:** proposed
 
 ## Backlog Handoff

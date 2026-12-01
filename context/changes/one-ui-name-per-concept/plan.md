@@ -317,6 +317,11 @@ State of 2026-12-01 (`development`, dc62249c). S-51 checks it again before its p
   - `tests/Feature/AppShellTest.php:54,58` (stays „szkic”)
   - `tests/e2e/reports.spec.ts`, `tests/e2e/reports-view.spec.ts`
   - `resources/js/lib/category-filter-options.test.ts`, `resources/js/lib/import-row-reasons.test.ts`
+- **Dev kitchen sinks and fixtures** (hard-coded copies of replaced names; S-51 greps `resources/js/pages/dev` and the `*fixtures.ts` files again):
+  - `resources/js/lib/reports-fixtures.ts:1495,1858` („Budżet w przygotowaniu”)
+  - `resources/js/pages/dev/DialogsKitchenSink.vue:868` (the Align dialog sentence with „Pozostało”)
+  - `resources/js/pages/dev/DashboardKitchenSink.vue:42,50`, `resources/js/pages/dev/AgendaKitchenSink.vue:33` („Otwórz budżet…”)
+  - `resources/js/pages/dev/ImportPreviewSink.vue:319` („Przelew własny”)
 - **Rules and docs:**
   - `.ai/rules/js.md:40`, `.ai/rules/js-month-plan.md:15`, `.ai/rules/js-operations.md:23`
   - `context/foundation/design-system.md:58` („Przelew własny”), `:76` („ruch kapitałowy”), `:89`, `:93` („dostępny limit”, „z lokatami”), `:120` („Plan aktualny”), `:55`, `:74`, `:106` (dochód); S-51 greps the whole file again
@@ -377,14 +382,14 @@ None. No stored data, prop, route or translation key changes.
 
 #### Automated
 
-- [x] 1.1 Exactly one ADR 0116
-- [x] 1.2 The ADR names every chosen name
-- [x] 1.3 The ADR carries the worked examples
-- [x] 1.4 Every replaced variant sits on an _Avoid_ line of the glossary
-- [x] 1.5 The glossary cites the ADR in the touched entries
-- [x] 1.6 Month Remaining, Year after the Month and To Spend are untouched
-- [x] 1.7 Eight older ADRs point at 0116
-- [x] 1.8 Only documents under context/ changed
+- [x] 1.1 Exactly one ADR 0116 — a3e52f86
+- [x] 1.2 The ADR names every chosen name — a3e52f86
+- [x] 1.3 The ADR carries the worked examples — a3e52f86
+- [x] 1.4 Every replaced variant sits on an _Avoid_ line of the glossary — a3e52f86
+- [x] 1.5 The glossary cites the ADR in the touched entries — a3e52f86
+- [x] 1.6 Month Remaining, Year after the Month and To Spend are untouched — a3e52f86
+- [x] 1.7 Eight older ADRs point at 0116 — a3e52f86
+- [x] 1.8 Only documents under context/ changed — a3e52f86
 
 #### Manual
 
@@ -395,11 +400,11 @@ None. No stored data, prop, route or translation key changes.
 
 #### Automated
 
-- [ ] 2.1 PRD Open Question 1 cites the ADR
-- [ ] 2.2 No „rachunki do zapłaty” left in the PRD and roadmap
-- [ ] 2.3 The roadmap points F-11 and S-51 at the ADR
-- [ ] 2.4 The code map still matches the code
-- [ ] 2.5 Only documents under context/ changed
+- [x] 2.1 PRD Open Question 1 cites the ADR
+- [x] 2.2 No „rachunki do zapłaty” left in the PRD and roadmap
+- [x] 2.3 The roadmap points F-11 and S-51 at the ADR
+- [x] 2.4 The code map still matches the code
+- [x] 2.5 Only documents under context/ changed
 
 #### Manual
 
