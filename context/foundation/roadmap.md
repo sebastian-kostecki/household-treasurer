@@ -50,7 +50,7 @@ The user cannot see in one place what is still to pay this month, and has no pla
 | S-61 | agenda-to-pay                   | see in „Agenda” and on a Dashboard tile which Fixed Charges are paid and which are „do zapłaty”, with the total        | F-12                   | US-01, FR-001, FR-002, FR-018           | done        |
 | S-59 | security-and-phone-copy-fixes   | read Polish security sections, a phone menu without key hints, readable Budget headers and a clear „Usuń konto”        | —                      | FR-014                                  | done        |
 | S-60 | reduced-motion-dialogs          | close dialogs without animation when reduced motion is set; browser tests stop waiting for animations (#277)           | —                      | FR-015                                  | done        |
-| S-50 | month-plan-proposal-entry       | fill a Proposal with Enter between fields, see where amounts come from, approve only in a sticky bar with To Spend     | —                      | FR-013                                  | in-progress |
+| S-50 | month-plan-proposal-entry       | fill a Proposal with Enter between fields, see where amounts come from, approve only in a sticky bar with To Spend     | —                      | FR-013                                  | done        |
 | S-62 | planned-purchase-list           | add, edit and delete planned purchases, see them by month and on the month's „to pay” list with two totals            | F-13, S-61             | US-02, FR-003, FR-004, FR-007, FR-010, FR-020 | proposed |
 | S-63 | purchase-in-month-plan-proposal | see a month's purchases in its Proposal on their Category, or against Collected on an Irregular Category               | S-62                   | US-02, FR-005, FR-013, FR-017, FR-018   | proposed |
 | S-64 | purchase-in-approved-plan       | answer „Dodać do planu?” / „Zdjąć z planu?” for a purchase in a month whose plan is approved                            | S-63                   | FR-006, FR-018                          | proposed |
@@ -191,7 +191,7 @@ Foundations below assume these are present and do NOT re-scaffold them.
 - **Unknowns:**
   - Does Enter in a Proposal amount field approve the plan today (PRD Open Question 3)? — Owner: plan (reproduce with a test first). Block: no.
 - **Risk:** In 1.7.0 because it protects the December and January approvals around the year turn; the „where from” hint learns purchases only in S-63.
-- **Status:** in-progress
+- **Status:** done
 
 ### S-62: Planned purchase list
 
@@ -390,3 +390,4 @@ This table is the clean handoff to Jira/Linear or any MCP-backed backlog. Includ
 - **S-60: user with reduced motion set sees dialogs (and likely sheets and notifications) close without animation per Atrament, and the browser tests run with reduced motion without the extra wait for animations** — Archived 2026-11-30 → `context/archive/2026-11-30-reduced-motion-dialogs/`. Lesson: —.
 - **S-61: user opens „Agenda” from the menu and the ⌘K palette and sees for the current month which Fixed Charges are paid and which are „do zapłaty” („zapłacone X · do zapłaty Y” for a shortfall over 10%), with the To Pay total, and the same total on a simple Dashboard tile that leads to Agenda; the Month Plan badge of a Fixed Charge follows To Pay (ADR-0114), with To Spend unchanged; every other amount and the MCP connector stay as today** — Archived 2026-12-01 → `context/archive/2026-11-30-agenda-to-pay/`. Lesson: —.
 - **F-11: (foundation) the glossary records one Polish UI name for each concept on the F-11 list (executed amount, remainder, plan, income, budget phase, Own Transfer, Capital Movement, Spendable Liquidity, Total funds caption, Set-aside, Fixed Charge, Counterparty, going to the Budget), including „Faktycznie” or „Wydane” for the actual amount of the month.** — Archived 2026-12-01 → `context/archive/2026-12-01-one-ui-name-per-concept/`. Lesson: —.
+- **S-50: user fills a Month Plan Proposal with Enter moving to the next field, sees where each proposed amount comes from and the deadline „zatwierdź do 31.12, 23:59”, and approves only by clicking „Zatwierdź” in a sticky bar that shows the live To Spend** — Archived 2026-12-01 → `context/archive/2026-12-01-month-plan-proposal-entry/`. Lesson: —.
