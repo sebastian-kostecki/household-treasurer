@@ -1,10 +1,10 @@
 ---
 change_id: one-ui-name-per-concept
 title: One ui name per concept
-status: impl_reviewed
+status: archived
 created: 2026-12-01
 updated: 2026-12-01
-archived_at: null
+archived_at: 2026-12-01T10:02:42Z
 ---
 
 ## Notes
