@@ -282,19 +282,19 @@ Foundations below assume these are present and do NOT re-scaffold them.
 
 | Roadmap ID | Change ID                       | Suggested issue title                                                    | Ready for `/10x-plan` | Notes                                              |
 | ---------- | ------------------------------- | ------------------------------------------------------------------------ | --------------------- | -------------------------------------------------- |
-| F-11       | one-ui-name-per-concept         | Glossary: one Polish name per concept                                    | yes                   | Issue #309; the names are the user's decision      |
+| F-11       | one-ui-name-per-concept         | Glossary: one Polish name per concept                                    | no                    | Done, archived 2026-12-01; issue #309              |
 | F-12       | agenda-to-pay-decision          | Glossary + ADR: Agenda and To Pay of a Fixed Charge                      | no                    | Done, archived 2026-11-30                          |
 | F-13       | planned-purchase-decision       | Glossary + ADR: planned purchase and its effect on the Proposal          | yes                   | Run `/10x-plan planned-purchase-decision`; #347    |
 | F-10       | month-plan-row-decision         | Glossary + ADR: what a Month Plan row shows                              | no                    | After F-13; issue #308                             |
-| S-61       | agenda-to-pay                   | Agenda: Fixed Charges paid and to pay, with a Dashboard tile             | yes                   | Run `/10x-plan agenda-to-pay`; closes issue #299   |
-| S-59       | security-and-phone-copy-fixes   | Polish security sections, phone menu, Budget headers, „Usuń konto”       | yes                   | Issue #320; patch 1.6.1                            |
-| S-60       | reduced-motion-dialogs          | Dialogs respect reduced motion; E2E drops the animation wait             | yes                   | Issue #277; patch 1.6.1                            |
-| S-50       | month-plan-proposal-entry       | Month Plan proposal: Enter between fields, sticky approval bar           | yes                   | Issue #311; release 1.7.0                          |
-| S-62       | planned-purchase-list           | Agenda: planned purchase list with backup and restore                    | no                    | After F-13 and S-61; issue #347                    |
+| S-61       | agenda-to-pay                   | Agenda: Fixed Charges paid and to pay, with a Dashboard tile             | no                    | Done, archived 2026-12-01; issue #299              |
+| S-59       | security-and-phone-copy-fixes   | Polish security sections, phone menu, Budget headers, „Usuń konto”       | no                    | Done, archived 2026-11-30; released in 1.6.1       |
+| S-60       | reduced-motion-dialogs          | Dialogs respect reduced motion; E2E drops the animation wait             | no                    | Done, archived 2026-11-30; released in 1.6.1       |
+| S-50       | month-plan-proposal-entry       | Month Plan proposal: Enter between fields, sticky approval bar           | no                    | Done, archived 2026-12-01; issue #311              |
+| S-62       | planned-purchase-list           | Agenda: planned purchase list with backup and restore                    | no                    | After F-13; issue #347                             |
 | S-63       | purchase-in-month-plan-proposal | Month Plan Proposal reads planned purchases                              | no                    | After S-62; issue #347                             |
 | S-64       | purchase-in-approved-plan       | Agenda: „Dodać do planu?” / „Zdjąć z planu?” in an approved month        | no                    | After S-63; issue #347                             |
 | S-65       | purchase-bought-and-overdue     | Agenda: „Kupione” with an operation link, overdue purchases              | no                    | After S-62; issue #347                             |
-| S-53       | dashboard-month-first           | Dashboard: the month first, full notice labels, one month tile           | no                    | After S-61 and S-62; issue #314                    |
+| S-53       | dashboard-month-first           | Dashboard: the month first, full notice labels, one month tile           | no                    | After S-62; issue #314                             |
 | S-49       | month-plan-row-at-a-glance      | Month Plan: „Zostało”, fewer numbers, section totals                     | no                    | After F-10 and S-63; issue #310                    |
 | S-51       | one-name-everywhere             | One name per concept in every view and message                           | no                    | Last; issue #312                                   |
 
@@ -304,7 +304,7 @@ This table is the clean handoff to Jira/Linear or any MCP-backed backlog. Includ
 
 1. **F-11: „Faktycznie” or „Wydane” for the actual amount of the month, and the other names of the consistency list?** — Owner: user. Block: F-11, then S-51 (PRD Open Question 1). Resolved on 2026-12-01: „Faktycznie”; the other names are in ADR-0116.
 2. **F-10: the new Polish name for Month Remaining, how an Even Annual month overrun shows, whether Year after the Month stays?** — Owner: user. Block: F-10, then S-49 (PRD Open Question 2).
-3. **S-50: does Enter in a Proposal amount field approve the plan today?** — Owner: plan (reproduce with a test first). Block: no; S-50 (PRD Open Question 3).
+3. **S-50: does Enter in a Proposal amount field approve the plan today?** — Owner: plan (reproduce with a test first). Block: no; S-50 (PRD Open Question 3). Resolved on 2026-12-01: it did; since S-50 Enter never approves or saves, in a Proposal or in change mode (ADR-0117).
 4. **Even Annual purchase: the Proposal adds the purchase to the month; should the year signal („W roku … z …”) also expect it?** — Owner: plan of release 1.8.0. Block: no; F-13, S-63 (PRD Open Question 4).
 5. **The glossary name of a planned purchase („zakup”, „planowany zakup”), under the _Avoid_ list („due date”, „Schedule”)?** — Owner: user, in the ADR of step 2. Block: F-13 (PRD Open Question 5). Resolved for bills on 2026-11-30: To Pay, „do zapłaty” (ADR-0114).
 6. ~~**The GitHub milestone „M-6: Views read at a glance”.**~~ Resolved 2026-11-30: renamed to „M-6: Agenda and views read at a glance” with #277, #299 and #347 added; S-52 and S-54…S-58 (#313, #315–#319) moved to the new GitHub milestone „Views read at a glance (later)”.
