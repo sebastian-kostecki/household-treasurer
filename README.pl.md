@@ -216,7 +216,7 @@ Słownik jest źródłem nazw. Unikaj synonimów, które ten plik wyklucza.
 
 ## Status projektu
 
-Wersja **1.6.1** działa na produkcji pod [budget.kostecki.dev](https://budget.kostecki.dev). Zmiany opisuje [`CHANGELOG.md`](CHANGELOG.md); każda wersja to tag na `main` i release na GitHubie.
+Wersja **1.7.0** działa na produkcji pod [budget.kostecki.dev](https://budget.kostecki.dev). Zmiany opisuje [`CHANGELOG.md`](CHANGELOG.md); każda wersja to tag na `main` i release na GitHubie.
 
 ## Licencja
 
