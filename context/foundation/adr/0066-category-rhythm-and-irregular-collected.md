@@ -65,3 +65,5 @@ We rejected:
 - a fund with transfers to a separate account (PRD v1, ADR-0033; PRD v3: the money stays on the main account).
 
 Amended by ADR-0104: the ADR-0030 point (Earmark) no longer holds, as Earmark left the glossary.
+
+Amended by ADR-0118: the Running Proposal copies the source month minus the Planned Purchases that amount contains; a Planned Purchase never sits on a Fixed Charge.

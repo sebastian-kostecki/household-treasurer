@@ -42,3 +42,5 @@ We rejected:
 - changing To Spend to the 10% rule: it changes amounts (FR-018);
 - no tolerance: Internet 60,97 against 61,00 would show „do zapłaty 0,03”;
 - an ADR-only F-12 with the glossary entry landing in S-61: F-13 extends the term before S-61 merges, and the content would sit in two places.
+
+Amended by ADR-0118: Agenda also lists Planned Purchases with a second total; To Pay is unchanged.
