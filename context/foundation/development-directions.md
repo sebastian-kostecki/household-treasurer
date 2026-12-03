@@ -171,7 +171,7 @@ An agent's review of further directions, written down at the user's request befo
 | 30  | Quick entry from a phone (PWA, home-screen shortcut)                                                                                                      | E5, T5 | issue #344 |
 | 31  | Read access for a second person                                                                                                                           | E5     | issue #345 |
 | 32  | Attachments: receipt, invoice, warranty with its end date                                                                                                 | new    | issue #346 |
-| 38  | Planned purchases: what to buy, from which Category and by when; worth building only when the date acts on the Month Plan Proposal of that month or on an „is there room for it” reading (details: „Planowane zakupy” below) | new    | issue #347; roadmap M-6 (F-13, S-62…S-65) |
+| 38  | Planned purchases: what to buy, from which Category and by when; worth building only when the date acts on the Month Plan Proposal of that month or on an „is there room for it” reading (details: „Planowane zakupy” below) | new    | issue #347; roadmap M-6 (F-13, S-62…S-65); ADR-0118 (decided 2026-12-03, built in S-62…S-65) |
 
 ### E. Engineering and quality
 

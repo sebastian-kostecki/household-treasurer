@@ -366,13 +366,13 @@ Documents only: the automated checks are `grep` and `git status`. The worked exa
 
 #### Automated
 
-- [x] 1.1 Exactly one ADR 0118
-- [x] 1.2 The glossary has the entry
-- [x] 1.3 To Pay avoids Planned Purchase
-- [x] 1.4 ADR-0118 names its relations
-- [x] 1.5 ADR-0118 carries the worked examples
-- [x] 1.6 The older ADRs and AGENTS.md point at 0118
-- [x] 1.7 Only documents changed
+- [x] 1.1 Exactly one ADR 0118 — df38003e
+- [x] 1.2 The glossary has the entry — df38003e
+- [x] 1.3 To Pay avoids Planned Purchase — df38003e
+- [x] 1.4 ADR-0118 names its relations — df38003e
+- [x] 1.5 ADR-0118 carries the worked examples — df38003e
+- [x] 1.6 The older ADRs and AGENTS.md point at 0118 — df38003e
+- [x] 1.7 Only documents changed — df38003e
 
 #### Manual
 
@@ -383,11 +383,11 @@ Documents only: the automated checks are `grep` and `git status`. The worked exa
 
 #### Automated
 
-- [ ] 2.1 No Fixed Charge left in FR-005
-- [ ] 2.2 Both open questions resolved in the PRD
-- [ ] 2.3 The roadmap cites the ADR
-- [ ] 2.4 development-directions cites the ADR
-- [ ] 2.5 Only documents changed
+- [x] 2.1 No Fixed Charge left in FR-005
+- [x] 2.2 Both open questions resolved in the PRD
+- [x] 2.3 The roadmap cites the ADR
+- [x] 2.4 development-directions cites the ADR
+- [x] 2.5 Only documents changed
 
 #### Manual
 
