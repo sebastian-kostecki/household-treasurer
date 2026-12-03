@@ -18,3 +18,5 @@ We rejected:
 - Shift+Enter or arrow keys to go back: Shift+Tab already does (in a Proposal by way of the row's ⓘ).
 
 Relation to other ADRs. Amends ADR-0042: the sticky bar is shown also for an approvable Proposal, and „Zatwierdź” stands in it instead of the title row. The Button variant `brand` stays at most one per view. No rule in `context/foundation/glossary.md` changes: what approval does is the same.
+
+Amended by ADR-0118: the „where from” hint names the Planned Purchases and the subtraction.

@@ -316,11 +316,15 @@ The product documents say what ADR-0118 decided, and the slices start from a cod
   - `app/Support/ProposalSource.php:11-14` and `resources/js/lib/month-plan-proposal-source.ts`: the hint.
   - The Irregular expected bill from `app/Support/IrregularCollected.php:145-173` and `app/Support/CollectedCalculator.php:28-31`.
   - The amount invariants (`tests/Fixtures/amount-invariants/**`, `.ai/rules/month-calculators.md`) on PostgreSQL.
-  - Readers of the Proposal whose numbers change: `app/Support/MonthToSpend.php`, `app/Support/EntryToSpendInputs.php` (Operations, CSV Import), `app/Mcp/Tools/MonthPlanTool.php`, `CurrentMonthReading` (Dashboard, Agenda, MCP), `ApproveMonthPlan`; the parity tests `tests/Unit/ToSpendCalculatorParityTest.php`, `tests/Feature/EntryToSpendParityTest.php`.
+  - Readers of the Proposal whose numbers change: `app/Support/MonthToSpend.php`, `app/Support/EntryToSpendInputs.php` (Operations, CSV Import), `app/Mcp/Tools/MonthPlanTool.php`, `CurrentMonthReading` (Dashboard, Agenda, MCP), `ApproveMonthPlan`, `app/Actions/RecordCashOperation.php`; the parity tests `tests/Unit/ToSpendCalculatorParityTest.php`, `tests/Feature/EntryToSpendParityTest.php`.
 - **S-64 (approved month):** `app/Actions/ChangeMonthPlan.php` (writes `current_amount_minor_units` only, refuses a past month at `:40-44`), and `app/Actions/ApproveMonthPlan.php:106-133`, where approval sets the in-plan month.
 - **S-65 (bought, overdue):**
   - The link to a Financial Operation; the operation's deletion drops the link.
   - Import (`app/Support/CsvImport/**`) and the operation dialogs stay untouched (FR-019).
+
+### Addendum from the implementation review (2026-12-03)
+
+ADR-0118 now differs from the text above (`reviews/impl-review.md`, F1–F10): a purchase part on the Month Plan item and an in-plan amount on the purchase replace „Running copy by in-plan month”; „Dodać do planu?” is also asked on a move into an approved month; Agenda's Y leaves out purchases whose Category became a Fixed Charge; a purchase joins its Category and blocks deleting it; a purchase bought in its month stays in that month's Proposal, which replaces „A bought purchase never enters a Proposal” (F6, agreed by the user). The ADR is authoritative.
 
 ### Success Criteria:
 

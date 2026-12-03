@@ -220,7 +220,7 @@ Foundations below assume these are present and do NOT re-scaffold them.
 
 ### S-64: Purchase in a month with an approved plan
 
-- **Outcome:** user adding a purchase to a month whose plan is approved answers „Dodać do planu?”; yes raises the Current Month Plan of the Category (the Approved Month Plan stays) and To Spend falls; moving or deleting that purchase later asks „Zdjąć z planu?”, changing its amount asks „Zmienić plan o ±D?” and changing its Category asks „Zdjąć z planu?” on the old one and „Dodać do planu?” on the new one; not asked when the month holding the purchase is past, and not asked on an Irregular Category
+- **Outcome:** user adding a purchase to a month whose plan is approved answers „Dodać do planu?”; yes raises the Current Month Plan of the Category (the Approved Month Plan stays) and To Spend falls; moving a purchase into such a month asks the same; moving or deleting that purchase later asks „Zdjąć z planu?”, changing its amount asks „Zmienić plan o ±D?” and changing its Category asks „Zdjąć z planu?” on the old one and „Dodać do planu?” on the new one; not asked when the month holding the purchase is past, and not asked on an Irregular Category
 - **Change ID:** purchase-in-approved-plan
 - **PRD refs:** FR-006, FR-018
 - **Prerequisites:** S-63
@@ -232,7 +232,7 @@ Foundations below assume these are present and do NOT re-scaffold them.
 
 ### S-65: Bought and overdue
 
-- **Outcome:** user marks a purchase „Kupione”, optionally linking one operation of that Category and month from a list that suggests close amounts (deleting the operation later only drops the link); „Kupione” before the purchase month moves the purchase to the month of buying, with a link in that month (and „Zdjąć z planu?” if the former month is approved with it), while an overdue purchase offers operations from its month through the current month; a purchase not bought in its month shows as overdue at the top of Agenda until moved, bought or deleted; Import and the operation dialogs stay silent about purchases
+- **Outcome:** user marks a purchase „Kupione”, optionally linking one operation of that Category and month from a list that suggests close amounts (deleting the operation later only drops the link); „Kupione” before the purchase month moves the purchase to the month of buying, with a link in that month (and „Zdjąć z planu?” if the former month is approved with it, „Dodać do planu?” if the month of buying is approved), a purchase bought in its own month staying in that month's Proposal, while an overdue purchase offers operations from its month through the current month; a purchase not bought in its month shows as overdue at the top of Agenda until moved, bought or deleted; Import and the operation dialogs stay silent about purchases
 - **Change ID:** purchase-bought-and-overdue
 - **PRD refs:** US-02, FR-008, FR-009, FR-019
 - **Prerequisites:** S-62
@@ -284,7 +284,7 @@ Foundations below assume these are present and do NOT re-scaffold them.
 | ---------- | ------------------------------- | ------------------------------------------------------------------------ | --------------------- | -------------------------------------------------- |
 | F-11       | one-ui-name-per-concept         | Glossary: one Polish name per concept                                    | no                    | Done, archived 2026-12-01; issue #309              |
 | F-12       | agenda-to-pay-decision          | Glossary + ADR: Agenda and To Pay of a Fixed Charge                      | no                    | Done, archived 2026-11-30                          |
-| F-13       | planned-purchase-decision       | Glossary + ADR: planned purchase and its effect on the Proposal          | yes                   | Run `/10x-plan planned-purchase-decision`; #347    |
+| F-13       | planned-purchase-decision       | Glossary + ADR: planned purchase and its effect on the Proposal          | no                    | Implemented 2026-12-03 (ADR-0118); #347          |
 | F-10       | month-plan-row-decision         | Glossary + ADR: what a Month Plan row shows                              | no                    | After F-13; issue #308                             |
 | S-61       | agenda-to-pay                   | Agenda: Fixed Charges paid and to pay, with a Dashboard tile             | no                    | Done, archived 2026-12-01; issue #299              |
 | S-59       | security-and-phone-copy-fixes   | Polish security sections, phone menu, Budget headers, „Usuń konto”       | no                    | Done, archived 2026-11-30; released in 1.6.1       |
