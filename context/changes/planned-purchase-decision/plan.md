@@ -383,11 +383,11 @@ Documents only: the automated checks are `grep` and `git status`. The worked exa
 
 #### Automated
 
-- [x] 2.1 No Fixed Charge left in FR-005
-- [x] 2.2 Both open questions resolved in the PRD
-- [x] 2.3 The roadmap cites the ADR
-- [x] 2.4 development-directions cites the ADR
-- [x] 2.5 Only documents changed
+- [x] 2.1 No Fixed Charge left in FR-005 — 8572ff4a
+- [x] 2.2 Both open questions resolved in the PRD — 8572ff4a
+- [x] 2.3 The roadmap cites the ADR — 8572ff4a
+- [x] 2.4 development-directions cites the ADR — 8572ff4a
+- [x] 2.5 Only documents changed — 8572ff4a
 
 #### Manual
 
