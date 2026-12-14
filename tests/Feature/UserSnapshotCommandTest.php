@@ -21,6 +21,7 @@ use App\Models\FinancialOperation;
 use App\Models\MonthPlan;
 use App\Models\MonthPlanItem;
 use App\Models\OwnTransfer;
+use App\Models\PlannedPurchase;
 use App\Models\TermDeposit;
 use App\Models\User;
 use App\Support\CategoryList\LegacyRhythmConversion;
@@ -55,7 +56,7 @@ class UserSnapshotCommandTest extends TestCase
 
         $snapshot = json_decode(Storage::disk('local')->get($files[0]), true);
 
-        $this->assertSame(13, $snapshot['version']);
+        $this->assertSame(14, $snapshot['version']);
         $this->assertSame([], $snapshot['category_groups']);
         $this->assertNull($snapshot['categories'][0]['category_group_id']);
         $this->assertSame([], $snapshot['month_plans']);
@@ -238,7 +239,7 @@ class UserSnapshotCommandTest extends TestCase
         $path = app(BackupUserData::class)->handle($sourceUser);
         $snapshot = json_decode(file_get_contents($path), true);
 
-        $this->assertSame(13, $snapshot['version']);
+        $this->assertSame(14, $snapshot['version']);
         $this->assertCount(1, $snapshot['month_plans']);
         $this->assertCount(2, $snapshot['month_plans'][0]['items']);
 
@@ -1016,7 +1017,7 @@ class UserSnapshotCommandTest extends TestCase
         $path = app(BackupUserData::class)->handle($sourceUser);
         $snapshot = json_decode(file_get_contents($path), true);
 
-        $this->assertSame(13, $snapshot['version']);
+        $this->assertSame(14, $snapshot['version']);
         $this->assertCount(1, $snapshot['category_groups']);
         $this->assertSame(
             ['id', 'name', 'type', 'sort_order', 'created_at', 'updated_at'],
@@ -1411,7 +1412,7 @@ class UserSnapshotCommandTest extends TestCase
         $snapshot = json_decode(file_get_contents($path), true);
         $byName = collect($snapshot['categories'])->keyBy('name');
 
-        $this->assertSame(13, $snapshot['version']);
+        $this->assertSame(14, $snapshot['version']);
         $this->assertSame(
             [
                 ['rhythm' => 'running', 'start_year' => 2026, 'start_month' => 3, 'opening_collected_minor_units' => null],
@@ -1608,7 +1609,7 @@ class UserSnapshotCommandTest extends TestCase
         $path = app(BackupUserData::class)->handle($sourceUser);
         $snapshot = json_decode(file_get_contents($path), true);
 
-        $this->assertSame(13, $snapshot['version']);
+        $this->assertSame(14, $snapshot['version']);
         $this->assertSame(10, $snapshot['default_set_aside_percent']);
 
         app(RestoreUserData::class)->handle($targetUser, $path);
@@ -1708,7 +1709,7 @@ class UserSnapshotCommandTest extends TestCase
         $path = app(BackupUserData::class)->handle($sourceUser);
         $snapshot = json_decode(file_get_contents($path), true);
 
-        $this->assertSame(13, $snapshot['version']);
+        $this->assertSame(14, $snapshot['version']);
         $this->assertEqualsCanonicalizing([2025, null], array_column($snapshot['accounts'], 'sheet_year'));
 
         app(RestoreUserData::class)->handle($targetUser, $path);
@@ -1890,6 +1891,241 @@ class UserSnapshotCommandTest extends TestCase
 
         $this->assertSame(1, Artisan::call('user:restore', ['user' => $targetUser->email, 'path' => $badPath, '--force' => true]));
         $this->assertSame(1, $targetUser->accounts()->count());
+    }
+
+    public function test_snapshot_v14_round_trips_planned_purchases_and_purchase_parts(): void
+    {
+        Storage::fake('local');
+
+        $sourceUser = $this->createUserWithPlannedPurchases();
+        $targetUser = User::factory()->create();
+
+        $path = app(BackupUserData::class)->handle($sourceUser);
+        app(RestoreUserData::class)->handle($targetUser, $path);
+
+        $this->assertRestoredPlannedPurchases($targetUser);
+        $this->assertSame(2, $sourceUser->plannedPurchases()->count());
+    }
+
+    public function test_restore_onto_the_same_user_keeps_their_planned_purchases(): void
+    {
+        Storage::fake('local');
+
+        $user = $this->createUserWithPlannedPurchases();
+
+        $path = app(BackupUserData::class)->handle($user);
+        app(RestoreUserData::class)->handle($user, $path);
+
+        $this->assertRestoredPlannedPurchases($user);
+    }
+
+    public function test_restore_command_restores_a_v13_snapshot_without_planned_purchases(): void
+    {
+        Storage::fake('local');
+
+        $sourceUser = $this->createUserWithPlannedPurchases();
+        $path = app(BackupUserData::class)->handle($sourceUser);
+        $v13Path = $this->writeSnapshot($this->asV13Snapshot(json_decode(file_get_contents($path), true)));
+
+        $targetUser = User::factory()->create();
+        PlannedPurchase::factory()->for($targetUser)->create();
+
+        $this->assertSame(0, Artisan::call('user:restore', ['user' => $targetUser->email, 'path' => $v13Path, '--force' => true]), Artisan::output());
+        $this->assertSame(0, $targetUser->plannedPurchases()->count());
+        $this->assertSame(
+            [0],
+            MonthPlanItem::query()
+                ->whereHas('monthPlan.budget', fn ($query) => $query->where('user_id', $targetUser->id))
+                ->pluck('purchase_part_minor_units')
+                ->all(),
+        );
+    }
+
+    public function test_restore_command_refuses_an_invalid_balance_reconciliation_in_a_v13_snapshot(): void
+    {
+        Storage::fake('local');
+
+        $sourceUser = User::factory()->create();
+        Account::factory()->for($sourceUser)->create();
+        $path = app(BackupUserData::class)->handle($sourceUser);
+        $v13 = $this->asV13Snapshot(json_decode(file_get_contents($path), true));
+        $v13['balance_reconciliations'] = [['account_id' => 999999, 'reconciled_on' => '2026-03-31', 'bank_balance_minor_units' => 100]];
+        $v13Path = $this->writeSnapshot($v13);
+
+        $targetUser = User::factory()->create();
+
+        $this->assertSame(1, Artisan::call('user:restore', ['user' => $targetUser->email, 'path' => $v13Path, '--force' => true]));
+        $this->assertStringContainsString('unknown account', Artisan::output());
+        $this->assertSame(0, $targetUser->accounts()->count());
+    }
+
+    /**
+     * @return array<string, array{string, mixed}> dot path in the snapshot, the broken value
+     */
+    public static function invalidPlannedPurchases(): array
+    {
+        return [
+            'not a list' => ['planned_purchases', 'none'],
+            'row that is not an object' => ['planned_purchases.0', 5],
+            'unknown category' => ['planned_purchases.0.category_id', 999999],
+            'unknown operation' => ['planned_purchases.0.financial_operation_id', 999999],
+            'empty description' => ['planned_purchases.0.description', ''],
+            'description over 255 characters' => ['planned_purchases.0.description', str_repeat('a', 256)],
+            'zero amount' => ['planned_purchases.0.amount_minor_units', 0],
+            'amount as text' => ['planned_purchases.0.amount_minor_units', '100'],
+            'approximate as text' => ['planned_purchases.0.is_approximate', 'no'],
+            'month 0' => ['planned_purchases.0.month', 0],
+            'month 13' => ['planned_purchases.0.month', 13],
+            'year 0' => ['planned_purchases.0.year', 0],
+            'year 10000' => ['planned_purchases.0.year', 10000],
+            'in-plan year alone' => ['planned_purchases.0.in_plan_year', 2026],
+            'in-plan amount missing' => ['planned_purchases.1.in_plan_amount_minor_units', null],
+            'in-plan month 13' => ['planned_purchases.1.in_plan_month', 13],
+            'impossible bought_on' => ['planned_purchases.0.bought_on', '2026-02-30'],
+            'negative purchase part' => ['month_plans.0.items.0.purchase_part_minor_units', -1],
+            'purchase part as text' => ['month_plans.0.items.0.purchase_part_minor_units', '1'],
+            'purchase part missing' => ['month_plans.0.items.0.purchase_part_minor_units', null],
+        ];
+    }
+
+    #[DataProvider('invalidPlannedPurchases')]
+    public function test_restore_command_refuses_invalid_planned_purchase_data(string $key, mixed $value): void
+    {
+        Storage::fake('local');
+
+        $sourceUser = $this->createUserWithPlannedPurchases();
+        $path = app(BackupUserData::class)->handle($sourceUser);
+        $snapshot = json_decode(file_get_contents($path), true);
+        data_set($snapshot, $key, $value);
+        $badPath = $this->writeSnapshot($snapshot);
+
+        $targetUser = User::factory()->create();
+        Account::factory()->for($targetUser)->create();
+
+        $this->assertSame(1, Artisan::call('user:restore', ['user' => $targetUser->email, 'path' => $badPath, '--force' => true]));
+        $this->assertSame(1, $targetUser->accounts()->count());
+        $this->assertSame(0, $targetUser->plannedPurchases()->count());
+    }
+
+    public function test_restore_command_refuses_a_planned_purchase_on_an_income_category(): void
+    {
+        Storage::fake('local');
+
+        $sourceUser = $this->createUserWithPlannedPurchases();
+        $path = app(BackupUserData::class)->handle($sourceUser);
+        $snapshot = json_decode(file_get_contents($path), true);
+        $snapshot['planned_purchases'][0]['category_id'] = collect($snapshot['categories'])->firstWhere('type', 'income')['id'];
+        $badPath = $this->writeSnapshot($snapshot);
+
+        $targetUser = User::factory()->create();
+
+        $this->assertSame(1, Artisan::call('user:restore', ['user' => $targetUser->email, 'path' => $badPath, '--force' => true]));
+        $this->assertStringContainsString('not an expense', Artisan::output());
+        $this->assertSame(0, $targetUser->plannedPurchases()->count());
+    }
+
+    /**
+     * A User with an income operation, a Month Plan item holding a purchase part, a plain
+     * purchase and a bought one that is in the plan and linked to an operation.
+     */
+    private function createUserWithPlannedPurchases(): User
+    {
+        $user = $this->createUserWithDomainData();
+        $budget = $user->budgets()->firstOrFail();
+        $line = BudgetLine::factory()->for($budget)->expense()->create(['name' => 'Dom']);
+        $monthPlan = MonthPlan::factory()->for($budget)->create(['month' => 6]);
+        MonthPlanItem::factory()->for($monthPlan)->for($line)->create([
+            'approved_amount_minor_units' => 100000,
+            'current_amount_minor_units' => 40000,
+            'purchase_part_minor_units' => 60000,
+        ]);
+
+        PlannedPurchase::factory()->for($user)->inMonth(2027, 3)->approximate()->create([
+            'category_id' => $line->category_id,
+            'description' => 'Opony',
+            'amount_minor_units' => 160000,
+        ]);
+        PlannedPurchase::factory()->for($user)->inMonth(2026, 6)->create([
+            'category_id' => $line->category_id,
+            'description' => 'Grill',
+            'amount_minor_units' => 60000,
+            'in_plan_year' => 2026,
+            'in_plan_month' => 6,
+            'in_plan_amount_minor_units' => 60000,
+            'bought_on' => '2026-06-01',
+            'financial_operation_id' => $user->financialOperations()->firstOrFail()->id,
+        ]);
+
+        return $user;
+    }
+
+    private function assertRestoredPlannedPurchases(User $user): void
+    {
+        $categoryId = $user->categories()->where('name', 'Dom')->firstOrFail()->id;
+        $operationId = $user->financialOperations()->firstOrFail()->id;
+        $purchases = $user->plannedPurchases()->orderBy('id')->get();
+
+        $this->assertSame(
+            [
+                [$categoryId, 2027, 3, 'Opony', 160000, true, null, null, null, null, null],
+                [$categoryId, 2026, 6, 'Grill', 60000, false, 2026, 6, 60000, '2026-06-01', $operationId],
+            ],
+            $purchases->map(fn (PlannedPurchase $purchase): array => [
+                $purchase->category_id,
+                $purchase->year,
+                $purchase->month,
+                $purchase->description,
+                $purchase->amount_minor_units,
+                $purchase->is_approximate,
+                $purchase->in_plan_year,
+                $purchase->in_plan_month,
+                $purchase->in_plan_amount_minor_units,
+                $purchase->bought_on?->toDateString(),
+                $purchase->financial_operation_id,
+            ])->all(),
+        );
+        $this->assertSame(
+            [60000],
+            MonthPlanItem::query()
+                ->whereHas('monthPlan.budget', fn ($query) => $query->where('user_id', $user->id))
+                ->pluck('purchase_part_minor_units')
+                ->all(),
+        );
+    }
+
+    /**
+     * @param  array<string, mixed>  $snapshot
+     */
+    private function writeSnapshot(array $snapshot): string
+    {
+        $path = Storage::disk('local')->path(BackupUserData::SNAPSHOT_DIRECTORY.'/edited.json');
+        file_put_contents($path, json_encode($snapshot, JSON_THROW_ON_ERROR));
+
+        return $path;
+    }
+
+    /**
+     * Turns a snapshot written by the current code into version 13: no Planned
+     * Purchases and no purchase parts.
+     *
+     * @param  array<string, mixed>  $snapshot
+     * @return array<string, mixed>
+     */
+    private function asV13Snapshot(array $snapshot): array
+    {
+        unset($snapshot['planned_purchases']);
+        $snapshot['month_plans'] = array_map(function (array $monthPlan): array {
+            $monthPlan['items'] = array_map(function (array $item): array {
+                unset($item['purchase_part_minor_units']);
+
+                return $item;
+            }, $monthPlan['items']);
+
+            return $monthPlan;
+        }, $snapshot['month_plans']);
+        $snapshot['version'] = 13;
+
+        return $snapshot;
     }
 
     /**

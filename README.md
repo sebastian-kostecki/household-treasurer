@@ -157,7 +157,7 @@ CI also runs [Sloppy](https://github.com/heyosseus/sloppy) (`vendor/bin/sloppy c
 | Command                             | What it does                                                                                                                                                  |
 | ----------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | `user:create`                       | Creates a login account                                                                                                                                       |
-| `user:backup {user}`                | JSON snapshot of the user's domain data (version 13)                                                                                                          |
+| `user:backup {user}`                | JSON snapshot of the user's domain data (version 14)                                                                                                          |
 | `user:restore {user} {path}`        | Restores a snapshot onto an existing user                                                                                                                     |
 | `user:reset-data {user}`            | Clears the domain data; the login account stays                                                                                                               |
 | `demo:seed-household {user}`        | Demo data                                                                                                                                                     |

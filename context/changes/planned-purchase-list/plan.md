@@ -693,10 +693,10 @@ The documents describe what the code now has, the path rules cover the new files
 
 #### Automated
 
-- [x] 1.1 Migration and constraint tests pass on PostgreSQL
-- [x] 1.2 Category, merge, budget, unload, reset and profile tests pass on PostgreSQL
-- [x] 1.3 Existing migration tests still pass on PostgreSQL
-- [x] 1.4 Pint clean
+- [x] 1.1 Migration and constraint tests pass on PostgreSQL — 286a3aea
+- [x] 1.2 Category, merge, budget, unload, reset and profile tests pass on PostgreSQL — 286a3aea
+- [x] 1.3 Existing migration tests still pass on PostgreSQL — 286a3aea
+- [x] 1.4 Pint clean — 286a3aea
 
 #### Manual
 
@@ -706,9 +706,9 @@ The documents describe what the code now has, the path rules cover the new files
 
 #### Automated
 
-- [ ] 2.1 Snapshot tests pass on PostgreSQL
-- [ ] 2.2 No stale version text in the READMEs
-- [ ] 2.3 Pint clean
+- [x] 2.1 Snapshot tests pass on PostgreSQL
+- [x] 2.2 No stale version text in the READMEs
+- [x] 2.3 Pint clean
 
 #### Manual
 

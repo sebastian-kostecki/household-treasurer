@@ -12,12 +12,13 @@ use App\Models\TermDeposit;
 use App\Models\User;
 use App\Support\UserSnapshot\BalanceReconciliationRows;
 use App\Support\UserSnapshot\LedgerRows;
+use App\Support\UserSnapshot\PlannedPurchaseRows;
 use App\Support\UserSnapshot\UserSnapshotException;
 use Illuminate\Support\Facades\Storage;
 
 class BackupUserData
 {
-    public const SNAPSHOT_VERSION = 13;
+    public const SNAPSHOT_VERSION = 14;
 
     public const SNAPSHOT_DIRECTORY = 'user-snapshots';
 
@@ -123,7 +124,7 @@ class BackupUserData
     }
 
     /**
-     * Operations, transfers, capital movements and Month Plans.
+     * Operations, transfers, capital movements, Month Plans and Planned Purchases.
      *
      * @return array<string, mixed>
      */
@@ -140,6 +141,7 @@ class BackupUserData
                 ->get()
                 ->map(fn ($monthPlan): array => $this->serializeMonthPlan($monthPlan))
                 ->all(),
+            'planned_purchases' => PlannedPurchaseRows::forUser($user),
         ];
     }
 
@@ -274,6 +276,7 @@ class BackupUserData
                     'budget_line_id' => $item->budget_line_id,
                     'approved_amount_minor_units' => $item->approved_amount_minor_units,
                     'current_amount_minor_units' => $item->current_amount_minor_units,
+                    'purchase_part_minor_units' => $item->purchase_part_minor_units,
                 ])
                 ->all(),
         ];

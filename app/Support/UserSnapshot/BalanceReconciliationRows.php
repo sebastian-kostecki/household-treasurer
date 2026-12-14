@@ -76,7 +76,7 @@ final class BalanceReconciliationRows
         }
     }
 
-    private static function isCalendarDay(string $day): bool
+    public static function isCalendarDay(string $day): bool
     {
         $parsed = DateTimeImmutable::createFromFormat('!Y-m-d', $day);
 

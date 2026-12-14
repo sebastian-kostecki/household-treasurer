@@ -20,6 +20,7 @@ use App\Support\CategoryList\CategoryNameKey;
 use App\Support\CategoryList\LegacyCategoryConversion;
 use App\Support\CategoryList\LegacyRhythmConversion;
 use App\Support\UserSnapshot\BalanceReconciliationRows;
+use App\Support\UserSnapshot\PlannedPurchaseRows;
 use App\Support\UserSnapshot\RestoredImportIdentity;
 use App\Support\UserSnapshot\UserSnapshotException;
 use Carbon\CarbonImmutable;
@@ -31,11 +32,12 @@ class RestoreUserData
     /**
      * Versions holding the User's Category list and Budget Lines (6; 7 with the
      * description; 8 with the Category Groups; 9 with the Rhythm history; 10 with the Opening
-     * Collected on Irregular entries; 11 with the Default Set-aside Percent; 12 with the Sheet Account year; 13 with the Balance Reconciliations).
+     * Collected on Irregular entries; 11 with the Default Set-aside Percent; 12 with the Sheet Account year; 13 with the Balance Reconciliations;
+     * 14 with the Planned Purchases).
      *
      * @var list<int>
      */
-    private const LIST_FORMAT_VERSIONS = [6, 7, 8, 9, 10, 11, 12, BackupUserData::SNAPSHOT_VERSION];
+    private const LIST_FORMAT_VERSIONS = [6, 7, 8, 9, 10, 11, 12, 13, BackupUserData::SNAPSHOT_VERSION];
 
     /**
      * Versions that carry the Rhythm history; older ones are converted from the
@@ -43,7 +45,7 @@ class RestoreUserData
      *
      * @var list<int>
      */
-    private const RHYTHM_VERSIONS = [9, 10, 11, 12, BackupUserData::SNAPSHOT_VERSION];
+    private const RHYTHM_VERSIONS = [9, 10, 11, 12, 13, BackupUserData::SNAPSHOT_VERSION];
 
     /**
      * The flags of the Budget Lines of a snapshot of version 1 to 8, kept only
@@ -76,15 +78,20 @@ class RestoreUserData
             $this->restoreBalanceReconciliations($targetUser, $snapshot['balance_reconciliations'] ?? [], $accountIdMap);
             $termDepositIdMap = $this->restoreTermDeposits($targetUser, $snapshot['term_deposits'] ?? []);
             $budgetIdMap = $this->restoreBudgets($targetUser, $snapshot['budgets']);
-            $categoryIdMap = $isCurrentFormat
+            ['lines' => $lineIdMap, 'categories' => $categoryIdMap] = $isCurrentFormat
                 ? $this->restoreBudgetLines($targetUser, $snapshot['category_groups'] ?? [], $snapshot['categories'], $snapshot['budget_lines'], $budgetIdMap, $snapshot['version'])
-                : $this->restoreCategories($targetUser, $snapshot['budgets'], $snapshot['categories'], $budgetIdMap);
+                : ['lines' => $this->restoreCategories($targetUser, $snapshot['budgets'], $snapshot['categories'], $budgetIdMap), 'categories' => []];
             if (! in_array($snapshot['version'], self::RHYTHM_VERSIONS, true)) {
                 $this->restoreLegacyRhythms($targetUser);
             }
 
-            $this->restoreMonthPlans($snapshot['month_plans'] ?? [], $budgetIdMap, $categoryIdMap);
-            $this->restoreFinancialOperations($targetUser, $snapshot['financial_operations'], $accountIdMap, $categoryIdMap, $budgetIdMap);
+            $this->restoreMonthPlans($snapshot['month_plans'] ?? [], $budgetIdMap, $lineIdMap, $snapshot['version']);
+            $operationIdMap = $this->restoreFinancialOperations($targetUser, $snapshot['financial_operations'], $accountIdMap, $lineIdMap, $budgetIdMap);
+
+            if ($snapshot['version'] === BackupUserData::SNAPSHOT_VERSION) {
+                PlannedPurchaseRows::restore($targetUser, $snapshot['planned_purchases'], $categoryIdMap, $operationIdMap);
+            }
+
             $this->restoreOwnTransfers($targetUser, $snapshot['own_transfers'], $accountIdMap);
             $this->restoreCapitalMovements(
                 $targetUser,
@@ -129,7 +136,7 @@ class RestoreUserData
 
         $version = $snapshot['version'] ?? null;
 
-        if (! in_array($version, [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, BackupUserData::SNAPSHOT_VERSION], true)) {
+        if (! in_array($version, [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, BackupUserData::SNAPSHOT_VERSION], true)) {
             throw new UserSnapshotException('Unsupported snapshot version.');
         }
 
@@ -139,15 +146,15 @@ class RestoreUserData
             }
         }
 
-        if (in_array($version, [2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, BackupUserData::SNAPSHOT_VERSION], true) && ! array_key_exists('term_deposits', $snapshot)) {
+        if (in_array($version, [2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, BackupUserData::SNAPSHOT_VERSION], true) && ! array_key_exists('term_deposits', $snapshot)) {
             throw new UserSnapshotException('Snapshot is missing required key: term_deposits');
         }
 
-        if (in_array($version, [3, 4, 5, 6, 7, 8, 9, 10, 11, 12, BackupUserData::SNAPSHOT_VERSION], true) && ! array_key_exists('capital_movements', $snapshot)) {
+        if (in_array($version, [3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, BackupUserData::SNAPSHOT_VERSION], true) && ! array_key_exists('capital_movements', $snapshot)) {
             throw new UserSnapshotException('Snapshot is missing required key: capital_movements');
         }
 
-        if (in_array($version, [5, 6, 7, 8, 9, 10, 11, 12, BackupUserData::SNAPSHOT_VERSION], true) && ! array_key_exists('month_plans', $snapshot)) {
+        if (in_array($version, [5, 6, 7, 8, 9, 10, 11, 12, 13, BackupUserData::SNAPSHOT_VERSION], true) && ! array_key_exists('month_plans', $snapshot)) {
             throw new UserSnapshotException('Snapshot is missing required key: month_plans');
         }
 
@@ -155,11 +162,11 @@ class RestoreUserData
             throw new UserSnapshotException('Snapshot is missing required key: budget_lines');
         }
 
-        if (in_array($version, [8, 9, 10, 11, 12, BackupUserData::SNAPSHOT_VERSION], true) && ! array_key_exists('category_groups', $snapshot)) {
+        if (in_array($version, [8, 9, 10, 11, 12, 13, BackupUserData::SNAPSHOT_VERSION], true) && ! array_key_exists('category_groups', $snapshot)) {
             throw new UserSnapshotException('Snapshot is missing required key: category_groups');
         }
 
-        if (in_array($version, [11, 12, BackupUserData::SNAPSHOT_VERSION], true)) {
+        if (in_array($version, [11, 12, 13, BackupUserData::SNAPSHOT_VERSION], true)) {
             $percent = $snapshot['default_set_aside_percent'] ?? null;
 
             if (! array_key_exists('default_set_aside_percent', $snapshot)) {
@@ -171,11 +178,23 @@ class RestoreUserData
             }
         }
 
-        if (in_array($version, [12, BackupUserData::SNAPSHOT_VERSION], true)) {
+        $this->assertLists($snapshot, $version);
+
+        return $snapshot;
+    }
+
+    /**
+     * The content rules of the lists added from version 12 on.
+     *
+     * @param  array<string, mixed>  $snapshot
+     */
+    private function assertLists(array $snapshot, int $version): void
+    {
+        if (in_array($version, [12, 13, BackupUserData::SNAPSHOT_VERSION], true)) {
             $this->assertSheetYears($snapshot['accounts']);
         }
 
-        if ($version === BackupUserData::SNAPSHOT_VERSION) {
+        if (in_array($version, [13, BackupUserData::SNAPSHOT_VERSION], true)) {
             if (! array_key_exists('balance_reconciliations', $snapshot)) {
                 throw new UserSnapshotException('Snapshot is missing required key: balance_reconciliations');
             }
@@ -183,7 +202,13 @@ class RestoreUserData
             BalanceReconciliationRows::assertValid($snapshot['balance_reconciliations'], $snapshot['accounts']);
         }
 
-        return $snapshot;
+        if ($version === BackupUserData::SNAPSHOT_VERSION) {
+            if (! array_key_exists('planned_purchases', $snapshot)) {
+                throw new UserSnapshotException('Snapshot is missing required key: planned_purchases');
+            }
+
+            PlannedPurchaseRows::assertValid($snapshot);
+        }
     }
 
     /**
@@ -349,7 +374,7 @@ class RestoreUserData
      * @param  list<array<string, mixed>>  $categories
      * @param  list<array<string, mixed>>  $budgetLines
      * @param  array<int, int>  $budgetIdMap
-     * @return array<int, int> snapshot Budget Line id => restored Budget Line id
+     * @return array{lines: array<int, int>, categories: array<int, int>} snapshot id => restored id of the Budget Lines and the list Categories
      */
     private function restoreBudgetLines(User $targetUser, array $categoryGroups, array $categories, array $budgetLines, array $budgetIdMap, int $version): array
     {
@@ -407,7 +432,10 @@ class RestoreUserData
             $lineIdMap[$snapshotId] = $restoredIds[$key];
         }
 
-        return $lineIdMap;
+        return [
+            'lines' => $lineIdMap,
+            'categories' => array_map(fn (Category $category): int => $category->id, $listCategories),
+        ];
     }
 
     /**
@@ -770,7 +798,7 @@ class RestoreUserData
      * @param  array<int, int>  $budgetIdMap
      * @param  array<int, int>  $categoryIdMap
      */
-    private function restoreMonthPlans(array $monthPlans, array $budgetIdMap, array $categoryIdMap): void
+    private function restoreMonthPlans(array $monthPlans, array $budgetIdMap, array $categoryIdMap, int $version): void
     {
         $seenPlans = [];
 
@@ -832,9 +860,31 @@ class RestoreUserData
                     'budget_line_id' => $categoryId,
                     'approved_amount_minor_units' => $itemData['approved_amount_minor_units'],
                     'current_amount_minor_units' => $itemData['current_amount_minor_units'],
+                    'purchase_part_minor_units' => $this->purchasePartOf($itemData, $version),
                 ]);
             }
         }
+    }
+
+    /**
+     * Version 14 (ADR-0118): the part of an item that comes from purchases; older versions
+     * have none. It may exceed the current amount after a hand change of the plan.
+     *
+     * @param  array<string, mixed>  $itemData
+     */
+    private function purchasePartOf(array $itemData, int $version): int
+    {
+        if ($version !== BackupUserData::SNAPSHOT_VERSION) {
+            return 0;
+        }
+
+        $part = $itemData['purchase_part_minor_units'] ?? null;
+
+        if (! is_int($part) || $part < 0) {
+            throw new UserSnapshotException('Snapshot month plan item purchase_part_minor_units must be a whole number of at least 0.');
+        }
+
+        return $part;
     }
 
     /**
@@ -842,6 +892,7 @@ class RestoreUserData
      * @param  array<int, int>  $accountIdMap
      * @param  array<int, int>  $categoryIdMap
      * @param  array<int, int>  $budgetIdMap
+     * @return array<int, int> snapshot operation id => restored operation id
      */
     private function restoreFinancialOperations(
         User $targetUser,
@@ -849,7 +900,8 @@ class RestoreUserData
         array $accountIdMap,
         array $categoryIdMap,
         array $budgetIdMap,
-    ): void {
+    ): array {
+        $operationIdMap = [];
         $budgetOfLine = BudgetLine::query()
             ->whereIn('id', array_values($categoryIdMap))
             ->pluck('budget_id', 'id')
@@ -882,7 +934,7 @@ class RestoreUserData
                 'financial operation '.($operationData['id'] ?? '?'),
             );
 
-            $targetUser->financialOperations()->create([
+            $operation = $targetUser->financialOperations()->create([
                 'type' => FinancialOperationType::from($operationData['type']),
                 'account_id' => $accountId,
                 'budget_line_id' => $categoryId,
@@ -899,7 +951,13 @@ class RestoreUserData
                 'created_at' => isset($operationData['created_at']) ? Carbon::parse($operationData['created_at']) : now(),
                 'updated_at' => isset($operationData['updated_at']) ? Carbon::parse($operationData['updated_at']) : now(),
             ]);
+
+            if (isset($operationData['id'])) {
+                $operationIdMap[$operationData['id']] = $operation->id;
+            }
         }
+
+        return $operationIdMap;
     }
 
     /**

@@ -157,7 +157,7 @@ CI uruchamia dodatkowo [Sloppy](https://github.com/heyosseus/sloppy) (`vendor/bi
 | Komenda                             | Działanie                                                                                                                                                       |
 | ----------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | `user:create`                       | Konto logowania                                                                                                                                                 |
-| `user:backup {user}`                | Snapshot JSON danych domenowych (wersja 13)                                                                                                                     |
+| `user:backup {user}`                | Snapshot JSON danych domenowych (wersja 14)                                                                                                                     |
 | `user:restore {user} {path}`        | Przywrócenie snapshotu na istniejącego użytkownika                                                                                                              |
 | `user:reset-data {user}`            | Wyczyszczenie danych domenowych, konto logowania zostaje                                                                                                        |
 | `demo:seed-household {user}`        | Dane demo                                                                                                                                                       |
