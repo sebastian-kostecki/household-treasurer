@@ -320,12 +320,12 @@ The PRD and the roadmap agree with ADR-0119, and S-49 gets the code places it to
   - `app/Support/CollectedCalculator.php:28-31`: surplus. „z zebranych” is a new derived reading, max(0, Collected start − end), with a TS copy for the live preview and parity tests.
   - `CategoryExecutionMetrics::remainingMinorUnits` through `app/Support/MonthPlanItemRow.php:116-126`: the caption.
   - The rules in `.ai/rules/month-calculators.md` and the parity tests apply.
-- **Row props:** `app/Support/MonthPlanItemRow.php:13-39, 57-106` and `resources/js/types/month-plan.ts`. Each prop change lands on both sides with an `assertInertia` test (`tests/Feature/MonthPlanPageTest.php`). New: the To Pay amount of a Fixed Charge row, and a way to tell a row without a Budget Line (`app/Support/MonthPlanJoinCandidates.php:84-92` sends zeros).
+- **Row props:** `app/Support/MonthPlanItemRow.php:13-39, 57-106` and `resources/js/types/month-plan.ts`. Each prop change lands on both sides with an `assertInertia` test (`tests/Feature/MonthPlanPageTest.php`). New: the To Pay amount of a Fixed Charge row, and a way to tell a row without a Budget Line (`app/Support/MonthPlanJoinCandidates.php:81-94` sends zeros).
 - **Row and table:**
   - `resources/js/components/MonthPlanItemRow.vue:114-116, 134-302`: the columns, the caption and the Plan cell.
   - `MonthPlanTable.vue:255-311, 354-376`: the header and „Razem w roku”, which becomes the section total.
   - `MonthYearSummary.vue:41-50`: the year line.
-  - `MonthPlanGroupRow.vue:29-58`.
+  - `MonthPlanGroupRow.vue:37-100`.
   - `resources/js/lib/month-plan-deviation-tone.ts:13-36` and `resources/js/lib/month-plan-status.ts:37-74`.
   - `resources/js/pages/MonthPlan.vue:404-498`: the live values in edit mode.
 - **Year after the Month:** `app/Support/MonthYearComparison.php` and `MonthPlanController.php:218-220` (`year_totals`).
@@ -393,13 +393,13 @@ Every example amount must equal today's reading (FR-018): „Zostało” = −de
 
 #### Automated
 
-- [x] 1.1 Exactly one ADR 0119
-- [x] 1.2 ADR-0119 names its relations
-- [x] 1.3 ADR-0119 carries the worked examples
-- [x] 1.4 The glossary cites the ADR in the changed entries
-- [x] 1.5 Month Remaining has its new name
-- [x] 1.6 The older ADRs and the design system point at 0119
-- [x] 1.7 Only documents changed
+- [x] 1.1 Exactly one ADR 0119 — 79af3d6a
+- [x] 1.2 ADR-0119 names its relations — 79af3d6a
+- [x] 1.3 ADR-0119 carries the worked examples — 79af3d6a
+- [x] 1.4 The glossary cites the ADR in the changed entries — 79af3d6a
+- [x] 1.5 Month Remaining has its new name — 79af3d6a
+- [x] 1.6 The older ADRs and the design system point at 0119 — 79af3d6a
+- [x] 1.7 Only documents changed — 79af3d6a
 
 #### Manual
 
@@ -410,10 +410,10 @@ Every example amount must equal today's reading (FR-018): „Zostało” = −de
 
 #### Automated
 
-- [ ] 2.1 Open Question 2 resolved in the PRD
-- [ ] 2.2 The PRD cites the ADR
-- [ ] 2.3 The roadmap cites the ADR
-- [ ] 2.4 Only documents changed
+- [x] 2.1 Open Question 2 resolved in the PRD
+- [x] 2.2 The PRD cites the ADR
+- [x] 2.3 The roadmap cites the ADR
+- [x] 2.4 Only documents changed
 
 #### Manual
 
