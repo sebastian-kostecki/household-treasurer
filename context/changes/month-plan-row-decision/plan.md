@@ -410,10 +410,10 @@ Every example amount must equal today's reading (FR-018): „Zostało” = −de
 
 #### Automated
 
-- [x] 2.1 Open Question 2 resolved in the PRD
-- [x] 2.2 The PRD cites the ADR
-- [x] 2.3 The roadmap cites the ADR
-- [x] 2.4 Only documents changed
+- [x] 2.1 Open Question 2 resolved in the PRD — 735ec294
+- [x] 2.2 The PRD cites the ADR — 735ec294
+- [x] 2.3 The roadmap cites the ADR — 735ec294
+- [x] 2.4 Only documents changed — 735ec294
 
 #### Manual
 
