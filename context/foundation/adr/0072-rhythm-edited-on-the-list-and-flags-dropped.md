@@ -27,3 +27,5 @@ We rejected:
 - leaving the flags for a separate change (two sources of truth with writers for both);
 - a `down()` that throws (the migration would not be reversible on a deploy rollback; a lossy restore with a documented rule is better than none);
 - merging identical entries on a write (a user's explicit save is a statement „from now on”, and the migration is the only place with history to compact).
+
+Amended by ADR-0119: from S-49 the subtitle of an Even Annual row reads „Pozostały limit X na Y mies.” and is not appended to a „W roku” line, which leaves the row.

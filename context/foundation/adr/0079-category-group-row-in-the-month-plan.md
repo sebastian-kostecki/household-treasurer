@@ -28,3 +28,5 @@ Amended by ADR-0097: the order of groups and Categories „as in the reports” 
 Amended by ADR-0110: the server computes the read-mode group sums for MCP answers only (`App\Support\MonthPlanGroupSums`, guarded by a parity test); the page still never takes group sums from the server.
 
 Amended by ADR-0116: „Dochody” → „Przychody”.
+
+Amended by ADR-0119: from S-49 the group row leaves „Zostało” empty and has no „Zatwierdzony”.

@@ -1,5 +1,7 @@
 # Month Plan: deviation tone by status, and the four amounts in a 2 x 2 grid below `sm`
 
+Amended by ADR-0119: from S-49 „Zostało” replaces the Deviation of a row, so the tone table of the row and the four-amount layout change; the tone of the summary card stays.
+
 The 1.4.3 audit (`context/changes/v1-4-3-fixes/research.md`, C5) found two things in the Month Plan. At 390 px a five- or six-figure amount (`-123 299,98`) breaks across lines in a column of about 75 px and the plan field cuts `123456,78`. And the Deviation is coloured only when it is over plan (`destructive`) or when income is above plan (`success`), so an expense below plan, the favourable case, has no colour while the Deviation of an expense above plan is red.
 
 Deviation tone. The label "Deviation" stays and the glossary stays; the sign of the value stays actual minus plan (`MonthItemDeviation`). The tone follows the benefit, not the sign, and one module (`resources/js/lib/month-plan-deviation-tone.ts`) gives it to the row and to the summary card. The row is read from the top, the first matching case wins:

@@ -67,3 +67,5 @@ We rejected:
 Amended by ADR-0104: the ADR-0030 point (Earmark) no longer holds, as Earmark left the glossary.
 
 Amended by ADR-0118: the Running Proposal copies the source month minus the Planned Purchases that amount contains; a Planned Purchase never sits on a Fixed Charge.
+
+Amended by ADR-0119: from S-49 the caption of an Even Annual item reads „Pozostały limit X na Y mies.” in place of „zostało X na Y mies.”.

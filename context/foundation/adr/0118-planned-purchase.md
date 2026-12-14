@@ -98,3 +98,5 @@ We rejected:
 - editing a purchase in the plan without asking, or never adjusting the plan: the first changes the Current Month Plan without a „tak”, the second leaves the plan out of step with the purchase;
 - „Kupione” only in the purchase month, or a bought purchase kept in a later month: two steps, or a broken PRD v4 FR-008;
 - „planowany zakup” everywhere, and „wydatek planowany”: too long for totals and the Dashboard tile, or confused with the Month Plan.
+
+Amended by ADR-0119: from S-49 the „Plan” cell of a Running or Even Annual row shows „w tym zakupy X”, and „nadwyżka ok. Y” stands under „Zostało”, not after „zebrane X”.
