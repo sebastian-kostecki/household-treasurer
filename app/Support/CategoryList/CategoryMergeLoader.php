@@ -17,7 +17,7 @@ use Carbon\CarbonImmutable;
  * items and the Collected readings. A fixed number of queries.
  *
  * @phpstan-type Line array{id: int, budget_id: int, category_id: int, year: int, phase: BudgetPhase, planned: int, initial: int, execution: int, archived: bool}
- * @phpstan-type Item array{id: int, month_plan_id: int, budget_line_id: int, year: int, month: int, approved: int, current: int, target_item_id: int|null}
+ * @phpstan-type Item array{id: int, month_plan_id: int, budget_line_id: int, year: int, month: int, approved: int, current: int, purchase_part: int, target_item_id: int|null}
  */
 final class CategoryMergeLoader
 {
@@ -101,6 +101,7 @@ final class CategoryMergeLoader
                 'month_plan_items.budget_line_id',
                 'month_plan_items.approved_amount_minor_units',
                 'month_plan_items.current_amount_minor_units',
+                'month_plan_items.purchase_part_minor_units',
                 'month_plans.month as plan_month',
                 'budgets.year as plan_year',
             ]);
@@ -128,6 +129,7 @@ final class CategoryMergeLoader
                 'month' => (int) $item->getAttribute('plan_month'),
                 'approved' => $item->approved_amount_minor_units,
                 'current' => $item->current_amount_minor_units,
+                'purchase_part' => $item->purchase_part_minor_units,
                 'target_item_id' => $targetItemByPlan[$item->month_plan_id] ?? null,
             ];
         }

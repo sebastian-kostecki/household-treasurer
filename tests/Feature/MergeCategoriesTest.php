@@ -14,6 +14,7 @@ use App\Models\CategoryRhythm;
 use App\Models\FinancialOperation;
 use App\Models\MonthPlan;
 use App\Models\MonthPlanItem;
+use App\Models\PlannedPurchase;
 use App\Models\User;
 use App\Support\CategoryRhythms;
 use App\Support\ControlNumbers;
@@ -165,6 +166,27 @@ class MergeCategoriesTest extends TestCase
         $this->assertSame(50_000, $targetNovember->fresh()->approved_amount_minor_units);
         $this->assertSame(25_000, $targetNovember->fresh()->current_amount_minor_units);
         $this->assertSame($target->id, $sourceOctober->fresh()->budget_line_id);
+    }
+
+    public function test_planned_purchases_pass_to_the_target_and_the_purchase_parts_add_up(): void
+    {
+        $budget = $this->budget(2026);
+        $source = $this->line($budget, 'Energia', 0);
+        $target = $this->line($budget, 'Prąd', 0);
+        $sourceNovember = $this->item($source, 11, 25_000, 10_000);
+        $targetNovember = $this->item($target, 11, 25_000, 15_000);
+        $sourceOctober = $this->item($source, 10, 5_000, 5_000);
+        $sourceNovember->update(['purchase_part_minor_units' => 600]);
+        $sourceOctober->update(['purchase_part_minor_units' => 300]);
+        $purchase = PlannedPurchase::factory()->for($this->user)->for($source->category)->create(['amount_minor_units' => 600]);
+
+        $this->merge($source->category, $target->category);
+
+        $this->assertSame($target->category_id, $purchase->fresh()->category_id);
+        $this->assertSame(600, $targetNovember->fresh()->purchase_part_minor_units);
+        $this->assertSame(300, $sourceOctober->fresh()->purchase_part_minor_units);
+        $this->assertSame(900, (int) MonthPlanItem::query()->sum('purchase_part_minor_units'));
+        $this->assertSame([1, 600], [PlannedPurchase::query()->count(), (int) PlannedPurchase::query()->sum('amount_minor_units')]);
     }
 
     public function test_two_irregular_categories_start_a_new_period_with_both_collected(): void

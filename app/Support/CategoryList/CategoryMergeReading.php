@@ -232,7 +232,7 @@ final class CategoryMergeReading
      * item are added to the target item and the source item is deleted. Map
      * source item id => target item id and amounts.
      *
-     * @return array<int, array{target_item_id: int, approved: int, current: int}>
+     * @return array<int, array{target_item_id: int, approved: int, current: int, purchase_part: int}>
      */
     public function itemsToFold(): array
     {
@@ -244,6 +244,7 @@ final class CategoryMergeReading
                     'target_item_id' => $item['target_item_id'],
                     'approved' => $item['approved'],
                     'current' => $item['current'],
+                    'purchase_part' => $item['purchase_part'],
                 ];
             }
         }

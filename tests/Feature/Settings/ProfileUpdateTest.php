@@ -2,6 +2,7 @@
 
 namespace Tests\Feature\Settings;
 
+use App\Models\PlannedPurchase;
 use App\Models\User;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Support\Facades\DB;
@@ -99,6 +100,8 @@ class ProfileUpdateTest extends TestCase
         foreach (['accounts', 'term_deposits', 'budgets', 'financial_operations', 'own_transfers', 'capital_movements'] as $table) {
             $this->assertDatabaseHas($table, ['user_id' => $user->id]);
         }
+
+        PlannedPurchase::factory()->for($user)->create();
 
         $this->actingAs($user)
             ->delete(route('profile.destroy'), ['password' => 'password'])

@@ -8,6 +8,7 @@ use App\Models\BudgetLine;
 use App\Models\CapitalMovement;
 use App\Models\FinancialOperation;
 use App\Models\OwnTransfer;
+use App\Models\PlannedPurchase;
 use App\Models\TermDeposit;
 use App\Models\User;
 use Illuminate\Foundation\Testing\RefreshDatabase;
@@ -29,7 +30,7 @@ class ResetUserDataCommandTest extends TestCase
 
         $account = Account::factory()->for($user)->create();
         $budget = Budget::factory()->for($user)->create();
-        $category = BudgetLine::factory()->for($budget)->create();
+        $category = BudgetLine::factory()->for($budget)->expense()->create();
         $operation = FinancialOperation::factory()->for($user)->create([
             'account_id' => $account->id,
             'budget_id' => $budget->id,
@@ -44,6 +45,9 @@ class ResetUserDataCommandTest extends TestCase
             'account_id' => $account->id,
             'term_deposit_id' => $termDeposit->id,
         ]);
+
+        $purchase = PlannedPurchase::factory()->for($user)->for($category->category)->create();
+        $otherPurchase = PlannedPurchase::factory()->for($otherUser)->create();
 
         $otherAccount = Account::factory()->for($otherUser)->create();
         $otherBudget = Budget::factory()->for($otherUser)->create();
@@ -66,6 +70,8 @@ class ResetUserDataCommandTest extends TestCase
         $this->assertDatabaseHas('accounts', ['id' => $otherAccount->id]);
         $this->assertDatabaseHas('budgets', ['id' => $otherBudget->id]);
 
+        $this->assertDatabaseMissing('planned_purchases', ['id' => $purchase->id]);
+        $this->assertDatabaseHas('planned_purchases', ['id' => $otherPurchase->id]);
         $this->assertDatabaseMissing('financial_operations', ['id' => $operation->id]);
         $this->assertDatabaseMissing('own_transfers', ['id' => $ownTransfer->id]);
         $this->assertDatabaseMissing('capital_movements', ['id' => $capitalMovement->id]);

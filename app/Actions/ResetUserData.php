@@ -12,6 +12,7 @@ class ResetUserData
     {
         DB::transaction(function () use ($user): void {
             $user->financialOperations()->delete();
+            $user->plannedPurchases()->delete();
             $user->ownTransfers()->delete();
             $user->capitalMovements()->delete();
 

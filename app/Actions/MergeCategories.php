@@ -5,27 +5,29 @@ namespace App\Actions;
 use App\Models\BudgetLine;
 use App\Models\Category;
 use App\Models\MonthPlanItem;
+use App\Models\PlannedPurchase;
 use App\Models\User;
 use App\Support\CategoryList\CategoryListStore;
+use App\Support\CategoryList\CategoryMergeControlSums;
 use App\Support\CategoryList\CategoryMergeGuard;
 use App\Support\CategoryList\CategoryMergeReading;
 use Carbon\CarbonImmutable;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Log;
 use Illuminate\Validation\ValidationException;
-use LogicException;
 use Throwable;
 
 /**
  * Folds the source Category into the target (ADR-0078), in one transaction:
  * under the lock of the list, after a snapshot of the User and before the first
- * write, with the sums of every Budget and Month Plan compared at the end.
+ * write, with the sums of every Budget and Month Plan and of the Planned
+ * Purchases compared at the end.
  *
  * The order of the writes is forced by the foreign keys (a Financial Operation
  * blocks the deletion of its Budget Line) and by Collected, which is read from
  * the data before any write: operations, Month Plan items, the sums on the
- * target's lines, the folded source lines, the re-pointed lines, the new period
- * of Collected, the source Category. What each step does is decided once by
+ * target's lines, the folded source lines, the re-pointed lines, the Planned
+ * Purchases, the new period of Collected, the source Category. What each step does is decided once by
  * `CategoryMergeReading`, which the preview reads too.
  */
 class MergeCategories
@@ -49,16 +51,17 @@ class MergeCategories
             $snapshotPath = $this->saveSnapshot($source);
 
             $reading = CategoryMergeReading::for($source, $target, $today);
-            $before = $this->controlSums($source->user_id);
+            $before = CategoryMergeControlSums::of($source->user_id);
 
             $this->moveOperations($reading);
             $this->foldMonthPlanItems($reading);
             $this->foldLines($reading);
             $this->repointLines($reading, $target);
+            $this->repointPurchases($source, $target);
             $this->startCollectedPeriod($reading, $target, $today);
             Category::query()->whereKey($source->id)->delete();
 
-            $this->assertSumsUnchanged($before, $this->controlSums($source->user_id));
+            CategoryMergeControlSums::assertUnchanged($before, CategoryMergeControlSums::of($source->user_id));
         });
 
         Log::info('Categories merged.', [
@@ -124,10 +127,10 @@ class MergeCategories
         $deltas = [];
 
         foreach ($folds as $fold) {
-            $deltas[$fold['target_item_id']] = [$fold['approved'], $fold['current']];
+            $deltas[$fold['target_item_id']] = [$fold['approved'], $fold['current'], $fold['purchase_part']];
         }
 
-        $this->addTo('month_plan_items', ['approved_amount_minor_units', 'current_amount_minor_units'], $deltas);
+        $this->addTo('month_plan_items', ['approved_amount_minor_units', 'current_amount_minor_units', 'purchase_part_minor_units'], $deltas);
 
         if ($folds !== []) {
             MonthPlanItem::query()->whereIn('id', array_keys($folds))->delete();
@@ -163,6 +166,11 @@ class MergeCategories
         if ($unarchive !== []) {
             BudgetLine::query()->whereIn('id', $unarchive)->update(['archived_at' => null]);
         }
+    }
+
+    private function repointPurchases(Category $source, Category $target): void
+    {
+        PlannedPurchase::query()->where('category_id', $source->id)->update(['category_id' => $target->id]);
     }
 
     private function startCollectedPeriod(CategoryMergeReading $reading, Category $target, CarbonImmutable $today): void
@@ -235,82 +243,5 @@ class MergeCategories
             "UPDATE {$table} SET ".implode(', ', $sets).' WHERE id IN ('.implode(',', array_fill(0, count($ids), '?')).')',
             [...$bindings, ...$ids],
         );
-    }
-
-    /**
-     * Initial Plan, Current Plan, Execution and the number of operations per
-     * Budget, and the approved and current amounts per Month Plan.
-     *
-     * @return array<string, array<int, array<string, int>>>
-     */
-    private function controlSums(int $userId): array
-    {
-        $budgets = [];
-
-        $lines = DB::table('budget_lines')
-            ->join('budgets', 'budgets.id', '=', 'budget_lines.budget_id')
-            ->where('budgets.user_id', $userId)
-            ->groupBy('budget_lines.budget_id')
-            ->selectRaw('budget_lines.budget_id as budget_id, SUM(initial_plan_minor_units) as initial_plan, SUM(planned_amount_minor_units) as planned, SUM(execution_minor_units) as execution')
-            ->get();
-
-        foreach ($lines as $row) {
-            $budgets[(int) $row->budget_id] = [
-                'initial_plan' => (int) $row->initial_plan,
-                'planned' => (int) $row->planned,
-                'execution' => (int) $row->execution,
-                'operations' => 0,
-            ];
-        }
-
-        $operations = DB::table('financial_operations')
-            ->where('user_id', $userId)
-            ->groupBy('budget_id')
-            ->selectRaw('budget_id, COUNT(*) as operations_total')
-            ->get();
-
-        foreach ($operations as $row) {
-            $budgets[(int) $row->budget_id]['operations'] = (int) $row->operations_total;
-        }
-
-        $plans = [];
-
-        $items = DB::table('month_plan_items')
-            ->join('month_plans', 'month_plans.id', '=', 'month_plan_items.month_plan_id')
-            ->join('budgets', 'budgets.id', '=', 'month_plans.budget_id')
-            ->where('budgets.user_id', $userId)
-            ->groupBy('month_plans.id')
-            ->selectRaw('month_plans.id as plan_id, SUM(approved_amount_minor_units) as approved, SUM(current_amount_minor_units) as current_total')
-            ->get();
-
-        foreach ($items as $row) {
-            $plans[(int) $row->plan_id] = ['approved' => (int) $row->approved, 'current' => (int) $row->current_total];
-        }
-
-        ksort($budgets);
-        ksort($plans);
-
-        return ['budgets' => $budgets, 'month_plans' => $plans];
-    }
-
-    /**
-     * @param  array<string, array<int, array<string, int>>>  $before
-     * @param  array<string, array<int, array<string, int>>>  $after
-     */
-    private function assertSumsUnchanged(array $before, array $after): void
-    {
-        foreach ($before as $section => $rows) {
-            foreach ($rows + ($after[$section] ?? []) as $id => $unused) {
-                if (($rows[$id] ?? null) !== ($after[$section][$id] ?? null)) {
-                    throw new LogicException(sprintf(
-                        'The merge changed the control sum %s.%d: before %s, after %s.',
-                        $section,
-                        $id,
-                        json_encode($rows[$id] ?? null, JSON_THROW_ON_ERROR),
-                        json_encode($after[$section][$id] ?? null, JSON_THROW_ON_ERROR),
-                    ));
-                }
-            }
-        }
     }
 }

@@ -8,8 +8,10 @@ use App\Models\Budget;
 use App\Models\BudgetLine;
 use App\Models\Category;
 use App\Models\FinancialOperation;
+use App\Models\PlannedPurchase;
 use App\Models\User;
 use Illuminate\Foundation\Testing\RefreshDatabase;
+use Inertia\Testing\AssertableInertia as Assert;
 use Tests\TestCase;
 
 /**
@@ -272,6 +274,29 @@ class CategoryListWriteTest extends TestCase
             ->assertRedirect(route('categories.index'));
 
         $this->assertDatabaseHas('categories', ['id' => $withHistory->category_id]);
+    }
+
+    public function test_a_category_with_a_planned_purchase_cannot_be_deleted_or_change_its_type(): void
+    {
+        $user = User::factory()->create();
+        $category = Category::factory()->for($user)->expense()->create(['name' => 'Prezenty']);
+        PlannedPurchase::factory()->for($user)->for($category)->create();
+
+        $this->actingAs($user)
+            ->delete(route('categories.list.destroy', $category))
+            ->assertSessionHasErrors(['category' => __('This category has a history. Archive it instead of deleting it.')]);
+
+        $this->actingAs($user)
+            ->patch(route('categories.list.update', $category), $this->fields(['name' => 'Prezenty', 'type' => CategoryType::Income->value]))
+            ->assertSessionHasErrors('type');
+
+        $this->assertSame(CategoryType::Expense, $category->fresh()->type);
+
+        $this->actingAs($user)
+            ->get(route('categories.index'))
+            ->assertInertia(fn (Assert $page) => $page
+                ->where('expenseCategories.0.can_delete', false)
+                ->where('expenseCategories.0.can_change_type', false));
     }
 
     public function test_archive_and_restore_go_back_to_where_the_request_came_from(): void

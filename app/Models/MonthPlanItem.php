@@ -15,6 +15,7 @@ use Illuminate\Support\Carbon;
  * @property int $budget_line_id
  * @property int $approved_amount_minor_units
  * @property int $current_amount_minor_units
+ * @property int $purchase_part_minor_units
  * @property Carbon|null $created_at
  * @property Carbon|null $updated_at
  */
@@ -23,6 +24,7 @@ use Illuminate\Support\Carbon;
     'budget_line_id',
     'approved_amount_minor_units',
     'current_amount_minor_units',
+    'purchase_part_minor_units',
 ])]
 class MonthPlanItem extends Model
 {
@@ -37,6 +39,7 @@ class MonthPlanItem extends Model
         return [
             'approved_amount_minor_units' => 'integer',
             'current_amount_minor_units' => 'integer',
+            'purchase_part_minor_units' => 'integer',
         ];
     }
 

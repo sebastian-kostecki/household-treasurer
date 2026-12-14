@@ -98,6 +98,14 @@ class Category extends Model
     }
 
     /**
+     * @return HasMany<PlannedPurchase, $this>
+     */
+    public function plannedPurchases(): HasMany
+    {
+        return $this->hasMany(PlannedPurchase::class);
+    }
+
+    /**
      * The Rhythm history, oldest entry first (ADR-0066).
      *
      * @return HasMany<CategoryRhythm, $this>

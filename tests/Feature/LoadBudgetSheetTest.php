@@ -10,6 +10,7 @@ use App\Models\Category;
 use App\Models\CategoryRhythm;
 use App\Models\FinancialOperation;
 use App\Models\MonthPlan;
+use App\Models\PlannedPurchase;
 use App\Models\User;
 use App\Support\BudgetDeficitWarning;
 use App\Support\ControlNumbers;
@@ -366,6 +367,20 @@ it('keeps an archived Stypendium of the user without lines when another year is 
     $this->artisan('budget:unload-sheet', ['user' => (string) $user->id, 'year' => 2025, '--force' => true])->assertExitCode(0);
 
     expect(Category::query()->whereKey($archived->id)->exists())->toBeTrue();
+});
+
+it('keeps an archived Category the load created when a Planned Purchase sits on it', function (): void {
+    [$user] = householdBeforeSheetLoad();
+    bindMappingThatCreatesKosmetyki();
+
+    loadSheetYear($user, sheet2025Options());
+    $cosmetics = Category::query()->where('user_id', $user->id)->where('name', 'Kosmetyki')->sole();
+    PlannedPurchase::factory()->for($user)->for($cosmetics)->create();
+
+    $this->artisan('budget:unload-sheet', ['user' => (string) $user->id, 'year' => 2025, '--force' => true])->assertExitCode(0);
+
+    expect($cosmetics->fresh())->not->toBeNull()
+        ->and($cosmetics->fresh()->archived_at)->not->toBeNull();
 });
 
 it('refuses an unload when the Budget has a Month Plan', function (): void {

@@ -9,6 +9,7 @@ use App\Models\Account;
 use App\Models\Budget;
 use App\Models\BudgetLine;
 use App\Models\Category;
+use App\Models\PlannedPurchase;
 use App\Models\User;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Inertia\Testing\AssertableInertia as Assert;
@@ -645,6 +646,56 @@ class BudgetTest extends TestCase
             'planned_amount_minor_units' => 300000,
             'execution_minor_units' => 0,
         ]);
+    }
+
+    public function test_starting_execution_joins_the_categories_of_the_planned_purchases_of_that_year(): void
+    {
+        $user = User::factory()->create();
+        $budget = Budget::factory()->for($user)->create(['year' => 2027]);
+        $withLine = BudgetLine::factory()->for($budget)->expense()->create(['planned_amount_minor_units' => 300000]);
+        $deleted = Category::factory()->for($user)->expense()->create();
+        $archived = Category::factory()->for($user)->expense()->archived()->create();
+        $otherYear = Category::factory()->for($user)->expense()->create();
+        PlannedPurchase::factory()->for($user)->for($deleted)->inMonth(2027, 6)->count(2)->create();
+        PlannedPurchase::factory()->for($user)->for($withLine->category)->inMonth(2027, 6)->create();
+        PlannedPurchase::factory()->for($user)->for($archived)->inMonth(2027, 6)->create();
+        PlannedPurchase::factory()->for($user)->for($otherYear)->inMonth(2028, 6)->create();
+
+        $this->actingAs($user)
+            ->post(route('budgets.start-execution', $budget))
+            ->assertSessionHasNoErrors();
+
+        $line = $budget->budgetLines()->where('category_id', $deleted->id)->sole();
+
+        $this->assertSame([0, 0, 0], [$line->planned_amount_minor_units, $line->initial_plan_minor_units, $line->execution_minor_units]);
+        $this->assertEqualsCanonicalizing(
+            [$withLine->category_id, $deleted->id],
+            $budget->budgetLines()->pluck('category_id')->all(),
+        );
+        $this->assertSame(300000, $withLine->fresh()->initial_plan_minor_units);
+    }
+
+    public function test_restoring_a_category_archived_at_the_start_joins_the_budget_in_execution_with_its_purchase(): void
+    {
+        $this->travelTo('2026-12-03');
+        $user = User::factory()->create();
+        $budget = Budget::factory()->for($user)->create(['year' => 2027]);
+        $category = Category::factory()->for($user)->expense()->archived()->create();
+        PlannedPurchase::factory()->for($user)->for($category)->inMonth(2027, 6)->create();
+
+        $this->actingAs($user)
+            ->post(route('budgets.start-execution', $budget))
+            ->assertSessionHasNoErrors();
+
+        $this->assertFalse($budget->budgetLines()->where('category_id', $category->id)->exists());
+
+        $this->actingAs($user)
+            ->post(route('categories.restore', $category))
+            ->assertSessionHasNoErrors();
+
+        $line = $budget->budgetLines()->where('category_id', $category->id)->sole();
+
+        $this->assertSame(0, $line->planned_amount_minor_units);
     }
 
     public function test_starting_execution_is_irreversible(): void
