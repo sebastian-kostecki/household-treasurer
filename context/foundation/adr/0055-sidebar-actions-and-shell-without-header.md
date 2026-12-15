@@ -21,3 +21,5 @@ Rows in `ui/command`. If accessibility forces a change in the row components of 
 It changes no rule in `context/foundation/glossary.md` and no _Avoid_ term. It removes one shared Inertia prop (`sidebarOpen`), on both sides in the same commit with an `assertInertia` check, and adds no package.
 
 Numbering. The change `sidebar-action` planned and archived this decision as ADR-0054; `account-avatar` took 0054 first and was merged earlier, so it is 0055. The archived plan, brief, research and review of `sidebar-action` still say ADR-0054 and mean this record.
+
+Superseded in part by ADR-0120: the line "Skróty: 1–n widoki, N nowa operacja, / szukaj, Esc zamknij." above the user block no longer exists; the `kbd` markers, `aria-keyshortcuts` and the shortcuts themselves stand.
