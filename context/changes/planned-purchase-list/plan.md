@@ -718,9 +718,9 @@ The documents describe what the code now has, the path rules cover the new files
 
 #### Automated
 
-- [ ] 3.1 Purchase tests pass on PostgreSQL
-- [ ] 3.2 Routes exist
-- [ ] 3.3 Pint clean
+- [x] 3.1 Purchase tests pass on PostgreSQL
+- [x] 3.2 Routes exist
+- [x] 3.3 Pint clean
 
 ### Phase 4: The Agenda reading of purchases
 

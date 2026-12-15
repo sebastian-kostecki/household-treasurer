@@ -30,6 +30,7 @@ use App\Http\Controllers\IncomeController;
 use App\Http\Controllers\MonthPlanController;
 use App\Http\Controllers\OperationsController;
 use App\Http\Controllers\OwnTransferController;
+use App\Http\Controllers\PlannedPurchaseController;
 use App\Http\Controllers\ReportController;
 use App\Http\Controllers\SheetOperationCategoryController;
 use App\Http\Controllers\TermDepositController;
@@ -102,6 +103,7 @@ Route::middleware(['auth', 'verified'])->group(function () {
     Route::post('accounts/{account}/reconciliations', [AccountReconciliationController::class, 'store'])->name('accounts.reconciliations.store');
     Route::post('accounts/{account}/archive', [AccountController::class, 'archive'])->name('accounts.archive');
     Route::post('accounts/{account}/restore', [AccountController::class, 'restore'])->name('accounts.restore');
+    Route::resource('planned-purchases', PlannedPurchaseController::class)->only(['store', 'update', 'destroy']);
     Route::resource('term-deposits', TermDepositController::class)->only(['index', 'store', 'update', 'destroy']);
     Route::post('term-deposits/{term_deposit}/archive', [TermDepositController::class, 'archive'])->name('term-deposits.archive');
     Route::post('term-deposits/{term_deposit}/restore', [TermDepositController::class, 'restore'])->name('term-deposits.restore');
