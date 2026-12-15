@@ -686,7 +686,6 @@ function onPairCandidateChange(value: string): void {
                     :id="suggestionId"
                     class="meta text-muted-foreground"
                 >
-                    <span aria-hidden="true">✦</span>
                     {{ t.operations.import_category_suggestion }}
                 </p>
             </div>

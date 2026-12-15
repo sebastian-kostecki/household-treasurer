@@ -638,7 +638,7 @@ const stripMonth = ref(11);
                     variant: 'warning',
                     label: t.month_plan.state_proposal,
                 }"
-                :hint="t.month_plan.proposal_hint"
+                :hint="null"
             />
             <MonthPlanTitleRow
                 heading-level="h3"
@@ -671,6 +671,20 @@ const stripMonth = ref(11);
                 "
                 :badge="{ variant: 'outline', label: t.month_plan.state_final }"
                 :hint="t.month_plan.approved_past_hint"
+            />
+            <MonthPlanTitleRow
+                heading-level="h3"
+                :title="
+                    t.month_plan.title_with_month.replace(
+                        ':month',
+                        'grudzień 2026',
+                    )
+                "
+                :badge="{
+                    variant: 'warning',
+                    label: t.month_plan.state_proposal,
+                }"
+                :hint="t.month_plan.blocked_hint"
             />
             <MonthPlanTitleRow
                 heading-level="h3"

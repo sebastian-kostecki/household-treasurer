@@ -628,13 +628,8 @@
         @apply ml-auto inline-flex min-w-5 items-center justify-center rounded-xs border border-current px-1 font-mono text-[11px]/4 font-medium;
     }
 
-    /* Shortcut line above the user in the sidebar footer. */
-    .sidebar-hint {
-        @apply text-sidebar-foreground px-2 text-[11px]/4;
-    }
-
     /* The phone menu (the sidebar as a sheet) shows no keyboard hints. */
-    [data-mobile='true'] :is(.kbd, .sidebar-hint) {
+    [data-mobile='true'] .kbd {
         @apply hidden;
     }
 

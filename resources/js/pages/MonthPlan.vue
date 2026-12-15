@@ -377,9 +377,9 @@ const stateBadge = computed<{
         : { variant: 'outline', label: t.month_plan.state_final };
 });
 
-const stateHint = computed(() => {
+const stateHint = computed((): string | null => {
     if (isChanging.value) {
-        return t.month_plan.changing_hint;
+        return null;
     }
 
     if (props.monthPlan?.state === 'approved') {
@@ -388,9 +388,7 @@ const stateHint = computed(() => {
             : t.month_plan.approved_past_hint;
     }
 
-    return props.monthPlan?.can_approve
-        ? t.month_plan.proposal_hint
-        : t.month_plan.blocked_hint;
+    return props.monthPlan?.can_approve ? null : t.month_plan.blocked_hint;
 });
 
 function monthUrl(month: number): string {

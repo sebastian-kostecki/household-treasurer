@@ -312,34 +312,34 @@ None: no data or schema change. Rollback is a revert of the phase commits.
 
 #### Automated
 
-- [x] 2.1 Landing and login Feature tests pass
-- [x] 2.2 WelcomeHardcodedUiTest passes
-- [x] 2.3 Vitest passes
-- [x] 2.4 npm run check:ui passes
-- [x] 2.5 Build and types:check pass
-- [x] 2.6 No code reference to removed parts
-- [x] 2.7 Pint on changed PHP files
+- [x] 2.1 Landing and login Feature tests pass — 7e02bb9f
+- [x] 2.2 WelcomeHardcodedUiTest passes — 7e02bb9f
+- [x] 2.3 Vitest passes — 7e02bb9f
+- [x] 2.4 npm run check:ui passes — 7e02bb9f
+- [x] 2.5 Build and types:check pass — 7e02bb9f
+- [x] 2.6 No code reference to removed parts — 7e02bb9f
+- [x] 2.7 Pint on changed PHP files — 7e02bb9f
 
 #### Manual
 
-- [x] 2.8 Sign-in aside: brand, tagline, footer at 1280 px; brand bar at 390 px; both themes
-- [x] 2.9 Welcome page without badge, ✓ list, eyebrows, cards and CTA band; steps with plain digits; both widths and themes
-- [x] 2.10 before/after screenshots for auth and welcome
+- [x] 2.8 Sign-in aside: brand, tagline, footer at 1280 px; brand bar at 390 px; both themes — 7e02bb9f
+- [x] 2.9 Welcome page without badge, ✓ list, eyebrows, cards and CTA band; steps with plain digits; both widths and themes — 7e02bb9f
+- [x] 2.10 before/after screenshots for auth and welcome — 7e02bb9f
 
 ### Phase 3: In-app texts
 
 #### Automated
 
-- [ ] 3.1 AppShellTest and MonthPlanPageTest pass on PostgreSQL
-- [ ] 3.2 MonthPlan, ImportPreview and Settings hardcoded-UI tests pass
-- [ ] 3.3 E2E shell-mobile-menu spec passes
-- [ ] 3.4 No reference to removed keys, sidebar-hint or ✦
-- [ ] 3.5 composer ci:check and vendor/bin/sloppy ci pass
-- [ ] 3.6 npm run check:ui passes
+- [x] 3.1 AppShellTest and MonthPlanPageTest pass on PostgreSQL
+- [x] 3.2 MonthPlan, ImportPreview and Settings hardcoded-UI tests pass
+- [x] 3.3 E2E shell-mobile-menu spec passes
+- [x] 3.4 No reference to removed keys, sidebar-hint or ✦
+- [x] 3.5 composer ci:check and vendor/bin/sloppy ci pass
+- [x] 3.6 npm run check:ui passes
 
 #### Manual
 
-- [ ] 3.7 Month plan hints shown only for approved-current, approved-past and blocked
-- [ ] 3.8 Sidebar and landing preview without the shortcut line; kbd markers unchanged
-- [ ] 3.9 Import suggestion without ✦; passkey authenticator as neutral Badge; both themes
-- [ ] 3.10 before/after screenshots for month plan, import preview, sidebar, settings and welcome preview
+- [x] 3.7 Month plan hints shown only for approved-current, approved-past and blocked
+- [x] 3.8 Sidebar and landing preview without the shortcut line; kbd markers unchanged
+- [x] 3.9 Import suggestion without ✦; passkey authenticator as neutral Badge; both themes
+- [x] 3.10 before/after screenshots for month plan, import preview, sidebar, settings and welcome preview
