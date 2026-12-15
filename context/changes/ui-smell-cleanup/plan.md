@@ -330,16 +330,16 @@ None: no data or schema change. Rollback is a revert of the phase commits.
 
 #### Automated
 
-- [x] 3.1 AppShellTest and MonthPlanPageTest pass on PostgreSQL
-- [x] 3.2 MonthPlan, ImportPreview and Settings hardcoded-UI tests pass
-- [x] 3.3 E2E shell-mobile-menu spec passes
-- [x] 3.4 No reference to removed keys, sidebar-hint or ✦
-- [x] 3.5 composer ci:check and vendor/bin/sloppy ci pass
-- [x] 3.6 npm run check:ui passes
+- [x] 3.1 AppShellTest and MonthPlanPageTest pass on PostgreSQL — c4563721
+- [x] 3.2 MonthPlan, ImportPreview and Settings hardcoded-UI tests pass — c4563721
+- [ ] 3.3 E2E shell-mobile-menu spec passes
+- [x] 3.4 No reference to removed keys, sidebar-hint or ✦ — c4563721
+- [ ] 3.5 composer ci:check and vendor/bin/sloppy ci pass
+- [x] 3.6 npm run check:ui passes — c4563721
 
 #### Manual
 
 - [x] 3.7 Month plan hints shown only for approved-current, approved-past and blocked
 - [x] 3.8 Sidebar and landing preview without the shortcut line; kbd markers unchanged
-- [x] 3.9 Import suggestion without ✦; passkey authenticator as neutral Badge; both themes
-- [x] 3.10 before/after screenshots for month plan, import preview, sidebar, settings and welcome preview
+- [x] 3.9 Import suggestion without ✦; passkey authenticator as neutral Badge; both themes — c4563721
+- [x] 3.10 before/after screenshots for month plan, import preview, sidebar, settings and welcome preview — c4563721
