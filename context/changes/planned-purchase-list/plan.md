@@ -706,9 +706,9 @@ The documents describe what the code now has, the path rules cover the new files
 
 #### Automated
 
-- [x] 2.1 Snapshot tests pass on PostgreSQL
-- [x] 2.2 No stale version text in the READMEs
-- [x] 2.3 Pint clean
+- [x] 2.1 Snapshot tests pass on PostgreSQL — ee89de73
+- [x] 2.2 No stale version text in the READMEs — ee89de73
+- [x] 2.3 Pint clean — ee89de73
 
 #### Manual
 
