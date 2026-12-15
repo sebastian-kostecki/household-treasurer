@@ -726,9 +726,9 @@ The documents describe what the code now has, the path rules cover the new files
 
 #### Automated
 
-- [x] 4.1 Agenda tests pass on PostgreSQL
-- [x] 4.2 Types build
-- [x] 4.3 Pint clean
+- [x] 4.1 Agenda tests pass on PostgreSQL — 2e2f06c6
+- [x] 4.2 Types build — 2e2f06c6
+- [x] 4.3 Pint clean — 2e2f06c6
 
 ### Phase 5: The Agenda page
 
