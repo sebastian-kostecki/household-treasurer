@@ -40,9 +40,9 @@ Only documents change: `context/foundation/` and this change folder.
 - **Section totals.** There is no monthly sum row. Each type section has a „Razem w roku” row with Year after the Month only (`MonthPlanTable.vue:289-311, 354-376`, `year_totals` from `MonthPlanController.php:218-220`). Group rows sum Plan and Faktycznie (`MonthPlanGroupRow.vue:29-58`, ADR-0079).
 - **Month Remaining.**
   - It is not on the Month Plan page.
-  - It is read for past months without a plan, in the entry and Import warnings „Operacja przekroczy pozostałość miesiąca tej kategorii (:month_year)” and „…pozostałość puli stałych opłat i kategorii bieżących…” (`lang/pl/ui.php:1171-1172`).
-  - The landing page has the title „Pozostało w miesiącu” (`lang/pl/ui.php:1234`).
-  - `dashboard.month_remaining` (`lang/pl/ui.php:274`) is not referenced in `resources/js`.
+  - It is read for past months without a plan, in the entry and Import warnings „Operacja przekroczy pozostałość miesiąca tej kategorii (:month_year)” and „…pozostałość puli stałych opłat i kategorii bieżących…” (`lang/pl/ui.php:1159-1160`).
+  - The landing page has the title „Pozostało w miesiącu” (`lang/pl/ui.php:1217`).
+  - `dashboard.month_remaining` (`lang/pl/ui.php:267`) is not referenced in `resources/js`.
 - **Year after the Month** lives only in the Month Plan. MCP does not return it, so FR-018 does not bind it.
 - **Planned Purchase** is not in the code. ADR-0118 adds an ⓘ at the Category amount in S-63 (release 1.8.0) and leaves „how a Month Plan row shows a purchase” to F-10 (`context/foundation/adr/0118-planned-purchase.md:84,87`).
 - **The design-system page** describes the „Zatwierdzony” column (`context/foundation/design-system.md:19`). The colour table limits `warning` to „w granicach, ale blisko”, not booked overruns (`:59`).
@@ -329,7 +329,7 @@ The PRD and the roadmap agree with ADR-0119, and S-49 gets the code places it to
   - `resources/js/lib/month-plan-deviation-tone.ts:13-36` and `resources/js/lib/month-plan-status.ts:37-74`.
   - `resources/js/pages/MonthPlan.vue:404-498`: the live values in edit mode.
 - **Year after the Month:** `app/Support/MonthYearComparison.php` and `MonthPlanController.php:218-220` (`year_totals`).
-- **Copy:** `lang/pl/ui.php`: `month_plan.deviation`, `even_annual_remaining`, `year_total(_hint)` (`:674-685`), `dashboard.month_remaining` (`:274`, dead) and `feature_month_title` (`:1234`).
+- **Copy:** `lang/pl/ui.php`: `month_plan.deviation`, `even_annual_remaining`, `year_total(_hint)` (`:674-685`), `dashboard.month_remaining` (`:267`, dead) and `feature_month_title` (`:1217`).
 - **UI guards:**
   - `resources/js/pages/dev/MonthPlanSink.vue` with `resources/js/lib/month-plan-fixtures.ts`: new states for every decision, the `deviation-tone` scenario rewritten.
   - `tests/Unit/MonthPlanHardcodedUiTest.php`.
@@ -375,7 +375,7 @@ Every example amount must equal today's reading (FR-018): „Zostało” = −de
    - min(450, 520 − 150) = 370
    - 400 − (100 + 150) = 150
    - 2 500 − 600 = 1 900
-3. Read the Month Remaining entry and the warnings in `lang/pl/ui.php:1171-1172`: the name and the warnings agree.
+3. Read the Month Remaining entry and the warnings in `lang/pl/ui.php:1159-1160`: the name and the warnings agree.
 
 ## References
 
@@ -383,7 +383,7 @@ Every example amount must equal today's reading (FR-018): „Zostało” = −de
 - PRD: `context/foundation/prd-v4.md` FR-017 (`:155`), Scope of Change F-10/S-49 (`:141-142`), Open Question 2 (`:216`)
 - Changed decisions: `context/foundation/adr/0060-plan-change-direction-arrow.md`, `0066-category-rhythm-and-irregular-collected.md`, `0116-one-polish-ui-name-per-concept.md`, `0118-planned-purchase.md`; To Pay `0114-agenda-and-to-pay-of-a-fixed-charge.md`; popover `0117-month-plan-enter-and-approval-bar.md`
 - Precedent: `context/archive/2026-12-03-planned-purchase-decision/plan.md` (F-13)
-- Code: `app/Support/MonthItemDeviation.php:23-40`, `app/Support/MonthPlanItemRow.php:94-126`, `app/Support/MonthYearComparison.php:32-47`, `resources/js/components/MonthPlanTable.vue:255-311`, `resources/js/components/MonthPlanItemRow.vue:134-302`, `resources/js/lib/month-plan-deviation-tone.ts:13-36`, `lang/pl/ui.php:274, 674-685, 1171-1172, 1234`
+- Code: `app/Support/MonthItemDeviation.php:23-40`, `app/Support/MonthPlanItemRow.php:94-126`, `app/Support/MonthYearComparison.php:32-47`, `resources/js/components/MonthPlanTable.vue:255-311`, `resources/js/components/MonthPlanItemRow.vue:134-302`, `resources/js/lib/month-plan-deviation-tone.ts:13-36`, `lang/pl/ui.php:267, 674-685, 1159-1160, 1217`
 
 ## Progress
 

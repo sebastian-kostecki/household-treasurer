@@ -26,6 +26,7 @@ Fixed Charge in „Zostało”.
 - „do zapłaty X” while To Pay is above 0 (ADR-0114, the 10% rule), in every month. A closed month keeps the words and the amount, beside „niezapłacone” in the Status column.
 - While the typed plan differs from the plan the server read, no „do zapłaty”: the cell is empty until the save, as the badge is (ADR-0114). „ponad o X” follows the typed plan, as „ponad plan” does.
 - Empty otherwise. The Status column stays as today („Zapłacone” when paid, nothing for a plan of 0).
+- In an open month an unpaid Fixed Charge therefore reads „do zapłaty” twice, in the Status column and in „Zostało”: the badge is the state, „Zostało” the amount that goes with it. The repeat is kept on purpose, as „ponad plan” stands beside „ponad o X” on a Running item; S-49 does not drop either one without a new decision.
 
 Irregular in „Zostało”. The first case that matches wins:
 

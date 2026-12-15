@@ -1,9 +1,9 @@
 ---
 change_id: month-plan-row-decision
 title: Month plan row decision
-status: implemented
+status: impl_reviewed
 created: 2026-12-03
-updated: 2026-12-14
+updated: 2026-12-15
 archived_at: null
 ---
 
