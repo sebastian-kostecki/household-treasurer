@@ -143,7 +143,9 @@ class AppShellTest extends TestCase
             ->assertInertia(fn (Assert $page) => $page
                 ->component('auth/Login')
                 ->where('translations.auth.login.title', 'Zaloguj się')
-                ->where('translations.auth.login.submit', 'Zaloguj się'),
+                ->where('translations.auth.login.submit', 'Zaloguj się')
+                ->where('translations.auth.aside.tagline', 'Plan roku, płynność kont i lokat oraz operacje gospodarstwa domowego.')
+                ->missing('translations.auth.aside.year_label'),
             );
     }
 

@@ -8,7 +8,6 @@
 const WELCOME_VIEW_FILES = [
     'resources/js/pages/Welcome.vue',
     'resources/js/components/LandingAppPreview.vue',
-    'resources/js/components/LandingFeatureCard.vue',
 ];
 
 const WELCOME_FORBIDDEN_PATTERNS = [

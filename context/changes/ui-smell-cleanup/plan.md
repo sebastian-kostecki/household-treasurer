@@ -300,31 +300,31 @@ None: no data or schema change. Rollback is a revert of the phase commits.
 
 #### Automated
 
-- [x] 1.1 ADR-0120 exists and ADR-0055, 0056, 0057 and 0103 end with a "Superseded in part by ADR-0120" paragraph
-- [x] 1.2 No remaining mention of the removed classes in design-system.md and .ai/rules
-- [x] 1.3 Formatter passes on docs
+- [x] 1.1 ADR-0120 exists and ADR-0055, 0056, 0057 and 0103 end with a "Superseded in part by ADR-0120" paragraph — 6dff510f
+- [x] 1.2 No remaining mention of the removed classes in design-system.md and .ai/rules — 6dff510f
+- [x] 1.3 Formatter passes on docs — 6dff510f
 
 #### Manual
 
-- [ ] 1.4 ADR-0120 reads as a followable decision and every supersession names the exact sentence it replaces
+- [x] 1.4 ADR-0120 reads as a followable decision and every supersession names the exact sentence it replaces — 6dff510f
 
 ### Phase 2: Sign-in screen and welcome page
 
 #### Automated
 
-- [ ] 2.1 Landing and login Feature tests pass
-- [ ] 2.2 WelcomeHardcodedUiTest passes
-- [ ] 2.3 Vitest passes
-- [ ] 2.4 npm run check:ui passes
-- [ ] 2.5 Build and types:check pass
-- [ ] 2.6 No code reference to removed parts
-- [ ] 2.7 Pint on changed PHP files
+- [x] 2.1 Landing and login Feature tests pass
+- [x] 2.2 WelcomeHardcodedUiTest passes
+- [x] 2.3 Vitest passes
+- [x] 2.4 npm run check:ui passes
+- [x] 2.5 Build and types:check pass
+- [x] 2.6 No code reference to removed parts
+- [x] 2.7 Pint on changed PHP files
 
 #### Manual
 
-- [ ] 2.8 Sign-in aside: brand, tagline, footer at 1280 px; brand bar at 390 px; both themes
-- [ ] 2.9 Welcome page without badge, ✓ list, eyebrows, cards and CTA band; steps with plain digits; both widths and themes
-- [ ] 2.10 before/after screenshots for auth and welcome
+- [x] 2.8 Sign-in aside: brand, tagline, footer at 1280 px; brand bar at 390 px; both themes
+- [x] 2.9 Welcome page without badge, ✓ list, eyebrows, cards and CTA band; steps with plain digits; both widths and themes
+- [x] 2.10 before/after screenshots for auth and welcome
 
 ### Phase 3: In-app texts
 

@@ -55,4 +55,4 @@ We rejected the 860 px breakpoint, the prefix `ht-`, the `--space-*` tokens (the
 
 Superseded in part by ADR-0059: the product mark of the preview sidebar is the house-with-a-coin drawing of `BrandMark`, not the "HT" text of ADR-0053; the rule "the mark is always with the name" stays.
 
-Superseded in part by ADR-0120: the `label-caps` label above a section heading, the "01"–"04" step numbers (a plain digit "1."–"4." in `muted-foreground` stands), the feature card `.landing-feature` with its icon tile `.landing-icon` (a plain list stands), the call-to-action band `.landing-cta`, the hero badge and `.landing-points`, and `.sidebar-hint` in the preview are gone.
+Superseded in part by ADR-0120: the `label-caps` label above a section heading, the "01"–"04" step numbers (a plain digit "1."–"4." in `muted-foreground` stands), the feature card `.landing-feature` with its icon tile `.landing-icon` (a plain list stands), the call-to-action band `.landing-cta`, the hero badge and `.landing-points`, `.sidebar-hint` in the preview and the static sidebar replica in the preview are gone.

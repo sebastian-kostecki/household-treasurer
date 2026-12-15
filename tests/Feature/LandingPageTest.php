@@ -18,6 +18,9 @@ test('guests can view the landing page', function () {
             ->has('translations.landing.features_title')
             ->has('translations.landing.how_title')
             ->has('translations.landing.footer_tagline')
+            ->missing('translations.landing.hero_badge')
+            ->missing('translations.landing.cta_band_title')
+            ->where('translations.landing.feature_privacy_description', 'Weryfikacja e-mail, kody 2FA i klucze dostępu chronią logowanie.')
         );
 });
 
