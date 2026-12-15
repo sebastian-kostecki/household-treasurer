@@ -1,4 +1,10 @@
-import type { AgendaItem, AgendaPageProps } from '@/types/agenda';
+import type { CategoryPickerOption } from '@/lib/category-appearance';
+import type {
+    AgendaItem,
+    AgendaPageProps,
+    AgendaPurchaseItem,
+    AgendaPurchases,
+} from '@/types/agenda';
 
 /** Scenarios of the Agenda kitchen sink (`/dev/ui/agenda`). */
 export type AgendaScenario = {
@@ -56,25 +62,95 @@ const phones = charge(6, 'Telefony', 'phone', 'blue', 7_000, 0, 7_000);
 const internet = charge(7, 'Internet', 'wifi', 'green', 6_097, 0, 6_097);
 const streaming = charge(8, 'Streaming', 'tv', 'purple', 1_499, 0, 1_499);
 
+function purchase(
+    id: number,
+    description: string,
+    year: number,
+    month: number,
+    category: CategoryPickerOption,
+    amount: number,
+    isApproximate: boolean,
+    overrides: Partial<AgendaPurchaseItem> = {},
+): AgendaPurchaseItem {
+    return {
+        id,
+        description,
+        year,
+        month,
+        category_id: category.id,
+        name: category.name,
+        icon: category.icon,
+        color: category.color,
+        is_archived: category.is_archived ?? false,
+        amount_minor_units: amount,
+        is_approximate: isApproximate,
+        needs_other_category: false,
+        ...overrides,
+    };
+}
+
+const gifts: CategoryPickerOption = {
+    id: 21,
+    name: 'Prezenty',
+    icon: 'gift',
+    color: 'pink',
+    type: 'expense',
+};
+const appliances: CategoryPickerOption = {
+    id: 22,
+    name: 'Elektronika i AGD',
+    icon: 'laptop',
+    color: 'blue',
+    type: 'expense',
+};
+const clothes: CategoryPickerOption = {
+    id: 23,
+    name: 'Ubrania',
+    icon: 'shirt',
+    color: 'purple',
+    type: 'expense',
+};
+const oldHobby: CategoryPickerOption = {
+    id: 24,
+    name: 'Dawne hobby',
+    icon: 'tag',
+    color: 'gray',
+    type: 'expense',
+    is_archived: true,
+};
+
+/** The dialog's options: active expense Categories without a Fixed Charge. */
+const purchaseCategories: CategoryPickerOption[] = [gifts, appliances, clothes];
+
+const noPurchases: AgendaPurchases = {
+    overdue: [],
+    current: [],
+    later: [],
+    total_minor_units: 0,
+    total_is_approximate: false,
+    current_budget_missing: false,
+};
+
 const december = {
     year: 2026,
     month: 12,
     budget_phase: 'execution' as const,
-    purchases: {
-        overdue: [],
-        current: [],
-        later: [],
-        total_minor_units: 0,
-        total_is_approximate: false,
-        current_budget_missing: false,
-    },
-    purchase_categories: [],
+    purchases: noPurchases,
+    purchase_categories: purchaseCategories,
+};
+
+const decemberAgenda = {
+    state: 'approved' as const,
+    to_pay_minor_units: 133_787,
+    to_pay: [rent, insurance, classes, phones, internet, streaming],
+    paid: [loan, tuition],
 };
 
 export const agendaScenarios: AgendaScenario[] = [
     {
         key: 'december',
-        caption: 'Grudzień 2026, plan zatwierdzony: do zapłaty 1 337,87.',
+        caption:
+            'Grudzień 2026, plan zatwierdzony: do zapłaty 1 337,87, bez zakupów (pusta sekcja „Planowane zakupy” z akcją).',
         props: {
             ...december,
             agenda: {
@@ -201,8 +277,8 @@ export const agendaScenarios: AgendaScenario[] = [
             month: 1,
             budget_phase: 'draft',
             agenda: null,
-            purchases: { ...december.purchases, current_budget_missing: true },
-            purchase_categories: [],
+            purchases: { ...noPurchases, current_budget_missing: true },
+            purchase_categories: purchaseCategories,
         },
     },
     {
@@ -213,8 +289,295 @@ export const agendaScenarios: AgendaScenario[] = [
             month: 1,
             budget_phase: null,
             agenda: null,
-            purchases: { ...december.purchases, current_budget_missing: true },
-            purchase_categories: [],
+            purchases: { ...noPurchases, current_budget_missing: true },
+            purchase_categories: purchaseCategories,
+        },
+    },
+    {
+        key: 'purchases-december',
+        caption:
+            'Grudzień 2026 z zakupami: dwie sumy „stałe opłaty do zapłaty 1 337,87 · zakupy ok. 800,00”, „Zakupy w grudniu” i czerwiec 2027 z „brak budżetu 2027”.',
+        props: {
+            ...december,
+            agenda: decemberAgenda,
+            purchases: {
+                overdue: [],
+                current: [
+                    purchase(1, 'Prezenty', 2026, 12, gifts, 80_000, true),
+                ],
+                later: [
+                    {
+                        year: 2027,
+                        month: 6,
+                        budget_missing: true,
+                        items: [
+                            purchase(
+                                2,
+                                'Pralka',
+                                2027,
+                                6,
+                                appliances,
+                                250_000,
+                                true,
+                            ),
+                        ],
+                    },
+                ],
+                total_minor_units: 80_000,
+                total_is_approximate: true,
+                current_budget_missing: false,
+            },
+        },
+    },
+    {
+        key: 'purchases-exact',
+        caption:
+            'Zakupy tylko z dokładnymi kwotami (bez „ok.”): suma 1 250,00, a styczeń 2027 ma budżet w realizacji.',
+        props: {
+            ...december,
+            agenda: decemberAgenda,
+            purchases: {
+                overdue: [],
+                current: [
+                    purchase(
+                        3,
+                        'Kurtka zimowa',
+                        2026,
+                        12,
+                        clothes,
+                        45_000,
+                        false,
+                    ),
+                    purchase(
+                        4,
+                        'Słuchawki',
+                        2026,
+                        12,
+                        appliances,
+                        80_000,
+                        false,
+                    ),
+                ],
+                later: [
+                    {
+                        year: 2027,
+                        month: 1,
+                        budget_missing: false,
+                        items: [
+                            purchase(
+                                5,
+                                'Prezent urodzinowy',
+                                2027,
+                                1,
+                                gifts,
+                                15_000,
+                                false,
+                            ),
+                        ],
+                    },
+                ],
+                total_minor_units: 125_000,
+                total_is_approximate: false,
+                current_budget_missing: false,
+            },
+        },
+    },
+    {
+        key: 'purchases-later-months',
+        caption:
+            'Tylko późniejsze miesiące: czerwiec i wrzesień 2027 oraz marzec 2028, każdy rok bez budżetu w realizacji („brak budżetu RRRR”); karta bez sumy zakupów.',
+        props: {
+            ...december,
+            agenda: decemberAgenda,
+            purchases: {
+                overdue: [],
+                current: [],
+                later: [
+                    {
+                        year: 2027,
+                        month: 6,
+                        budget_missing: true,
+                        items: [
+                            purchase(
+                                6,
+                                'Pralka',
+                                2027,
+                                6,
+                                appliances,
+                                250_000,
+                                true,
+                            ),
+                            purchase(
+                                7,
+                                'Wakacje',
+                                2027,
+                                6,
+                                gifts,
+                                600_000,
+                                true,
+                            ),
+                        ],
+                    },
+                    {
+                        year: 2027,
+                        month: 9,
+                        budget_missing: true,
+                        items: [
+                            purchase(
+                                8,
+                                'Plecak do szkoły',
+                                2027,
+                                9,
+                                clothes,
+                                30_000,
+                                false,
+                            ),
+                        ],
+                    },
+                    {
+                        year: 2028,
+                        month: 3,
+                        budget_missing: true,
+                        items: [
+                            purchase(
+                                9,
+                                'Rower',
+                                2028,
+                                3,
+                                appliances,
+                                400_000,
+                                true,
+                            ),
+                        ],
+                    },
+                ],
+                total_minor_units: 0,
+                total_is_approximate: false,
+                current_budget_missing: false,
+            },
+        },
+    },
+    {
+        key: 'purchases-overdue',
+        caption:
+            '2 stycznia 2027: niekupiony zakup z grudnia stoi na górze jako „zaległy zakup”, a miesiąc ma własny zakup.',
+        props: {
+            ...december,
+            year: 2027,
+            month: 1,
+            agenda: decemberAgenda,
+            purchases: {
+                overdue: [
+                    purchase(10, 'Prezenty', 2026, 12, gifts, 80_000, true),
+                ],
+                current: [
+                    purchase(11, 'Kalendarz', 2027, 1, gifts, 3_500, false),
+                ],
+                later: [],
+                total_minor_units: 3_500,
+                total_is_approximate: false,
+                current_budget_missing: false,
+            },
+        },
+    },
+    {
+        key: 'purchase-other-category',
+        caption:
+            'Kategoria zakupu stała się stałą opłatą: „Stała opłata — wybierz inną kategorię” otwiera edycję, a kwota nie wchodzi do sumy.',
+        props: {
+            ...december,
+            agenda: decemberAgenda,
+            purchases: {
+                overdue: [],
+                current: [
+                    purchase(
+                        12,
+                        'Router',
+                        2026,
+                        12,
+                        {
+                            id: 7,
+                            name: 'Internet',
+                            icon: 'wifi',
+                            color: 'green',
+                        },
+                        35_000,
+                        false,
+                        { needs_other_category: true },
+                    ),
+                    purchase(13, 'Prezenty', 2026, 12, gifts, 80_000, true),
+                ],
+                later: [],
+                total_minor_units: 80_000,
+                total_is_approximate: true,
+                current_budget_missing: false,
+            },
+        },
+    },
+    {
+        key: 'purchase-archived-category',
+        caption:
+            'Kategoria zakupu jest zarchiwizowana (wyciszony wiersz, dopisek).',
+        props: {
+            ...december,
+            agenda: decemberAgenda,
+            purchases: {
+                overdue: [],
+                current: [
+                    purchase(
+                        14,
+                        'Sprzęt do dawnego hobby, bardzo długi opis zakupu, który nie mieści się w jednym wierszu',
+                        2026,
+                        12,
+                        oldHobby,
+                        120_000,
+                        true,
+                    ),
+                ],
+                later: [],
+                total_minor_units: 120_000,
+                total_is_approximate: true,
+                current_budget_missing: false,
+            },
+        },
+    },
+    {
+        key: 'purchases-no-budget',
+        caption:
+            'Rok bez budżetu, ale z zakupami: komunikat o braku budżetu, karta tylko z zakupami i lista zakupów pod nim.',
+        props: {
+            year: 2027,
+            month: 1,
+            budget_phase: null,
+            agenda: null,
+            purchases: {
+                overdue: [],
+                current: [
+                    purchase(15, 'Kalendarz', 2027, 1, gifts, 3_500, false),
+                ],
+                later: [
+                    {
+                        year: 2027,
+                        month: 6,
+                        budget_missing: true,
+                        items: [
+                            purchase(
+                                16,
+                                'Pralka',
+                                2027,
+                                6,
+                                appliances,
+                                250_000,
+                                true,
+                            ),
+                        ],
+                    },
+                ],
+                total_minor_units: 3_500,
+                total_is_approximate: false,
+                current_budget_missing: true,
+            },
+            purchase_categories: purchaseCategories,
         },
     },
 ];

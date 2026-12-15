@@ -155,6 +155,8 @@ const FILES = [
     'resources/js/pages/dev/AgendaKitchenSink.vue',
     'resources/js/lib/agenda-fixtures.ts',
     'resources/js/components/AgendaRow.vue',
+    'resources/js/components/AgendaPurchaseRow.vue',
+    'resources/js/components/PlannedPurchaseFormDialog.vue',
     'resources/js/pages/MonthPlan.vue',
     'resources/js/pages/dev/MonthPlanSink.vue',
     'resources/js/components/MonthPlanItemRow.vue',

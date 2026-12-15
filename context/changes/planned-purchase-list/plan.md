@@ -734,12 +734,12 @@ The documents describe what the code now has, the path rules cover the new files
 
 #### Automated
 
-- [ ] 5.1 Front-end unit and contract tests pass
-- [ ] 5.2 Types and build pass
-- [ ] 5.3 UI guard passes
-- [ ] 5.4 PHP UI guards pass
-- [ ] 5.5 Browser test passes
-- [ ] 5.6 Format and lint pass
+- [x] 5.1 Front-end unit and contract tests pass
+- [x] 5.2 Types and build pass
+- [x] 5.3 UI guard passes
+- [x] 5.4 PHP UI guards pass
+- [x] 5.5 Browser test passes
+- [x] 5.6 Format and lint pass
 
 #### Manual
 

@@ -478,6 +478,7 @@ const UNITLESS_TABLE_ROW_FILES = [
     'components/MonthPlanItemRow.vue',
     'components/ReportYearsRow.vue',
     'components/AgendaRow.vue',
+    'components/AgendaPurchaseRow.vue',
 ];
 
 describe('table rows carry no amount unit (ADR-0058)', () => {

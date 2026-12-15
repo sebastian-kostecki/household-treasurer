@@ -9,6 +9,8 @@ const AGENDA_VIEW_FILES = [
     'resources/js/pages/dev/AgendaKitchenSink.vue',
     'resources/js/lib/agenda-fixtures.ts',
     'resources/js/components/AgendaRow.vue',
+    'resources/js/components/AgendaPurchaseRow.vue',
+    'resources/js/components/PlannedPurchaseFormDialog.vue',
 ];
 
 const AGENDA_FORBIDDEN_PATTERNS = [

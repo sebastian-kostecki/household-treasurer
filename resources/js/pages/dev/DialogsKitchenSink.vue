@@ -16,12 +16,14 @@ import ExpenseFormDialog from '@/components/ExpenseFormDialog.vue';
 import IncomeFormDialog from '@/components/IncomeFormDialog.vue';
 import OperationCategoryDialog from '@/components/OperationCategoryDialog.vue';
 import OwnTransferFormDialog from '@/components/OwnTransferFormDialog.vue';
+import PlannedPurchaseFormDialog from '@/components/PlannedPurchaseFormDialog.vue';
 import TermDepositFormDialog from '@/components/TermDepositFormDialog.vue';
 import { Alert } from '@/components/ui/alert';
 import { Button } from '@/components/ui/button';
 import { useShell } from '@/composables/useTranslations';
 import type { AccountFormAccount } from '@/types/accounts';
 import type { TermDepositFormTermDeposit } from '@/types/term-deposits';
+import type { AgendaPurchaseItem } from '@/types/agenda';
 import type { CategoryMergePreviewState } from '@/composables/useCategoryMergePreview';
 import type {
     CategoryAppearanceOptions,
@@ -115,6 +117,11 @@ const states = [
     'term-deposit-negative',
     'term-deposit-errors',
     'term-deposit-saving',
+    'purchase-new',
+    'purchase-edit',
+    'purchase-edit-fixed-charge',
+    'purchase-errors',
+    'purchase-saving',
     'expense-new',
     'expense-edit',
     'expense-refund-edit',
@@ -205,6 +212,12 @@ const labels: Record<SinkState, string> = {
     'term-deposit-negative': 'Lokata: ujemne saldo',
     'term-deposit-errors': 'Lokata: błędy pól',
     'term-deposit-saving': 'Lokata: zapis w toku',
+    'purchase-new': 'Zakup: nowy',
+    'purchase-edit': 'Zakup: edycja (kwota „ok.”)',
+    'purchase-edit-fixed-charge':
+        'Zakup: edycja, kategoria stała opłata (dopisana do listy)',
+    'purchase-errors': 'Zakup: błędy pól',
+    'purchase-saving': 'Zakup: zapis w toku',
     'expense-new': 'Wydatek: nowy',
     'expense-edit': 'Wydatek: edycja (przed = po)',
     'expense-refund-edit': 'Wydatek: edycja zwrotu (trzy typy)',
@@ -247,6 +260,44 @@ const termDeposit: TermDepositFormTermDeposit = {
     end_date: '2026-07-15',
     opening_balance_minor_units: 1000000,
     current_balance_minor_units: 1200000,
+};
+
+const purchaseCategories: CategoryPickerOption[] = [
+    { id: 21, name: 'Prezenty', icon: 'gift', color: 'pink', type: 'expense' },
+    {
+        id: 22,
+        name: 'Elektronika i AGD',
+        icon: 'laptop',
+        color: 'blue',
+        type: 'expense',
+    },
+];
+
+const purchase: AgendaPurchaseItem = {
+    id: 1,
+    description: 'Pralka',
+    year: 2027,
+    month: 6,
+    category_id: 22,
+    name: 'Elektronika i AGD',
+    icon: 'laptop',
+    color: 'blue',
+    is_archived: false,
+    amount_minor_units: 250000,
+    is_approximate: true,
+    needs_other_category: false,
+};
+
+/** Its Category is a Fixed Charge in the month, so it is missing from the options. */
+const fixedChargePurchase: AgendaPurchaseItem = {
+    ...purchase,
+    id: 2,
+    description: 'Router',
+    category_id: 7,
+    name: 'Internet',
+    icon: 'wifi',
+    color: 'green',
+    needs_other_category: true,
 };
 
 /** Current balance already below zero, so the negative-balance warning shows on open. */
@@ -1104,6 +1155,41 @@ const pickerMatrix = [
             mode="create"
             :form="savingForm"
             @update:open="setOpen('account-saving', $event)"
+        />
+        <PlannedPurchaseFormDialog
+            :open="isOpen('purchase-new')"
+            mode="create"
+            :categories="purchaseCategories"
+            @update:open="setOpen('purchase-new', $event)"
+        />
+        <PlannedPurchaseFormDialog
+            :open="isOpen('purchase-edit')"
+            mode="edit"
+            :purchase="purchase"
+            :categories="purchaseCategories"
+            @update:open="setOpen('purchase-edit', $event)"
+        />
+        <PlannedPurchaseFormDialog
+            :open="isOpen('purchase-edit-fixed-charge')"
+            mode="edit"
+            :purchase="fixedChargePurchase"
+            :categories="purchaseCategories"
+            :form="validateForm"
+            @update:open="setOpen('purchase-edit-fixed-charge', $event)"
+        />
+        <PlannedPurchaseFormDialog
+            :open="isOpen('purchase-errors')"
+            mode="create"
+            :categories="purchaseCategories"
+            :form="validateForm"
+            @update:open="setOpen('purchase-errors', $event)"
+        />
+        <PlannedPurchaseFormDialog
+            :open="isOpen('purchase-saving')"
+            mode="create"
+            :categories="purchaseCategories"
+            :form="savingForm"
+            @update:open="setOpen('purchase-saving', $event)"
         />
         <TermDepositFormDialog
             :open="isOpen('term-deposit-new')"
