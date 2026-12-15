@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers;
 
+use App\Support\AgendaPurchases;
 use App\Support\AppDay;
 use App\Support\BudgetForYear;
 use App\Support\CategoryAppearance;
@@ -32,6 +33,8 @@ class AgendaController extends Controller
             'month' => $today->month,
             'budget_phase' => $budget?->phase->value,
             'agenda' => $monthToPay === null ? null : $this->agenda($monthToPay),
+            'purchases' => AgendaPurchases::forUser($user, $today),
+            'purchase_categories' => AgendaPurchases::categoryOptions($user, $today),
         ]);
     }
 

@@ -56,7 +56,20 @@ const phones = charge(6, 'Telefony', 'phone', 'blue', 7_000, 0, 7_000);
 const internet = charge(7, 'Internet', 'wifi', 'green', 6_097, 0, 6_097);
 const streaming = charge(8, 'Streaming', 'tv', 'purple', 1_499, 0, 1_499);
 
-const december = { year: 2026, month: 12, budget_phase: 'execution' as const };
+const december = {
+    year: 2026,
+    month: 12,
+    budget_phase: 'execution' as const,
+    purchases: {
+        overdue: [],
+        current: [],
+        later: [],
+        total_minor_units: 0,
+        total_is_approximate: false,
+        current_budget_missing: false,
+    },
+    purchase_categories: [],
+};
 
 export const agendaScenarios: AgendaScenario[] = [
     {
@@ -183,11 +196,25 @@ export const agendaScenarios: AgendaScenario[] = [
     {
         key: 'draft',
         caption: 'Budżet roku jest szkicem.',
-        props: { year: 2027, month: 1, budget_phase: 'draft', agenda: null },
+        props: {
+            year: 2027,
+            month: 1,
+            budget_phase: 'draft',
+            agenda: null,
+            purchases: { ...december.purchases, current_budget_missing: true },
+            purchase_categories: [],
+        },
     },
     {
         key: 'no-budget',
         caption: 'Rok bez budżetu.',
-        props: { year: 2027, month: 1, budget_phase: null, agenda: null },
+        props: {
+            year: 2027,
+            month: 1,
+            budget_phase: null,
+            agenda: null,
+            purchases: { ...december.purchases, current_budget_missing: true },
+            purchase_categories: [],
+        },
     },
 ];
