@@ -753,9 +753,9 @@ The documents describe what the code now has, the path rules cover the new files
 
 - [x] 6.1 Full gate passes on PostgreSQL — 17589e93
 - [x] 6.2 Sloppy passes — 17589e93
-- [x] 6.3 Amount invariants unchanged
-- [x] 6.4 The old glossary marker is gone
-- [x] 6.5 Rules indexed
+- [x] 6.3 Amount invariants unchanged — 17589e93
+- [x] 6.4 The old glossary marker is gone — 17589e93
+- [x] 6.5 Rules indexed — 17589e93
 
 #### Manual
 
