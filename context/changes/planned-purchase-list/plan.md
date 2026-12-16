@@ -751,11 +751,11 @@ The documents describe what the code now has, the path rules cover the new files
 
 #### Automated
 
-- [ ] 6.1 Full gate passes on PostgreSQL
-- [ ] 6.2 Sloppy passes
-- [ ] 6.3 Amount invariants unchanged
-- [ ] 6.4 The old glossary marker is gone
-- [ ] 6.5 Rules indexed
+- [x] 6.1 Full gate passes on PostgreSQL
+- [x] 6.2 Sloppy passes
+- [x] 6.3 Amount invariants unchanged
+- [x] 6.4 The old glossary marker is gone
+- [x] 6.5 Rules indexed
 
 #### Manual
 
