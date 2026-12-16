@@ -100,7 +100,7 @@ const categoryName = computed(() =>
                 <DropdownMenuContent align="end">
                     <DropdownMenuItem @select="emit('edit', purchase)">
                         <Pencil class="size-4" aria-hidden="true" />
-                        {{ t.accounts.edit }}
+                        {{ t.agenda.purchase_edit }}
                     </DropdownMenuItem>
                     <DropdownMenuItem
                         class="text-destructive focus:text-destructive"

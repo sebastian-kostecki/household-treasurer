@@ -35,7 +35,7 @@ trait PlannedPurchaseValidationRules
             'year' => ['required', 'integer', 'min:1', 'max:9999'],
             'month' => ['required', 'integer', 'min:1', 'max:12'],
             'category_id' => ['required', 'integer'],
-            'amount_minor_units' => ['required', 'integer', 'min:1'],
+            'amount_minor_units' => ['required', 'integer', 'min:1', 'max:'.PlannedPurchase::MAX_AMOUNT_MINOR_UNITS],
             'is_approximate' => ['boolean'],
         ];
     }

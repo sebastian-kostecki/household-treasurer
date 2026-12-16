@@ -48,7 +48,7 @@ class RestoreCategory
 
         $now = now();
 
-        BudgetLine::query()->insert($budgetIds->map(fn (int $budgetId): array => [
+        BudgetLine::query()->insertOrIgnore($budgetIds->map(fn (int $budgetId): array => [
             'budget_id' => $budgetId,
             'category_id' => $category->id,
             'planned_amount_minor_units' => 0,

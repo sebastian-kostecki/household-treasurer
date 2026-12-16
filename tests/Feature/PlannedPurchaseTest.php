@@ -113,6 +113,15 @@ test('an amount of 0 is refused', function () {
         ->assertSessionHasErrors('amount_minor_units');
 });
 
+test('an amount above the upper bound is refused', function () {
+    $user = User::factory()->create();
+    $category = Category::factory()->expense()->create(['user_id' => $user->id]);
+
+    $this->actingAs($user)
+        ->post(route('planned-purchases.store'), purchasePayload($category, ['amount_minor_units' => PlannedPurchase::MAX_AMOUNT_MINOR_UNITS + 1]))
+        ->assertSessionHasErrors('amount_minor_units');
+});
+
 test('a year with a Budget in execution gets the missing line at plan 0 and a draft year gets none', function () {
     $user = User::factory()->create();
     $category = Category::factory()->expense()->create(['user_id' => $user->id]);

@@ -726,6 +726,7 @@ return [
         'purchase_cancel' => 'Anuluj',
         'purchase_delete_title' => 'Usunąć zakup?',
         'purchase_delete_description' => 'Zakup „:description” (:month) zniknie z Agendy.',
+        'purchase_edit' => 'Edytuj',
         'purchase_delete' => 'Usuń',
         'purchase_row_actions' => 'Więcej działań zakupu :description',
     ],

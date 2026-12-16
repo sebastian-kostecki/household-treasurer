@@ -555,7 +555,7 @@ The existing scenarios get `purchases` empty and `purchase_categories`. The 7-st
 4. Edit the amount.
 5. Delete with confirmation.
 
-Focus stays visible on every step. With reduced motion, nothing animates on close.
+Focus stays visible on every step. With reduced motion, nothing animates on close; that holds for every dialog and is covered once by `tests/e2e/reduced-motion.spec.ts` (ADR-0115), so this spec does not repeat it.
 
 ### Success Criteria:
 

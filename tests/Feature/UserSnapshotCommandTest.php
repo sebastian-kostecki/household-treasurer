@@ -1973,6 +1973,7 @@ class UserSnapshotCommandTest extends TestCase
             'description over 255 characters' => ['planned_purchases.0.description', str_repeat('a', 256)],
             'zero amount' => ['planned_purchases.0.amount_minor_units', 0],
             'amount as text' => ['planned_purchases.0.amount_minor_units', '100'],
+            'amount above the upper bound' => ['planned_purchases.0.amount_minor_units', 1_000_000_000_001],
             'approximate as text' => ['planned_purchases.0.is_approximate', 'no'],
             'month 0' => ['planned_purchases.0.month', 0],
             'month 13' => ['planned_purchases.0.month', 13],

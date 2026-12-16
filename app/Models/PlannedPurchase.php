@@ -44,6 +44,9 @@ use Illuminate\Support\Carbon;
 ])]
 class PlannedPurchase extends Model
 {
+    /** Upper bound of one purchase amount (a trillion grosz), so a sum of purchases stays an `int`. */
+    public const MAX_AMOUNT_MINOR_UNITS = 1_000_000_000_000;
+
     /** @use HasFactory<PlannedPurchaseFactory> */
     use HasFactory;
 

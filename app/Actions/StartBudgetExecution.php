@@ -51,7 +51,7 @@ class StartBudgetExecution
 
         $now = now();
 
-        BudgetLine::query()->insert($categoryIds->map(fn (int $categoryId): array => [
+        BudgetLine::query()->insertOrIgnore($categoryIds->map(fn (int $categoryId): array => [
             'budget_id' => $budget->id,
             'category_id' => $categoryId,
             'planned_amount_minor_units' => 0,

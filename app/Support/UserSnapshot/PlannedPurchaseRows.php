@@ -132,8 +132,8 @@ final class PlannedPurchaseRows
             throw new UserSnapshotException("Snapshot planned purchase #{$index} has an invalid description.");
         }
 
-        if (! self::isWholeNumber($row['amount_minor_units'] ?? null, 1)) {
-            throw new UserSnapshotException("Snapshot planned purchase #{$index} amount_minor_units must be a whole number above 0.");
+        if (! self::isWholeNumber($row['amount_minor_units'] ?? null, 1) || $row['amount_minor_units'] > PlannedPurchase::MAX_AMOUNT_MINOR_UNITS) {
+            throw new UserSnapshotException("Snapshot planned purchase #{$index} amount_minor_units must be a whole number above 0 and at most ".PlannedPurchase::MAX_AMOUNT_MINOR_UNITS.'.');
         }
 
         if (! is_bool($row['is_approximate'] ?? null)) {
