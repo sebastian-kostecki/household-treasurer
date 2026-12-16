@@ -6,11 +6,12 @@ use App\Enums\BudgetPhase;
 use App\Models\BudgetLine;
 use App\Models\Category;
 use App\Models\FinancialOperation;
+use App\Models\PlannedPurchase;
 
 /**
  * The predicate behind "the type of a Category cannot change" (ADR-0063,
- * "Type and deletion"): the Category has a Financial Operation in any year, or
- * a Budget Line in a Budget in execution.
+ * "Type and deletion"): the Category has a Financial Operation in any year, a
+ * Budget Line in a Budget in execution, or a Planned Purchase (ADR-0118).
  */
 final class CategoryTypeChange
 {
@@ -20,7 +21,7 @@ final class CategoryTypeChange
     }
 
     /**
-     * Two queries for any number of Categories.
+     * Three queries for any number of Categories.
      *
      * @param  list<int>  $categoryIds
      * @return list<int>
@@ -44,8 +45,14 @@ final class CategoryTypeChange
             ->distinct()
             ->pluck('budget_lines.category_id');
 
+        $withPurchases = PlannedPurchase::query()
+            ->whereIn('category_id', $categoryIds)
+            ->distinct()
+            ->pluck('category_id');
+
         return array_values($withOperations
             ->merge($inExecution)
+            ->merge($withPurchases)
             ->map(fn ($id): int => (int) $id)
             ->unique()
             ->all());

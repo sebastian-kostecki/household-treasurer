@@ -340,16 +340,11 @@ describe('sidebar follows the Atrament Sidebar component (ADR-0053)', () => {
         'components/AppLogo.vue',
         'layouts/auth/AuthCardLayout.vue',
         'pages/Welcome.vue',
-        'components/LandingAppPreview.vue',
     ])('uses BrandMark in %s', (file) => {
         expect(read(file)).toContain('BrandMark');
     });
 
-    it.each([
-        'pages/Welcome.vue',
-        'components/LandingAppPreview.vue',
-        'components/LandingFeatureCard.vue',
-    ])(
+    it.each(['pages/Welcome.vue', 'components/LandingAppPreview.vue'])(
         'keeps %s free of literal routes except /register and of text-success (ADR-0057)',
         (file) => {
             const source = read(file);
@@ -483,6 +478,7 @@ const UNITLESS_TABLE_ROW_FILES = [
     'components/MonthPlanItemRow.vue',
     'components/ReportYearsRow.vue',
     'components/AgendaRow.vue',
+    'components/AgendaPurchaseRow.vue',
 ];
 
 describe('table rows carry no amount unit (ADR-0058)', () => {

@@ -1,5 +1,7 @@
 # Plan change direction arrow and the "Zatwierdzony" column
 
+Amended by ADR-0119: from S-49 the Month Plan has no „Zatwierdzony” column; the arrow and „zatw. X” stand in the „Plan” cell, only when the plan differs from the approved amount.
+
 Amended by ADR-0076: a Budget row that carries „zebrane startowe” uses the large `CategoryChip` with a subtitle; the clause that the Budget keeps the small chip holds for the other rows.
 
 A plan can change after it was fixed: in the Budget the current plan differs from the initial plan, and in the Month Plan the plan in change mode differs from the approved plan. Until now the Budget showed this only with a `History` icon in `brand-text` (`PlanChangedHint`), which does not say which way the plan moved, and the Month Plan showed the approved amount as a caption "Zatwierdzono: … zł" under the plan. This ADR gives the change a direction and a colour meaning, and the approved amount a column.

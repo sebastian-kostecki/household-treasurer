@@ -17,7 +17,8 @@ use Illuminate\Support\Facades\DB;
 
 /**
  * Undoes the Sheet Load of one year (ADR-0085): operations, lines, the Budget and the Sheet Account, plus the
- * archived new Categories ("Kosmetyki", "Stypendium") when the load created them and no Budget Line uses them.
+ * archived new Categories ("Kosmetyki", "Stypendium") when the load created them and no Budget Line or Planned
+ * Purchase uses them.
  */
 class UnloadBudgetSheet
 {
@@ -70,7 +71,7 @@ class UnloadBudgetSheet
 
     /**
      * Removes each new Category of the mapping only when the unloaded Budget had a line for it, it is archived, has no
-     * line or Month Plan item left and its Rhythm history is exactly what the load wrote: the one Running entry from
+     * line, Month Plan item or Planned Purchase left and its Rhythm history is exactly what the load wrote: the one Running entry from
      * `rhythm_start` (expense) or no entry (income without `rhythm_start`). A Category the user made stays; the load
      * refuses to reuse an archived one without lines (`SheetMappingCategoryCheck::newCategoryProblems`).
      *
@@ -107,6 +108,10 @@ class UnloadBudgetSheet
 
         // Month Plan items point at a Budget Line, so a Category without lines has none.
         if (BudgetLine::query()->where('category_id', $category->id)->exists()) {
+            return false;
+        }
+
+        if ($category->plannedPurchases()->exists()) {
             return false;
         }
 

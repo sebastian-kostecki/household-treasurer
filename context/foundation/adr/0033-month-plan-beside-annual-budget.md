@@ -16,3 +16,5 @@ Amended by ADR-0063: January reads December of the same list Category (not a loo
 Amended by ADR-0066: the Proposal follows the Rhythm (Fixed Charge proposes the last paid amount), Month Item Kind is no longer copied onto a new Budget, To Spend counts items by Rhythm instead of Bill and Running items, „A One-off Category always starts at 0” becomes the Even Annual and Irregular average, and an Irregular item has an Irregular Rate and Collected; the rejected irregular-expense fund and carrying the remainder forward stay rejected.
 
 Amended by ADR-0072: the Month Item Kind switch in the Month Plan row is gone; the Rhythm is changed only in „Kategorie”, and the Month Plan shows it as a label.
+
+Amended by ADR-0118: the Proposal adds Planned Purchases, and a copied month leaves out the purchases it contains.

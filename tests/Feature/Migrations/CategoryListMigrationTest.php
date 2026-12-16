@@ -41,6 +41,8 @@ function categoryListMigrationFiles(): array
         database_path('migrations/2026_11_10_120001_backfill_category_rhythms.php'),
         // S-26: a column of the history table the S-18 rollback drops.
         database_path('migrations/2026_11_11_073254_add_opening_collected_to_category_rhythms.php'),
+        // S-62: planned purchases point at the new `categories`, which the S-18 rollback drops.
+        database_path('migrations/2026_12_14_120000_add_planned_purchases.php'),
     ];
 }
 

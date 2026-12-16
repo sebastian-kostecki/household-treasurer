@@ -1,19 +1,8 @@
 <script setup lang="ts">
 import { Head, Link, usePage } from '@inertiajs/vue3';
-import {
-    ArrowRightLeft,
-    CalendarRange,
-    Check,
-    Gauge,
-    Landmark,
-    Lock,
-    Upload,
-} from '@lucide/vue';
 import { computed } from 'vue';
 import BrandMark from '@/components/BrandMark.vue';
 import LandingAppPreview from '@/components/LandingAppPreview.vue';
-import LandingFeatureCard from '@/components/LandingFeatureCard.vue';
-import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
 import { useShell, useTranslations } from '@/composables/useTranslations';
 import { appDayYear } from '@/lib/app-day';
@@ -29,32 +18,26 @@ const footerYear = computed(() => appDayYear(shell.value.today));
 
 const features = [
     {
-        icon: CalendarRange,
         titleKey: 'feature_budget_title' as const,
         descriptionKey: 'feature_budget_description' as const,
     },
     {
-        icon: Landmark,
         titleKey: 'feature_liquidity_title' as const,
         descriptionKey: 'feature_liquidity_description' as const,
     },
     {
-        icon: ArrowRightLeft,
         titleKey: 'feature_operations_title' as const,
         descriptionKey: 'feature_operations_description' as const,
     },
     {
-        icon: Upload,
         titleKey: 'feature_import_title' as const,
         descriptionKey: 'feature_import_description' as const,
     },
     {
-        icon: Gauge,
         titleKey: 'feature_month_title' as const,
         descriptionKey: 'feature_month_description' as const,
     },
     {
-        icon: Lock,
         titleKey: 'feature_privacy_title' as const,
         descriptionKey: 'feature_privacy_description' as const,
     },
@@ -62,32 +45,22 @@ const features = [
 
 const steps = [
     {
-        number: '01',
         titleKey: 'step_1_title' as const,
         descriptionKey: 'step_1_description' as const,
     },
     {
-        number: '02',
         titleKey: 'step_2_title' as const,
         descriptionKey: 'step_2_description' as const,
     },
     {
-        number: '03',
         titleKey: 'step_3_title' as const,
         descriptionKey: 'step_3_description' as const,
     },
     {
-        number: '04',
         titleKey: 'step_4_title' as const,
         descriptionKey: 'step_4_description' as const,
     },
 ];
-
-const heroPoints = [
-    'hero_point_money',
-    'hero_point_import',
-    'hero_point_privacy',
-] as const;
 </script>
 
 <template>
@@ -149,7 +122,6 @@ const heroPoints = [
         <main id="top">
             <section class="landing-wrap landing-hero">
                 <div class="space-y-5">
-                    <Badge variant="ok">{{ t.landing.hero_badge }}</Badge>
                     <h1 class="landing-hero-title">
                         {{ t.landing.hero_title }}
                     </h1>
@@ -184,12 +156,6 @@ const heroPoints = [
                             </Button>
                         </template>
                     </div>
-                    <ul class="landing-points">
-                        <li v-for="point in heroPoints" :key="point">
-                            <Check aria-hidden="true" />
-                            <span>{{ t.landing[point] }}</span>
-                        </li>
-                    </ul>
                 </div>
 
                 <LandingAppPreview />
@@ -198,35 +164,27 @@ const heroPoints = [
             <section id="features" class="landing-section">
                 <div class="landing-wrap space-y-8">
                     <div class="max-w-2xl space-y-2">
-                        <p class="label-caps text-muted-foreground">
-                            {{ t.landing.nav_features }}
-                        </p>
                         <h2 class="heading">
                             {{ t.landing.features_title }}
                         </h2>
-                        <p class="lead text-muted-foreground">
-                            {{ t.landing.features_lead }}
-                        </p>
                     </div>
 
-                    <div class="landing-grid">
-                        <LandingFeatureCard
-                            v-for="feature in features"
-                            :key="feature.titleKey"
-                            :icon="feature.icon"
-                            :title="t.landing[feature.titleKey]"
-                            :description="t.landing[feature.descriptionKey]"
-                        />
-                    </div>
+                    <ul class="landing-grid">
+                        <li v-for="feature in features" :key="feature.titleKey">
+                            <h3 class="card-title">
+                                {{ t.landing[feature.titleKey] }}
+                            </h3>
+                            <p class="text-muted-foreground mt-1 text-sm">
+                                {{ t.landing[feature.descriptionKey] }}
+                            </p>
+                        </li>
+                    </ul>
                 </div>
             </section>
 
             <section id="how" class="landing-section">
                 <div class="landing-wrap space-y-8">
                     <div class="max-w-2xl space-y-2">
-                        <p class="label-caps text-muted-foreground">
-                            {{ t.landing.nav_how }}
-                        </p>
                         <h2 class="heading">{{ t.landing.how_title }}</h2>
                         <p class="lead text-muted-foreground">
                             {{ t.landing.how_lead }}
@@ -234,11 +192,8 @@ const heroPoints = [
                     </div>
 
                     <ol class="landing-steps">
-                        <li v-for="step in steps" :key="step.number">
-                            <span class="landing-step-no">
-                                {{ step.number }}
-                            </span>
-                            <h3 class="card-title mt-1.5">
+                        <li v-for="step in steps" :key="step.titleKey">
+                            <h3 class="card-title">
                                 {{ t.landing[step.titleKey] }}
                             </h3>
                             <p class="text-muted-foreground mt-1 text-sm">
@@ -246,34 +201,6 @@ const heroPoints = [
                             </p>
                         </li>
                     </ol>
-                </div>
-            </section>
-
-            <section class="landing-section">
-                <div class="landing-wrap">
-                    <div class="landing-cta">
-                        <div class="space-y-1.5">
-                            <h2>{{ t.landing.cta_band_title }}</h2>
-                            <p class="text-sm">
-                                {{ t.landing.cta_band_lead }}
-                            </p>
-                        </div>
-                        <Button
-                            as-child
-                            variant="brand"
-                            class="h-control-lg shrink-0"
-                        >
-                            <Link
-                                :href="isAuthenticated ? dashboard() : login()"
-                            >
-                                {{
-                                    isAuthenticated
-                                        ? t.landing.cta_dashboard
-                                        : t.landing.cta_login
-                                }}
-                            </Link>
-                        </Button>
-                    </div>
                 </div>
             </section>
         </main>

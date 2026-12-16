@@ -15,6 +15,12 @@ Domain terms (_Current Plan_, _Own Transfer_, _Capital Movement_…) come from t
 
 ## [Unreleased]
 
+### Added
+
+- Planned purchases on "Agenda": add, edit and delete a one-off purchase planned for a month (description, Category, amount, exact or "ok."), listed under its month with a second total, "stałe opłaty do zapłaty X · zakupy ok. Y". Later months are listed too, and a month whose year has no Budget in execution is marked "brak budżetu RRRR" (`planned-purchase-list`, ADR-0118).
+- `user:backup` snapshot version 14 carries planned purchases; `user:restore` reads older versions with no purchases (`planned-purchase-list`).
+- Rolling back this migration (`migrate:rollback`) refuses with a message while any planned purchase exists, so it never deletes purchases and the release stays a minor version (FR-010).
+
 ## [1.7.0] — 2026-12-01
 
 What is still to pay this month, and a Month Plan Proposal that cannot be approved by accident. A new "Agenda" view lists the paid and the waiting Fixed Charges of the current month, and in a Proposal Enter now moves between fields instead of approving. No migrations, no new `.env.prod` keys, the same snapshot version and no change to the MCP connector.

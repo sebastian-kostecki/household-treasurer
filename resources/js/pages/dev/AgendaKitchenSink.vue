@@ -10,11 +10,11 @@ const Agenda = defineAsyncComponent(() => import('@/pages/Agenda.vue'));
 const stateMatrix = [
     {
         state: 'default',
-        where: 'Scenariusze december (grupy „Do zapłaty” i „Zapłacone”), partly-paid, proposal (odznaka „Niezatwierdzony”), archived (wyciszony wiersz, długa nazwa) i all-paid.',
+        where: 'Scenariusze december (grupy „Do zapłaty” i „Zapłacone”, pusta sekcja zakupów), partly-paid, proposal (odznaka „Niezatwierdzony”), archived (wyciszony wiersz, długa nazwa) i all-paid. Zakupy: purchases-december (dwie sumy, „ok.”, „brak budżetu 2027”), purchases-exact (bez „ok.”), purchases-later-months (miesiące z „brak budżetu RRRR”), purchases-overdue („zaległy zakup”), purchase-other-category (wskazówka „wybierz inną kategorię”), purchase-archived-category i purchases-no-budget (zakupy bez budżetu).',
     },
     {
         state: 'empty',
-        where: 'Scenariusze no-fixed-charge, draft i no-budget.',
+        where: 'Scenariusze no-fixed-charge, draft i no-budget (także bez zakupów: pusta sekcja „Planowane zakupy” z przyciskiem „Dodaj zakup”).',
     },
     {
         state: 'loading',
@@ -26,15 +26,15 @@ const stateMatrix = [
     },
     {
         state: 'disabled',
-        where: 'N/A: strona nie ma kontrolek ze stanem wyłączonym.',
+        where: 'Zapis zakupu w toku (przycisk „Zapisz” z kółkiem, zablokowane zamykanie): stan „Zakup: zapis w toku” w /dev/ui/dialogs. Sama strona nie ma innych kontrolek wyłączonych.',
     },
     {
         state: 'hover',
-        where: 'Nazwa kategorii z operacjami (scenariusze december i partly-paid) oraz przyciski „Otwórz budżet na rok …” (draft) i „Dodaj budżet na rok …” (no-budget, otwiera dialog), najechanie myszą.',
+        where: 'Nazwa kategorii z operacjami (scenariusze december i partly-paid), przyciski „Dodaj zakup”, „Otwórz budżet na rok …” (draft) i „Dodaj budżet na rok …” (no-budget, otwiera dialog), menu „⋯” wiersza zakupu i wskazówka w purchase-other-category, najechanie myszą.',
     },
     {
         state: 'focus-visible',
-        where: 'Kolejność Tab: nazwy kategorii z operacjami, przycisk w scenariuszach draft i no-budget.',
+        where: 'Kolejność Tab: „Dodaj zakup”, nazwy kategorii z operacjami, wskazówka i menu „⋯” wiersza zakupu (purchases-december, purchase-other-category), przycisk w scenariuszach draft i no-budget.',
     },
 ];
 </script>

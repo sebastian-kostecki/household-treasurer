@@ -24,7 +24,7 @@ The sidebar never collapses on desktop: `AppShell` passes `:open="true"` to `Sid
 
 ## Views come from useAppViews; shortcuts are silent in fields and layers
 
-The menu, the global shortcuts and the palette read one list, `useAppViews` (resources/js/composables/useAppViews.ts); the shortcut number is the position in it, so the "1–n" hint and the numbers never come from literals. `AppSidebar` defines no local view array. The marker is `<kbd class="kbd" aria-hidden="true">` and the link carries `aria-keyshortcuts`, its accessible name stays the title. `resolveGlobalShortcut` (resources/js/lib/global-shortcuts.ts) keeps the shortcuts silent with Ctrl, ⌘ or Alt, during composition, on a repeated key, in a text field and under an open reka layer (dialog, menu, listbox); `/` allows Shift (Shift+7 on the Polish keyboard). Every handled shortcut calls `preventDefault`.
+The menu, the global shortcuts and the palette read one list, `useAppViews` (resources/js/composables/useAppViews.ts); the shortcut number is the position in it, so the numbers never come from literals. `AppSidebar` defines no local view array. The marker is `<kbd class="kbd" aria-hidden="true">` and the link carries `aria-keyshortcuts`, its accessible name stays the title. `resolveGlobalShortcut` (resources/js/lib/global-shortcuts.ts) keeps the shortcuts silent with Ctrl, ⌘ or Alt, during composition, on a repeated key, in a text field and under an open reka layer (dialog, menu, listbox); `/` allows Shift (Shift+7 on the Polish keyboard). Every handled shortcut calls `preventDefault`.
 
 ## The palette reads views from useAppViews and categories from the endpoint
 

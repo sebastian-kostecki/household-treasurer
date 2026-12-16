@@ -32,3 +32,5 @@ We rejected:
 - a place in the „Plan” cell or a wider column (it squeezes the field, ADR-0060; it takes space from the category, ADR-0061).
 
 Amended by ADR-0066: the automatic raise on entering change mode and the button „Ustaw plan na wydatki” do not apply to an Irregular item.
+
+Amended by ADR-0119: from S-49 the arrow stands in the „Plan” cell, as there is no „Zatwierdzony” column.

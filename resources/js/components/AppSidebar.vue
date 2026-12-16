@@ -41,11 +41,6 @@ const paletteShortcut = ref<'⌘K' | 'Ctrl+K'>('Ctrl+K');
 onMounted(() => {
     paletteShortcut.value = paletteShortcutLabel(navigator.platform);
 });
-
-const shortcutsHint = t.shell.shortcuts_hint.replace(
-    ':last',
-    String(views.length),
-);
 </script>
 
 <template>
@@ -86,7 +81,6 @@ const shortcutsHint = t.shell.shortcuts_hint.replace(
 
         <SidebarFooter>
             <SidebarSeparator />
-            <p class="sidebar-hint">{{ shortcutsHint }}</p>
             <NavUser />
         </SidebarFooter>
     </Sidebar>

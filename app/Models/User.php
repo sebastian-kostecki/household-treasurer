@@ -112,6 +112,14 @@ class User extends Authenticatable implements OAuthenticatable, PasskeyUser
     }
 
     /**
+     * @return HasMany<PlannedPurchase, $this>
+     */
+    public function plannedPurchases(): HasMany
+    {
+        return $this->hasMany(PlannedPurchase::class);
+    }
+
+    /**
      * @return HasMany<TermDeposit, $this>
      */
     public function termDeposits(): HasMany

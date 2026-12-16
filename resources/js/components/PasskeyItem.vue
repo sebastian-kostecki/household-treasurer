@@ -1,6 +1,7 @@
 <script setup lang="ts">
 import { KeyRound, Trash2 } from '@lucide/vue';
 import { destroy } from '@/actions/Laravel/Passkeys/Http/Controllers/PasskeyRegistrationController';
+import { Badge } from '@/components/ui/badge';
 import ConfirmActionDialog from '@/components/ConfirmActionDialog.vue';
 import IconAction from '@/components/IconAction.vue';
 import { useTranslations } from '@/composables/useTranslations';
@@ -24,12 +25,9 @@ const t = useTranslations();
             <div class="space-y-1">
                 <div class="flex items-center gap-2.5">
                     <p class="font-medium tracking-tight">{{ passkey.name }}</p>
-                    <span
-                        v-if="passkey.authenticator"
-                        class="meta bg-muted text-muted-foreground ring-border inline-flex items-center gap-1 rounded-md px-2 py-0.5 uppercase ring-1 ring-inset"
-                    >
+                    <Badge v-if="passkey.authenticator" variant="neutral">
                         {{ passkey.authenticator }}
-                    </span>
+                    </Badge>
                 </div>
                 <p class="text-muted-foreground text-sm">
                     {{

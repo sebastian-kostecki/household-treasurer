@@ -3,7 +3,7 @@ project: 'Household Treasurer'
 version: 6
 status: draft
 created: 2026-11-02
-updated: 2026-12-01
+updated: 2026-12-16
 prd_version: 4
 main_goal: quality
 top_blocker: decisions
@@ -45,18 +45,18 @@ The user cannot see in one place what is still to pay this month, and has no pla
 | ---- | ------------------------------- | ---------------------------------------------------------------------------------------------------------------------- | ---------------------- | --------------------------------------- | -------- |
 | F-11 | one-ui-name-per-concept         | (foundation) the glossary records one Polish UI name per concept (F-11, #309)                                          | —                      | FR-012                                  | done        |
 | F-12 | agenda-to-pay-decision          | (foundation) a glossary entry and a new ADR define Agenda and the To Pay reading of a Fixed Charge (10% rule)         | —                      | FR-001, Business Logic Changes          | done |
-| F-13 | planned-purchase-decision       | (foundation) a glossary entry and a new ADR define the planned purchase and its effect on the Proposal and on Irregular | F-12                   | FR-005, FR-006, Business Logic Changes  | ready    |
-| F-10 | month-plan-row-decision         | (foundation) a new ADR changing ADR-0060 decides what a Month Plan row shows, purchases included (F-10, #308)          | F-13                   | FR-017                                  | proposed |
+| F-13 | planned-purchase-decision       | (foundation) a glossary entry and a new ADR define the planned purchase and its effect on the Proposal and on Irregular | F-12                   | FR-005, FR-006, Business Logic Changes  | done        |
+| F-10 | month-plan-row-decision         | (foundation) a new ADR changing ADR-0060 decides what a Month Plan row shows, purchases included (F-10, #308)          | F-13                   | FR-017                                  | done        |
 | S-61 | agenda-to-pay                   | see in „Agenda” and on a Dashboard tile which Fixed Charges are paid and which are „do zapłaty”, with the total        | F-12                   | US-01, FR-001, FR-002, FR-018           | done        |
 | S-59 | security-and-phone-copy-fixes   | read Polish security sections, a phone menu without key hints, readable Budget headers and a clear „Usuń konto”        | —                      | FR-014                                  | done        |
 | S-60 | reduced-motion-dialogs          | close dialogs without animation when reduced motion is set; browser tests stop waiting for animations (#277)           | —                      | FR-015                                  | done        |
 | S-50 | month-plan-proposal-entry       | fill a Proposal with Enter between fields, see where amounts come from, approve only in a sticky bar with To Spend     | —                      | FR-013                                  | done        |
-| S-62 | planned-purchase-list           | add, edit and delete planned purchases, see them by month and on the month's „to pay” list with two totals            | F-13, S-61             | US-02, FR-003, FR-004, FR-007, FR-010, FR-020 | proposed |
+| S-62 | planned-purchase-list           | add, edit and delete planned purchases, see them by month and on the month's „to pay” list with two totals            | F-13, S-61             | US-02, FR-003, FR-004, FR-007, FR-010, FR-020 | done |
 | S-63 | purchase-in-month-plan-proposal | see a month's purchases in its Proposal on their Category, or against Collected on an Irregular Category               | S-62                   | US-02, FR-005, FR-013, FR-017, FR-018   | proposed |
 | S-64 | purchase-in-approved-plan       | answer „Dodać do planu?” / „Zdjąć z planu?” for a purchase in a month whose plan is approved                            | S-63                   | FR-006, FR-018                          | proposed |
 | S-65 | purchase-bought-and-overdue     | mark a purchase „Kupione” with an optional operation, and handle purchases left overdue                                | S-62                   | US-02, FR-008, FR-009, FR-019           | proposed |
 | S-53 | dashboard-month-first           | see the month first on the Dashboard with full notice labels and one month tile for To Spend and To Pay                | S-61, S-62             | FR-016                                  | proposed |
-| S-49 | month-plan-row-at-a-glance      | read a Month Plan row with „Zostało”, fewer columns, section totals and the To Spend formula (S-49, #310)               | F-10, S-63             | FR-017                                  | proposed |
+| S-49 | month-plan-row-at-a-glance      | read a Month Plan row as ADR-0119 has it: „Zostało” in words, section totals, the To Spend formula (S-49, #310)        | F-10, S-63             | FR-017                                  | proposed |
 | S-51 | one-name-everywhere             | meet one Polish name per concept in every view and message, Agenda and the Import preview included (S-51, #312)        | F-11, S-49, S-53, S-65 | FR-012                                  | proposed |
 
 ## Streams
@@ -115,7 +115,7 @@ Foundations below assume these are present and do NOT re-scaffold them.
 
 ### F-13: Planned purchase
 
-- **Outcome:** (foundation) a new glossary entry and a new ADR define the planned purchase (month, description, expense Category, amount exact or „ok.”), how the Proposal adds it to a Fixed Charge, Running or Even Annual Category, how it shows as an expected bill against Collected on an Irregular Category, the „Dodać do planu?” / „Zdjąć z planu?” rule for an approved month, „Kupione” and overdue.
+- **Outcome:** (foundation) a new glossary entry and a new ADR define the planned purchase (month, description, expense Category, amount exact or „ok.”), how the Proposal adds it to a Running or Even Annual Category, how it shows as an expected bill against Collected on an Irregular Category, the „Dodać do planu?” / „Zdjąć z planu?” rule for an approved month, „Kupione” and overdue.
 - **Change ID:** planned-purchase-decision
 - **PRD refs:** FR-005, FR-006, Business Logic Changes
 - **Unlocks:** S-62, S-63, S-64, S-65; F-10 (how a purchase shows in the row).
@@ -123,14 +123,14 @@ Foundations below assume these are present and do NOT re-scaffold them.
 - **Parallel with:** F-11, S-61, S-59, S-60, S-50
 - **Blockers:** —
 - **Unknowns:**
-  - The glossary name of a planned purchase („zakup”, „planowany zakup”) (PRD Open Question 5). — Owner: user. Block: no (this is the content of the decision).
-  - Should the Even Annual year signal („W roku … z …”) also expect a purchase the Proposal adds to the month (PRD Open Question 4)? — Owner: user, in this ADR. Block: no.
+  - The glossary name of a planned purchase („zakup”, „planowany zakup”) (PRD Open Question 5). — Owner: user. Block: no (this is the content of the decision). Resolved on 2026-12-03: Planned Purchase, „zakup” (ADR-0118).
+  - Should the Even Annual year signal („W roku … z …”) also expect a purchase the Proposal adds to the month (PRD Open Question 4)? — Owner: user, in this ADR. Block: no. Resolved on 2026-12-03: no (ADR-0118).
 - **Risk:** It changes the Proposal rule that every Month Plan reads; deciding the Irregular case and the approved-plan question here keeps S-63 and S-64 from settling them differently in two plans.
-- **Status:** ready
+- **Status:** done
 
 ### F-10: What a Month Plan row shows
 
-- **Outcome:** (foundation) a new ADR changing ADR-0060 decides what a Month Plan row shows: „Zostało” for Running and Even Annual („ponad o X” over plan), how an Even Annual month overrun shows, the year caption as the Budget's Available Limit, whether Year after the Month stays anywhere, the approved amount as a marker at „Plan”, a new Polish name for Month Remaining, and how a purchase shows in the row.
+- **Outcome:** (foundation) a new ADR changing ADR-0060 (ADR-0119) decides what a Month Plan row shows: „Zostało” for Running and Even Annual („ponad o X” over plan), how an Even Annual month overrun shows, the year caption as the Budget's Available Limit, whether Year after the Month stays anywhere, the approved amount as a marker at „Plan”, a new Polish name for Month Remaining, and how a purchase shows in the row.
 - **Change ID:** month-plan-row-decision
 - **PRD refs:** FR-017
 - **Unlocks:** S-49
@@ -138,9 +138,9 @@ Foundations below assume these are present and do NOT re-scaffold them.
 - **Parallel with:** F-11, S-61, S-59, S-60, S-50, S-62, S-63, S-64, S-65, S-53
 - **Blockers:** —
 - **Unknowns:**
-  - The new Polish name for Month Remaining, how an Even Annual month overrun shows, whether Year after the Month stays (PRD Open Question 2). — Owner: user. Block: no (this is the content of the decision).
+  - Resolved 2026-12-14: Month Remaining is „pozostałość miesiąca”, an Even Annual month overrun within the year reads „ponad o X” without colour, Year after the Month stays only in the section total (ADR-0119; PRD Open Question 2).
 - **Risk:** Waits for F-13 so the row is decided once with purchases in it (FR-017 Socratic); decided earlier, S-49 would rebuild a row that the January ⓘ already changed.
-- **Status:** proposed
+- **Status:** done
 
 ## Slices
 
@@ -195,7 +195,7 @@ Foundations below assume these are present and do NOT re-scaffold them.
 
 ### S-62: Planned purchase list
 
-- **Outcome:** user adds, edits and deletes a planned purchase (month, description, expense Category, amount exact or „ok.”), sees on Agenda the list for later months with no horizon limit („brak budżetu RRRR” in a year without a Budget), and sees a month's purchases on its „to pay” list with two totals („stałe opłaty do zapłaty X · zakupy ok. Y”); backups carry purchases, older snapshots still restore, and rolling back the release refuses while any purchase exists
+- **Outcome:** user adds, edits and deletes a planned purchase (month, description, expense Category, amount exact or „ok.”), sees on Agenda the list for later months with no horizon limit („brak budżetu RRRR” in a year without a Budget in execution), and sees a month's purchases on its „to pay” list with two totals („stałe opłaty do zapłaty X · zakupy ok. Y”); backups carry purchases, older snapshots still restore, and rolling back the release refuses while any purchase exists
 - **Change ID:** planned-purchase-list
 - **PRD refs:** US-02, FR-003, FR-004, FR-007, FR-010, FR-020
 - **Prerequisites:** F-13, S-61
@@ -203,24 +203,24 @@ Foundations below assume these are present and do NOT re-scaffold them.
 - **Blockers:** —
 - **Unknowns:** —
 - **Risk:** The first slice that writes new records, so backup, restore and the refusing rollback come with it rather than later; otherwise a production purchase list could exist that no backup carries.
-- **Status:** proposed
+- **Status:** done
 
 ### S-63: Purchases in the Month Plan Proposal
 
-- **Outcome:** user sees a month's purchases in its Proposal: added to a Fixed Charge, Running or Even Annual Category with the purchase as a source in the „where from” hint, or on an Irregular Category as an expected bill against Collected („zebrane 1 200 · nadwyżka ok. 1 300”) with the plan unchanged; the Month Plan shows purchases as an ⓘ at the Category amount; with no purchase every amount stays equal to the grosz
+- **Outcome:** user sees a month's purchases in its Proposal: added to a Running or Even Annual Category with the purchase as a source in the „where from” hint, a Running Proposal copying the source month minus the purchases that amount contains (the hint names the subtraction), or on an Irregular Category as an expected bill against Collected („zebrane 1 200 · nadwyżka ok. 1 300”) with the plan unchanged; the Month Plan shows purchases as an ⓘ at the Category amount; with no purchase every amount stays equal to the grosz
 - **Change ID:** purchase-in-month-plan-proposal
 - **PRD refs:** US-02, FR-005, FR-013, FR-017, FR-018
 - **Prerequisites:** S-62
 - **Parallel with:** F-11, F-10, S-65, S-53, S-59, S-60
 - **Blockers:** —
 - **Unknowns:**
-  - If F-13 decides the Even Annual year signal expects the purchase, which readings change with it (PRD Open Question 4)? — Owner: plan of this slice. Block: no.
+  - If F-13 decides the Even Annual year signal expects the purchase, which readings change with it (PRD Open Question 4)? — Owner: plan of this slice. Block: no. Resolved on 2026-12-03: no year signal change (ADR-0118).
 - **Risk:** The only modified domain rule in the milestone: a purchase counted on the plan and again against Collected would double the Irregular case, so the amount invariants run on PostgreSQL with and without purchases.
 - **Status:** proposed
 
 ### S-64: Purchase in a month with an approved plan
 
-- **Outcome:** user adding a purchase to a month whose plan is approved answers „Dodać do planu?”; yes raises the Current Month Plan of the Category (the Approved Month Plan stays) and To Spend falls; moving or deleting that purchase later asks „Zdjąć z planu?”; not asked on an Irregular Category
+- **Outcome:** user adding a purchase to a month whose plan is approved answers „Dodać do planu?”; yes raises the Current Month Plan of the Category (the Approved Month Plan stays) and To Spend falls; moving a purchase into such a month asks the same; moving or deleting that purchase later asks „Zdjąć z planu?”, changing its amount asks „Zmienić plan o ±D?” and changing its Category asks „Zdjąć z planu?” on the old one and „Dodać do planu?” on the new one; not asked when the month holding the purchase is past, and not asked on an Irregular Category
 - **Change ID:** purchase-in-approved-plan
 - **PRD refs:** FR-006, FR-018
 - **Prerequisites:** S-63
@@ -232,7 +232,7 @@ Foundations below assume these are present and do NOT re-scaffold them.
 
 ### S-65: Bought and overdue
 
-- **Outcome:** user marks a purchase „Kupione”, optionally linking one operation of that Category and month from a list that suggests close amounts (deleting the operation later only drops the link); a purchase not bought in its month shows as overdue at the top of Agenda until moved, bought or deleted; Import and the operation dialogs stay silent about purchases
+- **Outcome:** user marks a purchase „Kupione”, optionally linking one operation of that Category and month from a list that suggests close amounts (deleting the operation later only drops the link); „Kupione” before the purchase month moves the purchase to the month of buying, with a link in that month (and „Zdjąć z planu?” if the former month is approved with it, „Dodać do planu?” if the month of buying is approved), a purchase bought in its own month staying in that month's Proposal, while an overdue purchase offers operations from its month through the current month; a purchase not bought in its month shows as overdue at the top of Agenda until moved, bought or deleted; Import and the operation dialogs stay silent about purchases
 - **Change ID:** purchase-bought-and-overdue
 - **PRD refs:** US-02, FR-008, FR-009, FR-019
 - **Prerequisites:** S-62
@@ -256,7 +256,7 @@ Foundations below assume these are present and do NOT re-scaffold them.
 
 ### S-49: A Month Plan row that reads at a glance
 
-- **Outcome:** user reads a Month Plan row as decided in F-10 („Artykuły spożywcze” reads „Zostało 1 388,57” instead of a green −1 388,57), with no „zostało 0,00” on a Fixed Charge, how much of a bill Collected covered on an Irregular row, purchases in the row, no separate „Zatwierdzony” column, section totals for plan and actual, the To Spend formula with its amounts, and column meaning by click or tap; every amount equals today's reading to the grosz
+- **Outcome:** user reads a Month Plan row as decided in F-10 (ADR-0119): a „Zostało” column in place of „Odchylenie” („Artykuły spożywcze” reads „1 388,57” instead of a green −1 388,57; „ponad o X” over plan, with no colour for an Even Annual month overrun within the year), „do zapłaty X” on a Fixed Charge, „z zebranych X” for the part of a bill Collected covered or „nadwyżka” on an Irregular row, „brakuje X” / „ponad o X” on income; the Available Limit under the name; no separate „Zatwierdzony” column („zatw. X” in the „Plan” cell); purchases in the row („w tym zakupy X”, „nadwyżka ok. Y” on Irregular); section totals for plan and actual with the Year after the Month line; the To Spend formula with its amounts, and column meaning by click or tap; every amount equals today's reading to the grosz
 - **Change ID:** month-plan-row-at-a-glance
 - **PRD refs:** FR-017
 - **Prerequisites:** F-10, S-63
@@ -284,13 +284,13 @@ Foundations below assume these are present and do NOT re-scaffold them.
 | ---------- | ------------------------------- | ------------------------------------------------------------------------ | --------------------- | -------------------------------------------------- |
 | F-11       | one-ui-name-per-concept         | Glossary: one Polish name per concept                                    | no                    | Done, archived 2026-12-01; issue #309              |
 | F-12       | agenda-to-pay-decision          | Glossary + ADR: Agenda and To Pay of a Fixed Charge                      | no                    | Done, archived 2026-11-30                          |
-| F-13       | planned-purchase-decision       | Glossary + ADR: planned purchase and its effect on the Proposal          | yes                   | Run `/10x-plan planned-purchase-decision`; #347    |
-| F-10       | month-plan-row-decision         | Glossary + ADR: what a Month Plan row shows                              | no                    | After F-13; issue #308                             |
+| F-13       | planned-purchase-decision       | Glossary + ADR: planned purchase and its effect on the Proposal          | no                    | Done, archived 2026-12-03 (ADR-0118); #347       |
+| F-10       | month-plan-row-decision         | Glossary + ADR: what a Month Plan row shows                              | no                    | Implemented 2026-12-14 (ADR-0119); #308            |
 | S-61       | agenda-to-pay                   | Agenda: Fixed Charges paid and to pay, with a Dashboard tile             | no                    | Done, archived 2026-12-01; issue #299              |
 | S-59       | security-and-phone-copy-fixes   | Polish security sections, phone menu, Budget headers, „Usuń konto”       | no                    | Done, archived 2026-11-30; released in 1.6.1       |
 | S-60       | reduced-motion-dialogs          | Dialogs respect reduced motion; E2E drops the animation wait             | no                    | Done, archived 2026-11-30; released in 1.6.1       |
 | S-50       | month-plan-proposal-entry       | Month Plan proposal: Enter between fields, sticky approval bar           | no                    | Done, archived 2026-12-01; issue #311              |
-| S-62       | planned-purchase-list           | Agenda: planned purchase list with backup and restore                    | no                    | After F-13; issue #347                             |
+| S-62       | planned-purchase-list           | Agenda: planned purchase list with backup and restore                    | yes                   | Run `/10x-plan planned-purchase-list`; #347        |
 | S-63       | purchase-in-month-plan-proposal | Month Plan Proposal reads planned purchases                              | no                    | After S-62; issue #347                             |
 | S-64       | purchase-in-approved-plan       | Agenda: „Dodać do planu?” / „Zdjąć z planu?” in an approved month        | no                    | After S-63; issue #347                             |
 | S-65       | purchase-bought-and-overdue     | Agenda: „Kupione” with an operation link, overdue purchases              | no                    | After S-62; issue #347                             |
@@ -303,10 +303,10 @@ This table is the clean handoff to Jira/Linear or any MCP-backed backlog. Includ
 ## Open Roadmap Questions
 
 1. **F-11: „Faktycznie” or „Wydane” for the actual amount of the month, and the other names of the consistency list?** — Owner: user. Block: F-11, then S-51 (PRD Open Question 1). Resolved on 2026-12-01: „Faktycznie”; the other names are in ADR-0116.
-2. **F-10: the new Polish name for Month Remaining, how an Even Annual month overrun shows, whether Year after the Month stays?** — Owner: user. Block: F-10, then S-49 (PRD Open Question 2).
+2. **F-10: the new Polish name for Month Remaining, how an Even Annual month overrun shows, whether Year after the Month stays?** — Owner: user. Block: F-10, then S-49 (PRD Open Question 2). Resolved on 2026-12-14: „pozostałość miesiąca”; an Even Annual month overrun within the year reads „ponad o X” without colour; Year after the Month stays only in the section total (ADR-0119).
 3. **S-50: does Enter in a Proposal amount field approve the plan today?** — Owner: plan (reproduce with a test first). Block: no; S-50 (PRD Open Question 3). Resolved on 2026-12-01: it did; since S-50 Enter never approves or saves, in a Proposal or in change mode (ADR-0117).
-4. **Even Annual purchase: the Proposal adds the purchase to the month; should the year signal („W roku … z …”) also expect it?** — Owner: plan of release 1.8.0. Block: no; F-13, S-63 (PRD Open Question 4).
-5. **The glossary name of a planned purchase („zakup”, „planowany zakup”), under the _Avoid_ list („due date”, „Schedule”)?** — Owner: user, in the ADR of step 2. Block: F-13 (PRD Open Question 5). Resolved for bills on 2026-11-30: To Pay, „do zapłaty” (ADR-0114).
+4. **Even Annual purchase: the Proposal adds the purchase to the month; should the year signal („W roku … z …”) also expect it?** — Owner: plan of release 1.8.0. Block: no; F-13, S-63 (PRD Open Question 4). Resolved on 2026-12-03: no (ADR-0118).
+5. **The glossary name of a planned purchase („zakup”, „planowany zakup”), under the _Avoid_ list („due date”, „Schedule”)?** — Owner: user, in the ADR of step 2. Block: F-13 (PRD Open Question 5). Resolved for bills on 2026-11-30: To Pay, „do zapłaty” (ADR-0114). Resolved on 2026-12-03: Planned Purchase, „zakup” (ADR-0118).
 6. ~~**The GitHub milestone „M-6: Views read at a glance”.**~~ Resolved 2026-11-30: renamed to „M-6: Agenda and views read at a glance” with #277, #299 and #347 added; S-52 and S-54…S-58 (#313, #315–#319) moved to the new GitHub milestone „Views read at a glance (later)”.
 7. **Last deploy before the year turn.** Release 1.7.0 has the hard date 2026-12-31; up to which day to deploy so that production stands on a checked version on 31 December? — Owner: user. Block: no; F-12, S-61, S-50, F-11.
 8. **Deploy snapshots without retention** (carried from M-5). `scripts/deploy.sh` writes a `user:backup` of every user before each deploy and nothing deletes them; S-62 makes each snapshot carry purchases too. How many to keep, and prune them in `deploy.sh`? — Owner: user. Block: no; no slice.
@@ -391,3 +391,6 @@ This table is the clean handoff to Jira/Linear or any MCP-backed backlog. Includ
 - **S-61: user opens „Agenda” from the menu and the ⌘K palette and sees for the current month which Fixed Charges are paid and which are „do zapłaty” („zapłacone X · do zapłaty Y” for a shortfall over 10%), with the To Pay total, and the same total on a simple Dashboard tile that leads to Agenda; the Month Plan badge of a Fixed Charge follows To Pay (ADR-0114), with To Spend unchanged; every other amount and the MCP connector stay as today** — Archived 2026-12-01 → `context/archive/2026-11-30-agenda-to-pay/`. Lesson: —.
 - **F-11: (foundation) the glossary records one Polish UI name for each concept on the F-11 list (executed amount, remainder, plan, income, budget phase, Own Transfer, Capital Movement, Spendable Liquidity, Total funds caption, Set-aside, Fixed Charge, Counterparty, going to the Budget), including „Faktycznie” or „Wydane” for the actual amount of the month.** — Archived 2026-12-01 → `context/archive/2026-12-01-one-ui-name-per-concept/`. Lesson: —.
 - **S-50: user fills a Month Plan Proposal with Enter moving to the next field, sees where each proposed amount comes from and the deadline „zatwierdź do 31.12, 23:59”, and approves only by clicking „Zatwierdź” in a sticky bar that shows the live To Spend** — Archived 2026-12-01 → `context/archive/2026-12-01-month-plan-proposal-entry/`. Lesson: —.
+- **F-13: (foundation) a new glossary entry and a new ADR define the planned purchase (month, description, expense Category, amount exact or „ok.”), how the Proposal adds it to a Running or Even Annual Category, how it shows as an expected bill against Collected on an Irregular Category, the „Dodać do planu?” / „Zdjąć z planu?” rule for an approved month, „Kupione” and overdue.** — Archived 2026-12-03 → `context/archive/2026-12-03-planned-purchase-decision/`. Lesson: —.
+- **F-10: (foundation) a new ADR changing ADR-0060 (ADR-0119) decides what a Month Plan row shows: „Zostało” for Running and Even Annual („ponad o X” over plan), how an Even Annual month overrun shows, the year caption as the Budget's Available Limit, whether Year after the Month stays anywhere, the approved amount as a marker at „Plan”, a new Polish name for Month Remaining, and how a purchase shows in the row.** — Archived 2026-12-15 → `context/archive/2026-12-03-month-plan-row-decision/`. Lesson: —.
+- **S-62: user adds, edits and deletes a planned purchase (month, description, expense Category, amount exact or „ok.”), sees on Agenda the list for later months with no horizon limit („brak budżetu RRRR” in a year without a Budget in execution), and sees a month's purchases on its „to pay” list with two totals („stałe opłaty do zapłaty X · zakupy ok. Y”); backups carry purchases, older snapshots still restore, and rolling back the release refuses while any purchase exists** — Archived 2026-12-16 → `context/archive/2026-12-03-planned-purchase-list/`. Lesson: —.

@@ -27,3 +27,5 @@ We rejected:
 - UTC on the server with the browser matched to it (for an hour in winter and two in summer the whole app is in yesterday, and an operation dated today from the bank is refused as future);
 - the whole app in Europe/Warsaw (`config/app.timezone`, `TZ`: stored `timestamp without time zone` values shift by 1–2 hours without a migration, and the hour of a time change is ambiguous);
 - the browser counting Europe/Warsaw itself (two implementations of one rule, the rehearsal clock needs `page.clock`, and a wrong device clock gives another day than the server).
+
+Superseded in part by ADR-0120: the year progress on the login screen no longer exists; the year in the footer of the sign-in panel and of the welcome page still comes from `shell.today`.

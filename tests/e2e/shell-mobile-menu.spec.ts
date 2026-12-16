@@ -31,7 +31,6 @@ test.describe('phone', () => {
 
         await expect(sheet.locator('.kbd')).not.toHaveCount(0);
         await expect(sheet.locator('.kbd:visible')).toHaveCount(0);
-        await expect(sheet.getByText('Skróty:')).toBeHidden();
     });
 });
 
@@ -48,6 +47,5 @@ test.describe('desktop', () => {
                 .getByRole('link', { name: 'Konta', exact: true })
                 .locator('.kbd'),
         ).toBeVisible();
-        await expect(sidebar.getByText('Skróty:')).toBeVisible();
     });
 });

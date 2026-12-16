@@ -59,3 +59,5 @@ We rejected:
 - „Odkładam / dobieram” as a name (a verb inside a formula);
 - „Rachunki do zapłaty” as an exception (a second name for Fixed Charges and a second meaning of „rachunek”);
 - „Kontrahent” (the user keeps the descriptive „Nadawca / odbiorca”).
+
+Amended by ADR-0119: Month Remaining is „pozostałość miesiąca”, and the Month Plan row column is „Zostało”.

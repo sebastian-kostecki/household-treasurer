@@ -127,7 +127,7 @@ test('items in one plan fold and items of a plan without the target move', funct
 
     $reading = CategoryMergeReading::for($source->category, $target->category, mergeReadToday());
 
-    expect($reading->itemsToFold())->toBe([$sourceNovember->id => ['target_item_id' => $targetNovember->id, 'approved' => 25_000, 'current' => 10_000]])
+    expect($reading->itemsToFold())->toBe([$sourceNovember->id => ['target_item_id' => $targetNovember->id, 'approved' => 25_000, 'current' => 10_000, 'purchase_part' => 0]])
         ->and($reading->itemsToMove())->toBe([$sourceOctober->id => $target->id])
         ->and($reading->toArray()['month_plan_items']['count'])->toBe(2);
 });

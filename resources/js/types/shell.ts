@@ -39,7 +39,6 @@ export type UiTranslations = {
         open_menu: string;
         search_and_go: string;
         select_year_failed: string;
-        shortcuts_hint: string;
         year_current: string;
         year_draft: string;
         year_waiting: string;
