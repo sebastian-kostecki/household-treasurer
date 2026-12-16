@@ -3,7 +3,7 @@ project: 'Household Treasurer'
 version: 6
 status: draft
 created: 2026-11-02
-updated: 2026-12-15
+updated: 2026-12-16
 prd_version: 4
 main_goal: quality
 top_blocker: decisions
@@ -51,7 +51,7 @@ The user cannot see in one place what is still to pay this month, and has no pla
 | S-59 | security-and-phone-copy-fixes   | read Polish security sections, a phone menu without key hints, readable Budget headers and a clear „Usuń konto”        | —                      | FR-014                                  | done        |
 | S-60 | reduced-motion-dialogs          | close dialogs without animation when reduced motion is set; browser tests stop waiting for animations (#277)           | —                      | FR-015                                  | done        |
 | S-50 | month-plan-proposal-entry       | fill a Proposal with Enter between fields, see where amounts come from, approve only in a sticky bar with To Spend     | —                      | FR-013                                  | done        |
-| S-62 | planned-purchase-list           | add, edit and delete planned purchases, see them by month and on the month's „to pay” list with two totals            | F-13, S-61             | US-02, FR-003, FR-004, FR-007, FR-010, FR-020 | in-progress |
+| S-62 | planned-purchase-list           | add, edit and delete planned purchases, see them by month and on the month's „to pay” list with two totals            | F-13, S-61             | US-02, FR-003, FR-004, FR-007, FR-010, FR-020 | done |
 | S-63 | purchase-in-month-plan-proposal | see a month's purchases in its Proposal on their Category, or against Collected on an Irregular Category               | S-62                   | US-02, FR-005, FR-013, FR-017, FR-018   | proposed |
 | S-64 | purchase-in-approved-plan       | answer „Dodać do planu?” / „Zdjąć z planu?” for a purchase in a month whose plan is approved                            | S-63                   | FR-006, FR-018                          | proposed |
 | S-65 | purchase-bought-and-overdue     | mark a purchase „Kupione” with an optional operation, and handle purchases left overdue                                | S-62                   | US-02, FR-008, FR-009, FR-019           | proposed |
@@ -203,7 +203,7 @@ Foundations below assume these are present and do NOT re-scaffold them.
 - **Blockers:** —
 - **Unknowns:** —
 - **Risk:** The first slice that writes new records, so backup, restore and the refusing rollback come with it rather than later; otherwise a production purchase list could exist that no backup carries.
-- **Status:** in-progress
+- **Status:** done
 
 ### S-63: Purchases in the Month Plan Proposal
 
@@ -393,3 +393,4 @@ This table is the clean handoff to Jira/Linear or any MCP-backed backlog. Includ
 - **S-50: user fills a Month Plan Proposal with Enter moving to the next field, sees where each proposed amount comes from and the deadline „zatwierdź do 31.12, 23:59”, and approves only by clicking „Zatwierdź” in a sticky bar that shows the live To Spend** — Archived 2026-12-01 → `context/archive/2026-12-01-month-plan-proposal-entry/`. Lesson: —.
 - **F-13: (foundation) a new glossary entry and a new ADR define the planned purchase (month, description, expense Category, amount exact or „ok.”), how the Proposal adds it to a Running or Even Annual Category, how it shows as an expected bill against Collected on an Irregular Category, the „Dodać do planu?” / „Zdjąć z planu?” rule for an approved month, „Kupione” and overdue.** — Archived 2026-12-03 → `context/archive/2026-12-03-planned-purchase-decision/`. Lesson: —.
 - **F-10: (foundation) a new ADR changing ADR-0060 (ADR-0119) decides what a Month Plan row shows: „Zostało” for Running and Even Annual („ponad o X” over plan), how an Even Annual month overrun shows, the year caption as the Budget's Available Limit, whether Year after the Month stays anywhere, the approved amount as a marker at „Plan”, a new Polish name for Month Remaining, and how a purchase shows in the row.** — Archived 2026-12-15 → `context/archive/2026-12-03-month-plan-row-decision/`. Lesson: —.
+- **S-62: user adds, edits and deletes a planned purchase (month, description, expense Category, amount exact or „ok.”), sees on Agenda the list for later months with no horizon limit („brak budżetu RRRR” in a year without a Budget in execution), and sees a month's purchases on its „to pay” list with two totals („stałe opłaty do zapłaty X · zakupy ok. Y”); backups carry purchases, older snapshots still restore, and rolling back the release refuses while any purchase exists** — Archived 2026-12-16 → `context/archive/2026-12-03-planned-purchase-list/`. Lesson: —.

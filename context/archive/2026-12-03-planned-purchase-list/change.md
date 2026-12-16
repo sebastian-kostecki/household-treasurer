@@ -1,10 +1,10 @@
 ---
 change_id: planned-purchase-list
 title: Planned purchase list
-status: impl_reviewed
+status: archived
 created: 2026-12-03
 updated: 2026-12-16
-archived_at: null
+archived_at: 2026-12-16T08:13:28Z
 ---
 
 ## Notes
