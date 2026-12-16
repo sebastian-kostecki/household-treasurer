@@ -1,9 +1,9 @@
 ---
 change_id: planned-purchase-list
 title: Planned purchase list
-status: implementing
+status: implemented
 created: 2026-12-03
-updated: 2026-12-14
+updated: 2026-12-16
 archived_at: null
 ---
 
