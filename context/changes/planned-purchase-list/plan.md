@@ -743,9 +743,9 @@ The documents describe what the code now has, the path rules cover the new files
 
 #### Manual
 
-- [ ] 5.7 Agenda kitchen sink shows every new scenario in both themes and widths
-- [ ] 5.8 Dialogs kitchen sink shows the purchase dialog states, usable by keyboard
-- [ ] 5.9 Pralka in June 2027 lists with „brak budżetu 2027” on a local User
+- [x] 5.7 Agenda kitchen sink shows every new scenario in both themes and widths
+- [x] 5.8 Dialogs kitchen sink shows the purchase dialog states, usable by keyboard
+- [x] 5.9 Pralka in June 2027 lists with „brak budżetu 2027” on a local User
 
 ### Phase 6: Documents, rules and the gate
 
